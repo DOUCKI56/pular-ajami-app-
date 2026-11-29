@@ -8,6 +8,8 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const aj = (s) => '<span class="ajami">' + esc(s) + "</span>";
+  /* mode « Pular ajami » : l'ajami doit dominer l'affichage (lire, écrire...) */
+  const isFf = () => (typeof I18N !== "undefined" && I18N.lang() === "ff");
   const today = () => new Date().toISOString().slice(0, 10);
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const ROLE_LABEL = { learner: "Apprenant", teacher: "Enseignant", admin: "Administrateur" };
@@ -361,7 +363,7 @@
     const cards = D.alphabet.map((L, i) =>
       '<div class="card letter-card" data-i="' + i + '">' +
       '<span class="aj">' + esc(L.aj) + "</span>" +
-      '<div class="lt">' + esc(L.latin) + "</div>" +
+      '<div class="lt' + (isFf() ? " muted" : "") + '">' + esc(L.latin) + "</div>" +
       '<div class="tag">' +
       (L.unique ? '<span class="badge gold">sp\u00e9cifique pulaar</span>' : '<span class="badge">standard</span>') +
       "</div></div>").join("");
@@ -382,10 +384,10 @@
       '<div class="card"><table class="simple"><tr><th>Signe</th><th>Sur Hamza (d\u00e9but)</th><th>Son</th><th>Nom</th></tr>' + vowels + "</table></div>" +
       '<div class="grid cols2">' +
       '<div class="card"><h3>' + esc(D.vowels.initial.title) + "</h3>" +
-      '<p>Voyelles arri\u00e8re (hamza au-dessus \u0623) : ' + D.vowels.initial.back.map((r) => aj(r.aj) + " = " + esc(r.latin)).join(" \u00b7 ") + "</p>" +
-      '<p>Voyelles avant (hamza en dessous \u0625) : ' + D.vowels.initial.front.map((r) => aj(r.aj) + " = " + esc(r.latin)).join(" \u00b7 ") + "</p></div>" +
+      '<p>Voyelles arri\u00e8re (hamza au-dessus \u0623) : ' + D.vowels.initial.back.map((r) => aj(r.aj) + (isFf() ? "" : " = " + esc(r.latin))).join(" \u00b7 ") + "</p>" +
+      '<p>Voyelles avant (hamza en dessous \u0625) : ' + D.vowels.initial.front.map((r) => aj(r.aj) + (isFf() ? "" : " = " + esc(r.latin))).join(" \u00b7 ") + "</p></div>" +
       '<div class="card"><h3>' + esc(D.vowels.lengthening.title) + "</h3>" +
-      '<p>' + D.vowels.lengthening.rows.map((r) => aj(r.aj) + " = " + esc(r.latin)).join(" \u00b7 ") + "</p></div>" +
+      '<p>' + D.vowels.lengthening.rows.map((r) => aj(r.aj) + (isFf() ? "" : " = " + esc(r.latin))).join(" \u00b7 ") + "</p></div>" +
       "</div>" +
       '<h2>Consonnes pr\u00e9nasalis\u00e9es (toujours avec Noun)</h2>' + digraphs +
       '<h2>R\u00e8gles orthographiques majeures</h2>' + rules +
@@ -398,12 +400,12 @@
       $("#letterDetail").innerHTML =
         '<div class="card letter-detail">' +
         '<div class="big ajami">' + esc(L.aj) + "</div>" +
-        '<h3 style="text-align:center">' + esc(L.name) + " \u2014 \u00ab " + esc(L.latin) + " \u00bb</h3>" +
+        '<h3 style="text-align:center">' + esc(L.name) + " \u2014 \u00ab " + esc(isFf() ? L.aj : L.latin) + " \u00bb</h3>" +
         (L.desc ? '<p style="text-align:center" class="muted">' + esc(L.desc) + "</p>" : "") +
         '<div class="forms"><div class="form-box"><span class="faj ajami">' + esc(L.ex.aj) + '</span><span class="flbl">' + esc(L.ex.latin) + "</span></div></div>" +
         (L.note ? '<p class="muted">' + esc(L.note) + "</p>" : "") +
         '<div style="text-align:center;margin-top:10px">' +
-        '<button class="btn small" id="hearLetter">\ud83d\udd0a \u00c9couter \u00ab ' + esc(L.ex.latin) + ' \u00bb</button></div></div>';
+        '<button class="btn small" id="hearLetter">\ud83d\udd0a \u00c9couter \u00ab ' + esc(isFf() ? L.ex.aj : L.ex.latin) + ' \u00bb</button></div></div>';
       $("#hearLetter").addEventListener("click", () => { if (!playAudioKey("L:" + L.latin)) speak("Lettre " + L.latin + ", exemple : " + L.ex.latin); });
       $("#letterDetail").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -413,9 +415,9 @@
 
   routes.ecrire = function () {
     const options = DATA.alphabet.map((L) =>
-      '<option value="' + esc(L.aj) + '">' + esc(L.name) + " (" + esc(L.latin) + ")</option>").join("");
+      '<option value="' + esc(L.aj) + '">' + (isFf() ? esc(L.aj) + " \u2014 " + esc(L.latin) : esc(L.name) + " (" + esc(L.latin) + ")") + "</option>").join("");
     const words = D.vocabulary.map((w) =>
-      '<option value="' + esc(w.aj) + '">' + esc(w.latin) + " — " + esc(w.fr) + "</option>").join("");
+      '<option value="' + esc(w.aj) + '">' + (isFf() ? esc(w.aj) + " — " + esc(w.fr) : esc(w.latin) + " — " + esc(w.fr)) + "</option>").join("");
     return (
       '<h1>✍️ Écrire — atelier</h1>' +
       '<p class="lead">Choisissez une lettre ou un mot, observez le modèle à droite, puis tracez-le sur le tableau. <span class="muted">(Sens d\'écriture : de droite à gauche.)</span></p>' +
@@ -768,7 +770,7 @@
       f.items.map((it) =>
         '<div class="letter-card">' +
         (it.aj ? '<span class="aj ajami">' + esc(it.aj) + "</span>" : "") +
-        '<div class="lt">' + esc(it.latin) + "</div>" +
+        '<div class="lt' + (isFf() ? " muted" : "") + '">' + esc(it.latin) + "</div>" +
         (it.note ? '<div class="nm">' + esc(it.note) + "</div>" : "") +
         "</div>").join("") +
       "</div></div>";
