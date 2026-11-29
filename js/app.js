@@ -374,12 +374,19 @@
       '<tr><td>' + aj(v.aj) + "</td><td>" + aj(v.init) + "</td><td><strong>" + esc(v.sound) + "</strong></td><td>" + esc(v.name) + " \u2014 " + esc(v.desc) + "</td></tr>").join("");
     const rules = D.rules.map((r) =>
       '<div class="card list-item"><h3>' + esc(r.title) + "</h3><p>" + esc(r.text) + "</p></div>").join("");
+    const vowelCards = D.vowels.list.map((v, i) =>
+      '<div class="card letter-card" data-v="' + i + '">' +
+      '<span class="aj">' + esc(v.aj) + "</span>" +
+      '<div class="lt' + (isFf() ? " muted" : "") + '">' + esc(v.sound) + "</div>" +
+      '<div class="tag"><span class="badge gold">' + esc(v.name) + "</span></div></div>").join("");
     return (
       '<h1>\ud83d\udcd6 Lire \u2014 l\'alphabet ajami pulaar harmonis\u00e9</h1>' +
       '<p class="lead">15 consonnes standard, 7 consonnes sp\u00e9cifiques et 4 consonnes pr\u00e9nasalis\u00e9es, avec les voyelles et les r\u00e8gles valid\u00e9es. <span class="muted">R\u00e9f\u00e9rence : ' + esc(DATA.meta.reference) + '.</span> Touchez une lettre pour l\'\u00e9couter et voir son exemple.</p>' +
       '<div class="grid cols3">' + cards + "</div>" +
+      '<h2>Les voyelles et leurs noms</h2>' +
+      '<div class="grid cols3">' + vowelCards + "</div>" +
       '<div id="letterDetail" class="section"></div>' +
-      '<h2>Les voyelles</h2>' +
+      '<h2>D\u00e9tail des voyelles et si\u00e8ge du Hamza</h2>' +
       '<p class="muted">' + esc(D.vowels.intro) + "</p>" +
       '<div class="card"><table class="simple"><tr><th>Signe</th><th>Sur Hamza (d\u00e9but)</th><th>Son</th><th>Nom</th></tr>' + vowels + "</table></div>" +
       '<div class="grid cols2">' +
@@ -409,8 +416,25 @@
       $("#hearLetter").addEventListener("click", () => { if (!playAudioKey("L:" + L.latin)) speak("Lettre " + L.latin + ", exemple : " + L.ex.latin); });
       $("#letterDetail").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-    $$(".letter-card").forEach((card) =>
+    function showVowel(v) {
+      $("#letterDetail").innerHTML =
+        '<div class="card letter-detail">' +
+        '<div class="big ajami">' + esc(v.init) + "</div>" +
+        '<h3 style="text-align:center">' + esc(v.name) + " \u2014 \u00ab " + esc(v.sound) + " \u00bb</h3>" +
+        '<p style="text-align:center" class="muted">' + esc(v.desc) + "</p>" +
+        '<div class="forms">' +
+        '<div class="form-box"><span class="faj ajami">' + esc(v.aj) + '</span><span class="flbl">sur une consonne</span></div>' +
+        '<div class="form-box"><span class="faj ajami">' + esc(v.init) + '</span><span class="flbl">en d\u00e9but de mot (Hamza)</span></div>' +
+        "</div>" +
+        '<div style="text-align:center;margin-top:10px">' +
+        '<button class="btn small" id="hearVowel">\ud83d\udd0a \u00c9couter \u00ab ' + esc(isFf() ? v.init : v.sound) + ' \u00bb</button></div></div>';
+      $("#hearVowel").addEventListener("click", () => speak("Voyelle " + v.sound + ", " + v.name));
+      $("#letterDetail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    $$(".letter-card[data-i]").forEach((card) =>
       card.addEventListener("click", () => showDetail(D.alphabet[+card.dataset.i])));
+    $$(".letter-card[data-v]").forEach((card) =>
+      card.addEventListener("click", () => showVowel(D.vowels.list[+card.dataset.v])));
   };
 
   routes.ecrire = function () {
