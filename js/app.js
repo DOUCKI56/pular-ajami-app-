@@ -382,9 +382,7 @@
     return (
       '<h1>\ud83d\udcd6 Lire \u2014 l\'alphabet ajami pulaar harmonis\u00e9</h1>' +
       '<p class="lead">15 consonnes standard, 7 consonnes sp\u00e9cifiques et 4 consonnes pr\u00e9nasalis\u00e9es, avec les voyelles et les r\u00e8gles valid\u00e9es. <span class="muted">R\u00e9f\u00e9rence : ' + esc(DATA.meta.reference) + '.</span> Touchez une lettre pour l\'\u00e9couter et voir son exemple.</p>' +
-      '<div class="grid cols3">' + cards + "</div>" +
-      '<h2>Les voyelles et leurs noms</h2>' +
-      '<div class="grid cols3">' + vowelCards + "</div>" +
+      '<div class="grid cols3">' + cards + vowelCards + "</div>" +
       '<div id="letterDetail" class="section"></div>' +
       '<h2>D\u00e9tail des voyelles et si\u00e8ge du Hamza</h2>' +
       '<p class="muted">' + esc(D.vowels.intro) + "</p>" +
