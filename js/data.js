@@ -411,7 +411,7 @@ DATA.fiches = {
       { latin: "🧒 Enfant" },
       { latin: "👅 Langue", aj: "طࣹنْنگَلْ" },
       { latin: "🍲 Repas" },
-      { latin: "🐐 Chèvre", aj: "بَيْطِ" },
+      { latin: "🐐 Chèvre", aj: "نبࣹيوَ" },
       { latin: "💧 Eau", aj: "ندِيَمْ" },
       { latin: "🗣️ Pulaar" }
     ] },
