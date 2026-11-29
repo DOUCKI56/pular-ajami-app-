@@ -120,6 +120,14 @@ DATA.digraphs = [
   { aj: "نگ", latin: "Ng", ex: { aj: "نگَارِ", latin: "ngaari" } }
 ];
 
+/* ============ 2 bis. DIACRITIQUES (chadda et sukun) ============ */
+DATA.diacritics = [
+  { name: "Chadda", sound: "doublement", aj: "ـّ", desc: "la consonne est doublée (géminée).",
+    ex: { aj: "فِلّ", latin: "Fello — ll doublé (Règle 6)" } },
+  { name: "Sukun", sound: "consonne seule", aj: "ـْ", desc: "la consonne ferme la syllabe sans voyelle.",
+    ex: { aj: "وِنْدَنْدِ", latin: "windandi — n fermé (Règles 9 et 9 bis)" } }
+];
+
 /* Consonnes prénasalisées ajoutées à la liste alphabétique (demande du concepteur) */
 DATA.digraphs.forEach((g) => DATA.alphabet.push({
   aj: g.aj, latin: g.latin, name: g.latin, joins: true, prenasal: true,

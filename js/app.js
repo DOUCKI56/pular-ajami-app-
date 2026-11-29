@@ -379,10 +379,15 @@
       '<span class="aj">' + esc(v.aj) + "</span>" +
       '<div class="lt' + (isFf() ? " muted" : "") + '">' + esc(v.sound) + "</div>" +
       '<div class="tag"><span class="badge gold">' + esc(v.name) + "</span></div></div>").join("");
+    const diacritics = DATA.diacritics.map((d, i) =>
+      '<div class="card letter-card" data-d="' + i + '">' +
+      '<span class="aj">' + esc(d.aj) + "</span>" +
+      '<div class="lt' + (isFf() ? " muted" : "") + '">' + esc(d.sound) + "</div>" +
+      '<div class="tag"><span class="badge gold">' + esc(d.name) + "</span></div></div>").join("");
     return (
       '<h1>\ud83d\udcd6 Lire \u2014 l\'alphabet ajami pulaar harmonis\u00e9</h1>' +
       '<p class="lead">15 consonnes standard, 7 consonnes sp\u00e9cifiques et 4 consonnes pr\u00e9nasalis\u00e9es, avec les voyelles et les r\u00e8gles valid\u00e9es. <span class="muted">R\u00e9f\u00e9rence : ' + esc(DATA.meta.reference) + '.</span> Touchez une lettre pour l\'\u00e9couter et voir son exemple.</p>' +
-      '<div class="grid cols3">' + cards + vowelCards + "</div>" +
+      '<div class="grid cols3">' + cards + vowelCards + diacritics + "</div>" +
       '<div id="letterDetail" class="section"></div>' +
       '<h2>D\u00e9tail des voyelles et si\u00e8ge du Hamza</h2>' +
       '<p class="muted">' + esc(D.vowels.intro) + "</p>" +
@@ -431,8 +436,20 @@
     }
     $$(".letter-card[data-i]").forEach((card) =>
       card.addEventListener("click", () => showDetail(D.alphabet[+card.dataset.i])));
+    function showDiacritic(d) {
+      $("#letterDetail").innerHTML =
+        '<div class="card letter-detail">' +
+        '<div class="big ajami">' + esc(d.aj) + "</div>" +
+        '<h3 style="text-align:center">' + esc(d.name) + "</h3>" +
+        '<p style="text-align:center" class="muted">' + esc(d.desc) + "</p>" +
+        '<div class="forms"><div class="form-box"><span class="faj ajami">' + esc(d.ex.aj) + '</span><span class="flbl">' + esc(d.ex.latin) + "</span></div></div>" +
+        "</div>";
+      $("#letterDetail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
     $$(".letter-card[data-v]").forEach((card) =>
       card.addEventListener("click", () => showVowel(D.vowels.list[+card.dataset.v])));
+    $$(".letter-card[data-d]").forEach((card) =>
+      card.addEventListener("click", () => showDiacritic(DATA.diacritics[+card.dataset.d])));
   };
 
   routes.ecrire = function () {
