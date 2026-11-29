@@ -187,6 +187,7 @@ const I18N = (function () {
     const l = lang();
     const d = DICT[l];
     if (d) walk(root, d, l === "ff");
+    if (l === "ff") transcribeLatin(root);
   }
 
   function applyChrome() {
@@ -208,5 +209,114 @@ const I18N = (function () {
     if (typeof Store !== "undefined") Store.set("uiLang", (l === "ar" || l === "ff" || l === "fl") ? l : "fr");
   }
 
-  return { lang, apply, applyChrome, viewTitle, setLang };
+  /* ---- Transcription automatique latin -> ajami (mode « Pular ajami ») ----
+   * Objectif : promouvoir l'ajami à caractères harmonisés. Quand la langue
+   * d'affichage est « Pular ajami » (ff), tout terme pular écrit en lettres
+   * latines harmonisées (menus, vocabulaire, exemples, titres de cours...)
+   * est automatiquement affiché en ajami harmonisé.
+   * Zones préservées : les choix de quiz (marquage des bonnes réponses par
+   * comparaison de texte) et les leçons (paires latin <-> ajami délibérées). */
+  const LAT_EXTRA = { "iskaaka na": "إِسْكَاكَا نَ" };
+  let _latDict = null;
+  let _latRe = null;
+
+  function latDict() {
+    if (_latDict) return _latDict;
+    const d = {};
+    /* pular latin de l'interface (valeurs DICT.fl) -> ajami (valeurs DICT.ff) */
+    for (const k in DICT.fl) {
+      const lat = DICT.fl[k], aja = DICT.ff[k];
+      if (typeof lat === "string" && typeof aja === "string") {
+        const key = lat.toLowerCase().trim();
+        if (key.length >= 2) d[key] = aja;
+      }
+    }
+    /* vocabulaire et exemples des prénasalisées (graphies validées) */
+    if (typeof DATA !== "undefined") {
+      (DATA.vocabulary || []).forEach((w) => {
+        if (w && w.latin && w.aj) { const key = String(w.latin).toLowerCase().trim(); if (key.length >= 2) d[key] = w.aj; }
+      });
+      (DATA.digraphs || []).forEach((g) => {
+        if (g && g.ex && g.ex.latin && g.ex.aj) { const key = String(g.ex.latin).toLowerCase().trim(); if (key.length >= 2) d[key] = g.ex.aj; }
+      });
+    }
+    for (const k in LAT_EXTRA) d[k] = LAT_EXTRA[k];
+    _latDict = d;
+    return d;
+  }
+
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  function latRe() {
+    if (_latRe) return _latRe;
+    const src = Object.keys(latDict()).map(escRe).sort((a, b) => b.length - a.length).join("|");
+    if (!src) { _latRe = /\u0000\u0000\u0000/; return _latRe; }
+    try {
+      _latRe = new RegExp("(?<![\\p{L}\\p{N}_])(" + src + ")(?![\\p{L}\\p{N}_])", "giu");
+    } catch (e) {
+      _latRe = new RegExp("\\b(" + src + ")\\b", "g");
+    }
+    return _latRe;
+  }
+
+  function skipField(el) {
+    const t = el.tagName;
+    return t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || t === "OPTION";
+  }
+
+  function inProtected(el) {
+    let p = el;
+    while (p) {
+      if (p.classList && typeof p.classList.contains === "function" &&
+          (p.classList.contains("quiz-choices") || p.classList.contains("lesson-text"))) return true;
+      p = p.parentElement;
+    }
+    return false;
+  }
+
+  function transcribeLatin(root) {
+    if (lang() !== "ff" || !root || !root.childNodes) return;
+    const re = latRe();
+    if (!re) return;
+    if (root.nodeType === 1 && (skipField(root) || inProtected(root))) return;
+    root.childNodes.forEach((child) => {
+      if (child.nodeType === 3) {
+        const txt = child.nodeValue;
+        if (!txt || txt.trim().length < 2) return;
+        const r = new RegExp(re.source, re.flags);
+        if (!r.test(txt)) return;
+        r.lastIndex = 0;
+        const parent = child.parentElement;
+        if (!parent || !parent.insertBefore || !parent.removeChild) return;
+        const segs = [];
+        let last = 0, m;
+        while ((m = r.exec(txt)) !== null) {
+          if (m.index > last) segs.push({ t: txt.slice(last, m.index) });
+          segs.push({ t: latDict()[m[0].toLowerCase()], ajami: true });
+          last = m.index + m[0].length;
+        }
+        if (last < txt.length) segs.push({ t: txt.slice(last) });
+        segs.forEach((s) => {
+          let n;
+          if (s.ajami && typeof document !== "undefined" && document.createElement) {
+            n = document.createElement("span");
+            n.className = "ajami";
+            if (n.setAttribute) n.setAttribute("lang", "ar");
+            n.textContent = s.t;
+          } else if (typeof document !== "undefined" && document.createTextNode) {
+            n = document.createTextNode(s.t);
+          } else {
+            n = { nodeType: 3, nodeValue: s.t };
+          }
+          parent.insertBefore(n, child);
+        });
+        parent.removeChild(child);
+      } else if (child.nodeType === 1) {
+        if (skipField(child) || inProtected(child)) return;
+        transcribeLatin(child);
+      }
+    });
+  }
+
+  return { lang, apply, applyChrome, viewTitle, setLang, transcribeLatin };
 })();

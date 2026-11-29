@@ -1572,6 +1572,7 @@
     const hash = location.hash.replace(/^#\/?/, "");
     if (hash.startsWith("seance-")) {
       main.innerHTML = routes["seance"](hash.replace("seance-", ""));
+      if (typeof I18N !== "undefined") I18N.apply(main);
       $$(".sidebar a, .tabbar a").forEach((a) => a.classList.toggle("active", a.dataset.nav === "cours"));
       if (binders["seance"]) binders["seance"]();
       window.scrollTo(0, 0);
