@@ -115,7 +115,6 @@ DATA.rules = [
 /* ============ 4. CONSONNES PRÉNASALISÉES (toujours avec Noun) ============ */
 DATA.digraphs = [
   { aj: "نب", latin: "Mb", ex: { aj: "نبࣹيوَ", latin: "mbeewa" } },
-  { aj: "نط", latin: "Nɗ", ex: { aj: "نطَ", latin: "Nɗa" } },
   { aj: "نج", latin: "Nj", ex: { aj: "نجَارࣹ", latin: "njaare" } },
   { aj: "ند", latin: "Nd", ex: { aj: "ندࣹرْ", latin: "nder" } },
   { aj: "نگ", latin: "Ng", ex: { aj: "نگَارِ", latin: "ngaari" } }

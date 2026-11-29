@@ -40,7 +40,7 @@ const I18N = (function () {
       "Enregistrer": "حفظ",
       "Apprenant": "المتعلّم",
       "Enseignant": "المعلّم",
-      "Découvrez les lettres et les 5 consonnes prénasalisées de l'alphabet ajami harmonisé, leurs formes et leurs sons.": "اكتشف الحروف المنسّقة للأجَم والحروف الأنفية وأشكالها وأصواتها.",
+      "Découvrez les lettres et les 4 consonnes prénasalisées de l'alphabet ajami harmonisé, leurs formes et leurs sons.": "اكتشف الحروف المنسّقة للأجَم والحروف الأنفية وأشكالها وأصواتها.",
       "Atelier d'écriture : entraînez-vous à tracer les lettres et les mots.": "ورشة الكتابة: تدرّب على رسم الحروف والكلمات.",
       "Écoutez la prononciation et enregistrez-vous.": "استمع إلى النطق وسجّل صوتك.",
       "Quiz de révision : alphabet, voyelles, vocabulaire.": "اختبارات مراجعة: الحروف، الحركات، المفردات.",

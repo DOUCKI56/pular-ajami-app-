@@ -339,7 +339,7 @@
       '<div class="stat"><div class="num">' + nbH + '</div><div class="lbl">devoirs déposés</div></div>' +
       "</div>" +
       '<div class="section grid cols2">' +
-      '<div class="card"><h3>📖 Lire</h3><p class="muted">Découvrez les lettres et les 5 consonnes prénasalisées de l\'alphabet ajami harmonisé, leurs formes et leurs sons.</p><a class="btn small" href="#/lire">Commencer</a></div>' +
+      '<div class="card"><h3>📖 Lire</h3><p class="muted">Découvrez les lettres et les 4 consonnes prénasalisées de l\'alphabet ajami harmonisé, leurs formes et leurs sons.</p><a class="btn small" href="#/lire">Commencer</a></div>' +
       '<div class="card"><h3>✍️ Écrire</h3><p class="muted">Atelier d\'écriture : entraînez-vous à tracer les lettres et les mots.</p><a class="btn small" href="#/ecrire">Ouvrir</a></div>' +
       '<div class="card"><h3>🗣️ Parler</h3><p class="muted">Écoutez la prononciation et enregistrez-vous.</p><a class="btn small" href="#/parler">Ouvrir</a></div>' +
       '<div class="card"><h3>🎯 Réviser</h3><p class="muted">Quiz de révision : alphabet, voyelles, vocabulaire.</p><a class="btn small" href="#/reviser">Se tester</a></div>' +
@@ -376,7 +376,7 @@
       '<div class="card list-item"><h3>' + esc(r.title) + "</h3><p>" + esc(r.text) + "</p></div>").join("");
     return (
       '<h1>\ud83d\udcd6 Lire \u2014 l\'alphabet ajami pulaar harmonis\u00e9</h1>' +
-      '<p class="lead">15 consonnes standard, 7 consonnes sp\u00e9cifiques et 5 consonnes pr\u00e9nasalis\u00e9es, avec les voyelles et les r\u00e8gles valid\u00e9es. <span class="muted">R\u00e9f\u00e9rence : ' + esc(DATA.meta.reference) + '.</span> Touchez une lettre pour l\'\u00e9couter et voir son exemple.</p>' +
+      '<p class="lead">15 consonnes standard, 7 consonnes sp\u00e9cifiques et 4 consonnes pr\u00e9nasalis\u00e9es, avec les voyelles et les r\u00e8gles valid\u00e9es. <span class="muted">R\u00e9f\u00e9rence : ' + esc(DATA.meta.reference) + '.</span> Touchez une lettre pour l\'\u00e9couter et voir son exemple.</p>' +
       '<div class="grid cols3">' + cards + "</div>" +
       '<div id="letterDetail" class="section"></div>' +
       '<h2>Les voyelles</h2>' +
