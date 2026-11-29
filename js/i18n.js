@@ -216,7 +216,7 @@ const I18N = (function () {
    * est automatiquement affiché en ajami harmonisé.
    * Zones préservées : les choix de quiz (marquage des bonnes réponses par
    * comparaison de texte) et les leçons (paires latin <-> ajami délibérées). */
-  const LAT_EXTRA = { "iskaaka na": "إِسْكَاكَا نَ", "hendu": "هࣹنْدُ" };
+  const LAT_EXTRA = { "iskaaka na": "تَالِبَاجٝ", "hendu": "هࣹنْندُ" };
   let _latDict = null;
   let _latRe = null;
 
