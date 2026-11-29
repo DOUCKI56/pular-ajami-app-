@@ -121,6 +121,12 @@ DATA.digraphs = [
   { aj: "نگ", latin: "Ng", ex: { aj: "نگَارِ", latin: "ngaari" } }
 ];
 
+/* Consonnes prénasalisées ajoutées à la liste alphabétique (demande du concepteur) */
+DATA.digraphs.forEach((g) => DATA.alphabet.push({
+  aj: g.aj, latin: g.latin, name: g.latin, joins: true, prenasal: true,
+  ex: { aj: g.ex.aj, latin: g.ex.latin }
+}));
+
 /* ============ 5. VOCABULAIRE (graphies validées) ============ */
 DATA.vocabulary = [
   { aj: "أَ جَرَامَ", latin: "a jaraama", fr: "bonjour / merci", cat: "Salutations" },
