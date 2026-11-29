@@ -66,15 +66,15 @@ DATA.alphabet = [
 
 /* ============ 2. VOYELLES ============ */
 DATA.vowels = {
-  intro: "Toutes les voyelles s'écrivent. Les voyelles brèves sont des diacritiques ; le pulaar ajoute des signes propres pour e (Teral : ࣹ ou ٖ) et o (Toral : ࣷ ou ٝ). Le choix du siège du Hamza en début de mot suit l'harmonie vocalique (Règle 8).",
+  intro: "Toutes les voyelles s'écrivent. Les voyelles brèves sont des diacritiques ; le pulaar ajoute des signes propres pour e (Teral : ࣹ) et o (Toral : ٝ). Voyelles à utiliser par défaut en écrivant : َ ُ ِ ٝ ࣹ (a, u, i, o, e) ; les variantes ٖ et ࣷ existent dans les textes anciens mais ne sont pas utilisées par défaut. Le choix du siège du Hamza en début de mot suit l'harmonie vocalique (Règle 8).",
   list: [
-    { sound: "a", name: "Pocal (Fatha)", aj: "ـَ", init: "أَ", desc: "voyelle arrière" },
-    { sound: "i", name: "Pical (Kasra)", aj: "ـِ", init: "إِ", desc: "voyelle avant" },
-    { sound: "u", name: "Tural (Damma)", aj: "ـُ", init: "أُ", desc: "voyelle arrière" },
-    { sound: "e (Teral)", name: "Teral", aj: "ـࣹ", init: "إࣹ", desc: "voyelle antérieure — Hamza en dessous إࣹ, jamais أࣹ" },
-    { sound: "e (Nèènè)", name: "variante du Teral", aj: "ـٖ", init: "إٖ", desc: "équivalent du Teral" },
-    { sound: "o (Toral)", name: "Toral", aj: "ـࣷ", init: "أࣷ", desc: "voyelle postérieure — Hamza au-dessus أࣷ, jamais إࣷ" },
-    { sound: "o (Toral ٝ)", name: "Toral (variante ٝ)", aj: "ـٝ", init: "أٝ", desc: "voyelle postérieure — variante du Toral" }
+    { sound: "a", name: "Pocal (Fatha)", aj: "ـَ", init: "أَ", desc: "voyelle arrière — voyelle par défaut" },
+    { sound: "u", name: "Tural (Damma)", aj: "ـُ", init: "أُ", desc: "voyelle arrière — voyelle par défaut" },
+    { sound: "i", name: "Pical (Kasra)", aj: "ـِ", init: "إِ", desc: "voyelle avant — voyelle par défaut" },
+    { sound: "o (Toral ٝ)", name: "Toral", aj: "ـٝ", init: "أٝ", desc: "voyelle postérieure — voyelle par défaut" },
+    { sound: "e (Teral)", name: "Teral", aj: "ـࣹ", init: "إࣹ", desc: "voyelle antérieure — Hamza en dessous إࣹ, jamais أࣹ — voyelle par défaut" },
+    { sound: "e (Nèènè)", name: "variante du Teral", aj: "ـٖ", init: "إٖ", variant: true, desc: "variante du Teral — non utilisée par défaut à l'écriture" },
+    { sound: "o (Toral ࣷ)", name: "variante du Toral", aj: "ـࣷ", init: "أࣷ", variant: true, desc: "variante du Toral — non utilisée par défaut à l'écriture ; Hamza au-dessus أࣷ, jamais إࣷ" }
   ],
   lengthening: {
     title: "Voyelles longues (prolongation)",

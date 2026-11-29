@@ -217,7 +217,7 @@
         const qs = D.vowels.list.map((v) => ({
           q: "Quelle voyelle représente ce diacritique ?",
           display: esc(v.aj), isAjami: true, answer: v.sound,
-          opts: shuffle(["a", "i", "u", "e (Teral)", "e (Nèènè)", "o (Toral)", "o (Toral ٝ)"]).filter((o) => o !== v.sound).slice(0, 3).concat([v.sound]),
+          opts: shuffle(["a", "i", "u", "e (Teral)", "e (Nèènè)", "o (Toral ٝ)", "o (Toral ࣷ)"]).filter((o) => o !== v.sound).slice(0, 3).concat([v.sound]),
           explain: v.name + " = " + v.sound
         }));
         D.vowels.lengthening.rows.forEach((r) => {
@@ -378,7 +378,7 @@
       '<div class="card letter-card" data-v="' + i + '">' +
       '<span class="aj">' + esc(v.aj) + "</span>" +
       '<div class="lt' + (isFf() ? " muted" : "") + '">' + esc(v.sound) + "</div>" +
-      '<div class="tag"><span class="badge gold">' + esc(v.name) + "</span></div></div>").join("");
+      '<div class="tag"><span class="badge' + (v.variant ? "" : " gold") + '">' + esc(v.name) + (v.variant ? " — variante" : "") + "</span></div></div>").join("");
     const diacritics = DATA.diacritics.map((d, i) =>
       '<div class="card letter-card" data-d="' + i + '">' +
       '<span class="aj">' + esc(d.aj) + "</span>" +
