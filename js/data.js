@@ -73,7 +73,7 @@ DATA.vowels = {
     { sound: "u", name: "Tural (Damma)", aj: "ـُ", init: "أُ", desc: "voyelle arrière" },
     { sound: "e (Teral)", name: "Teral", aj: "ـࣹ", init: "إࣹ", desc: "voyelle antérieure — Hamza en dessous إࣹ, jamais أࣹ" },
     { sound: "e (Nèènè)", name: "variante du Teral", aj: "ـٖ", init: "إٖ", desc: "équivalent du Teral" },
-    { sound: "o (Toral)", name: "Toral", aj: "ـࣷ", init: "إࣷ", desc: "voyelle postérieure" },
+    { sound: "o (Toral)", name: "Toral", aj: "ـࣷ", init: "أࣷ", desc: "voyelle postérieure — Hamza au-dessus أࣷ, jamais إࣷ" },
     { sound: "o (Toral ٝ)", name: "Toral (variante ٝ)", aj: "ـٝ", init: "أٝ", desc: "voyelle postérieure — variante du Toral" }
   ],
   lengthening: {
@@ -90,10 +90,10 @@ DATA.vowels = {
   initial: {
     title: "Le siège du Hamza en début de mot (Règle 8)",
     back: [
-      { aj: "أَ", latin: "a" }, { aj: "أُ", latin: "u" }, { aj: "أٝ", latin: "o" }
+      { aj: "أَ", latin: "a" }, { aj: "أُ", latin: "u" }, { aj: "أٝ", latin: "o" }, { aj: "أࣷ", latin: "o" }
     ],
     front: [
-      { aj: "إِ", latin: "i" }, { aj: "إࣹ", latin: "e" }, { aj: "إٖ", latin: "e" }, { aj: "إࣷ", latin: "o" }
+      { aj: "إِ", latin: "i" }, { aj: "إࣹ", latin: "e" }, { aj: "إٖ", latin: "e" }
     ]
   }
 };
@@ -105,7 +105,7 @@ DATA.rules = [
   { title: "Règle 7 — Le Waw (و) : consonne ou voyelle d'allongement ?",
     text: "La lecture du Waw dépend strictement de la voyelle qui le précède. Waw = consonne (w) s'il est précédé d'une Pocal (Fatha ـَ) ou d'une Pical (Kasra ـِ), ou s'il porte un Soukoun (وْ) : كَوتَلْ ➔ kawtal, هَوتُطَا ➔ hawtuɗa, مَوْنُگٝلْ ➔ mawnugol. Waw = voyelle longue (oo / uu) s'il est précédé d'une Tural (Damma ـُ), il allonge la voyelle : أٝوطٝو ➔ ooɗoo, وُورِ ➔ wuuri." },
   { title: "Règle 8 — Le siège du Hamza",
-    text: "En début de mot, le Hamza sert de support à la voyelle selon l'harmonie vocalique. Hamza au-dessus أ (voyelles arrière) : a (أَ), u (أُ), o (أٝ). Hamza en dessous إ (voyelles avant) : i (إِ), e (إࣹ ou إٖ), o fermé (إࣷ). Attention : le e (Teral) prend toujours le Hamza en dessous إࣹ — jamais أࣹ." },
+    text: "En début de mot, le Hamza sert de support à la voyelle selon l'harmonie vocalique. Hamza au-dessus أ (voyelles arrière) : a (أَ), u (أُ), o (أٝ ou أࣷ). Hamza en dessous إ (voyelles avant) : i (إِ), e (إࣹ ou إٖ). Attention : le e (Teral) prend toujours le Hamza en dessous إࣹ — jamais أࣹ." },
   { title: "Règle 9 — Interdiction absolue du Soukoun en début de mot",
     text: "Aucun mot pulaar ne peut commencer par une syllabe fermée (consonne + Soukoun). Cela vaut y compris pour les prénasalisées (mb, nd, nj, ng)." },
   { title: "Règle 10 — Exception des noms propres arabes",
