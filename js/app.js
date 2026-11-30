@@ -344,6 +344,7 @@
       '<div class="stat"><div class="num">' + quizzes + '</div><div class="lbl">quiz tentés</div></div>' +
       '<div class="stat"><div class="num">' + nbH + '</div><div class="lbl">devoirs déposés</div></div>' +
       "</div>" +
+      '<p class="muted" style="text-align:center">👁️ Visites du site : <strong class="visit-count">' + (visitCount === null ? "\u2026" : visitCount) + "</strong> <span class=\"muted\">(compteur anonyme et public)</span></p>" +
       '<div class="section grid cols2">' +
       '<div class="card"><h3>📖 Lire</h3><p class="muted">Découvrez les lettres et les 4 consonnes prénasalisées de l\'alphabet ajami harmonisé, leurs formes et leurs sons.</p><a class="btn small" href="#/lire">Commencer</a></div>' +
       '<div class="card"><h3>✍️ Écrire</h3><p class="muted">Atelier d\'écriture : entraînez-vous à tracer les lettres et les mots.</p><a class="btn small" href="#/ecrire">Ouvrir</a></div>' +
@@ -915,6 +916,7 @@
       "<p>Elle est <strong>gratuite</strong>, fonctionne <strong>hors ligne</strong> apr\u00e8s la premi\u00e8re visite, et s\u2019installe sur Android, iPhone, Windows, macOS et Linux.</p></div>" +
       '<div class="card"><h3>💻 Code source ouvert</h3>' +
       '<p>Le projet est libre et ouvert \u00e0 tous : <a href="https://github.com/DOUCKI56/pular-ajami-app-" target="_blank" rel="noopener">github.com/DOUCKI56/pular-ajami-app-</a></p></div>' +
+      '<p class="muted" style="text-align:center">👁️ Visites du site : <strong class="visit-count">' + (visitCount === null ? "\u2026" : visitCount) + "</strong></p>" +
       '<p><button class="btn gold" id="shareFromApropos">📤 Partager l\'application</button></p>' +
       '<div class="no-print">' + socialLinks() + "</div>"
     );
@@ -1664,7 +1666,28 @@
     addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }
 
+  /* ---------- Compteur de visites (anonyme, public) ---------- */
+  let visitCount = null;
+  function renderVisits(n) { $$(".visit-count").forEach((el) => (el.textContent = n)); }
+  async function bumpVisits() {
+    let local = 0;
+    try {
+      local = (parseInt(localStorage.getItem("pular-ajami.visits"), 10) || 0) + 1;
+      localStorage.setItem("pular-ajami.visits", String(local));
+    } catch (e) {}
+    renderVisits(local);
+    if (typeof fetch !== "function") return;
+    try {
+      const r = await fetch("https://abacus.jasoncameron.dev/hit/doucki56.github.io/pular-ajami-visits", { mode: "cors", cache: "no-store" });
+      if (r.ok) {
+        const j = await r.json();
+        if (j && typeof j.value === "number") { visitCount = j.value; renderVisits(j.value); }
+      }
+    } catch (e) {}
+  }
+
   migrateCourseFiles();
   if (typeof I18N !== "undefined") I18N.applyChrome();
   route();
+  bumpVisits();
 })();
