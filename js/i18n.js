@@ -170,14 +170,19 @@ const I18N = (function () {
           child.nodeValue = raw.replace(key, dict[key]);
           if (ajami) {
             const p = child.parentElement;
-            if (p && p.classList && typeof p.classList.add === "function") p.classList.add("ajami");
+            if (p && p.classList && typeof p.classList.add === "function") {
+              p.classList.add("ajami");
+              if (p.tagName === "OPTION" && p.parentElement && p.parentElement.classList && typeof p.parentElement.classList.add === "function") {
+                p.parentElement.classList.add("ajami");
+              }
+            }
           }
         }
       } else if (child.nodeType === 1) {
         if ((child.tagName === "INPUT" || child.tagName === "TEXTAREA") && child.placeholder && dict[child.placeholder] !== undefined) {
           child.placeholder = dict[child.placeholder];
         } else {
-          walk(child, dict);
+          walk(child, dict, ajami);
         }
       }
     });
