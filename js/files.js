@@ -89,9 +89,17 @@ const Files = (() => {
   /* Range les data URLs d'un contenu dans IndexedDB et les retire de l'objet
      (pour ne pas saturer localStorage). Retourne l'objet allégé. */
   async function detach(content) {
-    if (!content || !content.courses) return content;
-    for (const f of content.courses) {
-      if (f.data) { await put(f.id, f.data); delete f.data; }
+    if (!content) return content;
+    if (content.courses) {
+      for (const f of content.courses) {
+        if (f.data) { await put(f.id, f.data); delete f.data; }
+      }
+    }
+    if (content.audio) {
+      for (const k of Object.keys(content.audio)) {
+        const a = content.audio[k];
+        if (a && a.data) { await put("audio:" + k, a.data); delete a.data; }
+      }
     }
     return content;
   }
@@ -105,7 +113,18 @@ const Files = (() => {
       const d = await get(f.id);
       courses.push(d ? Object.assign({}, f, { data: d }) : f);
     }
-    return Object.assign({}, content, { courses: courses });
+    let audio = content.audio;
+    if (audio) {
+      const out = {};
+      for (const k of Object.keys(audio)) {
+        const a = audio[k];
+        if (a && a.data) { out[k] = a; continue; }
+        const d = await get("audio:" + k);
+        out[k] = d ? Object.assign({}, a, { data: d }) : a;
+      }
+      audio = out;
+    }
+    return Object.assign({}, content, { courses: courses, audio: audio });
   }
 
   return { put: put, get: get, del: del, clear: clear, attach: attach, detach: detach };

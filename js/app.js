@@ -422,7 +422,7 @@
         (L.note ? '<p class="muted">' + esc(L.note) + "</p>" : "") +
         '<div style="text-align:center;margin-top:10px">' +
         '<button class="btn small" id="hearLetter">\ud83d\udd0a \u00c9couter \u00ab ' + esc(isFf() ? L.ex.aj : L.ex.latin) + ' \u00bb</button></div></div>';
-      $("#hearLetter").addEventListener("click", () => { if (!playAudioKey("L:" + L.latin)) speak("Lettre " + L.latin + ", exemple : " + L.ex.latin); });
+      $("#hearLetter").addEventListener("click", async () => { const ok = await playAudioKey("L:" + L.latin); if (!ok) speak("Lettre " + L.latin + ", exemple : " + L.ex.latin); });
       $("#letterDetail").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     function showVowel(v) {
@@ -517,7 +517,7 @@
   binders.parler = function () {
     $("#recordBtn").addEventListener("click", toggleRecord);
     $$("[data-speak]").forEach((b) =>
-      b.addEventListener("click", () => { if (!playAudioKey(b.dataset.vkey)) speak(b.dataset.speak); }));
+      b.addEventListener("click", async () => { const ok = await playAudioKey(b.dataset.vkey); if (!ok) speak(b.dataset.speak); }));
   };
 
   routes.reviser = function () {
@@ -542,10 +542,12 @@
 
   /* ---------- Prononciations audio enregistrées (voix du formateur) ---------- */
 
-  function playAudioKey(key) {
-    const a = (Store.content().audio || {})[key];
-    if (!a) return false;
-    try { new Audio(a.data).play(); return true; } catch { return false; }
+  async function playAudioKey(key) {
+    const meta = (Store.content().audio || {})[key];
+    if (!meta) return false;
+    const d = meta.data || (await Files.get("audio:" + key));
+    if (!d) return false;
+    try { new Audio(d).play(); return true; } catch { return false; }
   }
 
   function audioLabel(key) {
@@ -1541,7 +1543,7 @@
         recRec.onstop = () => {
           stream.getTracks().forEach((t) => t.stop());
           const blob = new Blob(recChunks, { type: "audio/webm" });
-          if (blob.size > 300 * 1024) { alert("Enregistrement trop long (300 Ko max). Enregistrez plus court."); return; }
+          if (blob.size > 20 * 1024 * 1024) { alert("Enregistrement trop long (20 Mo max). Enregistrez plus court."); return; }
           const fr = new FileReader();
           fr.onload = () => {
             recData = fr.result;
@@ -1560,20 +1562,22 @@
         rbtn.classList.add("recording");
       } catch { alert("Impossible d'accéder au micro. Vérifiez les autorisations."); }
     });
-    sbtn.addEventListener("click", () => {
+    sbtn.addEventListener("click", async () => {
       if (!recData) { alert("Enregistrez d'abord votre voix."); return; }
       const c = Store.content();
       if (!c.audio) c.audio = {};
       c.audio[$("#aTarget").value] = { data: recData, date: today() };
-      persistContent(c);
+      await persistContent(c);
+      alert("\u2705 Voix enregistr\u00e9e et publi\u00e9e (" + Math.round(recData.length * 0.75 / 1024) + " Ko).");
     });
     $$('[data-play-audio]').forEach((b) =>
       b.addEventListener("click", () => playAudioKey(b.dataset.playAudio)));
     $$('[data-del-audio]').forEach((b) =>
-      b.addEventListener("click", () => {
+      b.addEventListener("click", async () => {
         if (!confirm("Supprimer cet audio ?")) return;
+        if (typeof Files !== "undefined" && Files.del) await Files.del("audio:" + b.dataset.delAudio);
         const c = Store.content();
-        if (c.audio) { delete c.audio[b.dataset.delAudio]; persistContent(c); }
+        if (c.audio) { delete c.audio[b.dataset.delAudio]; await persistContent(c); }
       }));
     $$('[data-del-vocab]').forEach((b) =>
       b.addEventListener("click", () => { if (confirm("Supprimer ce mot ?")) removeContentItem("vocabulary", b.dataset.delVocab); }));
