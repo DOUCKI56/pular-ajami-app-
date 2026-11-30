@@ -144,6 +144,12 @@
       a.href = canvas.toDataURL("image/png");
       a.click();
     });
+    $$("#penRow [data-pen]").forEach((b) =>
+      b.addEventListener("click", () => {
+        ctx.strokeStyle = b.dataset.pen;
+        $$("#penRow [data-pen]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+      }));
   }
 
   /* ---------- Enregistrement audio ---------- */
@@ -453,6 +459,10 @@
   };
 
   routes.ecrire = function () {
+    const pens = [["#111111", "noir"], ["#d93025", "rouge"], ["#188038", "vert"], ["#1a73e8", "bleu"]];
+    const pensHtml = pens.map((c) =>
+      '<button type="button" class="pen-btn' + (c[0] === "#188038" ? " active" : "") + '" data-pen="' + c[0] +
+      '" title="Stylo ' + c[1] + '" aria-label="Stylo ' + c[1] + '"></button>').join(" ");
     const options = DATA.alphabet.map((L) =>
       '<option value="' + esc(L.aj) + '">' + (isFf() ? esc(L.aj) + " \u2014 " + esc(L.latin) : esc(L.name) + " (" + esc(L.latin) + ")") + "</option>").join("");
     const words = D.vocabulary.map((w) =>
@@ -464,6 +474,7 @@
       '<label for="pickLetter">Lettre</label><select id="pickLetter">' + options + "</select>" +
       '<label for="pickWord">… ou mot complet</label><select id="pickWord"><option value="">— choisir un mot —</option>' + words + "</select>" +
       '<div class="write-ref ajami" id="writeRef">' + esc(DATA.alphabet[0].aj) + "</div>" +
+      '<div id="penRow" style="text-align:center;margin:6px 0"><span class="muted">\uD83D\uDDA5\uFE0F Stylo :</span> ' + pensHtml + "</div>" +
       '<canvas id="board" width="560" height="260"></canvas>' +
       '<div style="text-align:center">' +
       '<button class="btn small ghost" id="clearBoard">🧽 Effacer</button> ' +

@@ -189,6 +189,14 @@ label { display: block; font-weight: 600; font-size: .85rem; margin: 10px 0 4px;
 .progressbar > div { height: 100%; background: var(--green); width: 0; transition: width .3s; }
 .quiz-ajami { font-size: 3rem; text-align: center; margin: 18px 0; }
 
+/* ---------- Stylos du tableau d'écriture ---------- */
+.pen-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid #fff; outline: 2px solid var(--muted);
+  cursor: pointer; margin: 0 3px; padding: 0; vertical-align: middle;
+}
+.pen-btn.active { outline: 3px solid var(--gold); }
+
 /* Séances / salle de cours */
 .session-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
 .meta { color: var(--muted); font-size: .82rem; }
