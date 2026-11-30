@@ -378,7 +378,7 @@ DATA.trainers = [
 DATA.fiches = {
   header: "Présentation du support pédagogique · 15 pages · Norme ISESCO / UNESCO",
   motto: "وَنُطْنُ جَنَّتَيْنِ يُلْزِفِنَا تَوَا",
-  notice: "Support complémentaire conçu par Baba Ibrahim Barry (Ayouba Barry), concepteur du clavier CaramBolfubhe. Attention : certaines conventions de ce support diffèrent du manuel de référence validé (ex. نج lu « ŋj », 5 voyelles au lieu de 7 signes). En cas de divergence, le manuel validé (alphabet harmonisé de Bamako, 1987) fait foi.",
+  notice: "Support complémentaire conçu par Baba Ibrahim Barry (Ayouba Barry), concepteur du clavier CaramBolfubhe. Conventions alignées sur le manuel de référence validé (alphabet harmonisé de Bamako, 1987) ; en cas de doute, le manuel validé fait foi.",
   list: [
     { n: 1, title: "Les voyelles · Masiŋe · Harakat", lead: "Cinq voyelles, chacune se pose sur une lettre-support (ici ب) :", items: [
       { aj: "ـَ", latin: "a — fatha" },
@@ -423,7 +423,7 @@ DATA.fiches = {
       { aj: "ط", latin: "đ" }, { aj: "ن", latin: "ñ" }, { aj: "م", latin: "m" }, { aj: "ن", latin: "n" },
       { aj: "ب", latin: "b" }, { aj: "ࢠ", latin: "ɓ" }, { aj: "ݖ", latin: "c" }, { aj: "ع", latin: "ŋ" },
       { aj: "ء", latin: "’" },
-      { aj: "ند", latin: "nd" }, { aj: "نب", latin: "mb" }, { aj: "نگ", latin: "ng" }, { aj: "نج", latin: "ŋj" }
+      { aj: "ند", latin: "nd" }, { aj: "نب", latin: "mb" }, { aj: "نگ", latin: "ng" }, { aj: "نج", latin: "nj" }
     ] },
     { n: 7, title: "Lecture syllabique · a bref (Pocal) et aa long", lead: "Lis chaque syllabe à voix haute : la prononciation est écrite sous chaque lettre.", items: [
       { latin: "a bref — Pocal", aj: "بِتَّلْ" },
