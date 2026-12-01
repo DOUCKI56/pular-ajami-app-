@@ -902,20 +902,55 @@
     if (sh) sh.addEventListener("click", shareApp);
   };
 
+  const PROPOS = {
+    fr: {
+      h1: "\u2139\ufe0f \u00c0 propos",
+      cards: [
+        { t: "\ud83d\udcdc Une \u00e9criture ancienne et pleine",
+          b: `<p>Le pular (fulfulde) s\u2019\u00e9crit en <strong>ajami</strong> \u2014 caract\u00e8res arabes adapt\u00e9s \u2014 depuis plusieurs si\u00e8cles. Les manuscrits peuls en ajami sont parmi les plus anciens \u00e9crits de la r\u00e9gion : bien des textes que nous lisons aujourd\u2019hui en latin ou en adlam ont d\u2019abord \u00e9t\u00e9 r\u00e9dig\u00e9s en ajami.</p><p>L\u2019ajami harmonis\u00e9 peut tout exprimer en pular : r\u00e9cits, sciences, po\u00e9sie, enseignements religieux et vie quotidienne.</p>` },
+        { t: "\ud83e\udd1d L\u2019harmonisation",
+          b: `<p>Pour que tous \u00e9crivent de la m\u00eame fa\u00e7on, les sp\u00e9cialistes ont harmonis\u00e9 l\u2019alphabet ajami (r\u00e9f\u00e9rence : <strong>alphabet harmonis\u00e9 de Bamako, 1987</strong>, norme ISESCO / UNESCO). Cette application suit le <strong>Manuel de transcription Ajami Pulaar \u21c4 Latin harmonis\u00e9</strong> et le support p\u00e9dagogique de <strong>Baba Ibrahim Barry (Ayouba Barry)</strong>, concepteur du clavier CaramBolfubhe.</p><p>Clavier pulaar ajami : <a href="https://keyman.com/keyboards/carambolfulbhe" target="_blank" rel="noopener">keyman.com/keyboards/carambolfulbhe</a></p>` },
+        { t: "\ud83c\udfaf La mission de cette application",
+          b: `<p>L\u2019\u00e9criture ajami pulaar est menac\u00e9e de disparition. Cette application aide \u00e0 la <strong>p\u00e9renniser</strong> et \u00e0 la <strong>faire conna\u00eetre</strong> : lire, \u00e9crire, parler, r\u00e9viser, avec une salle de cours connect\u00e9e, des devoirs corrig\u00e9s et des documents imprimables.</p><p>Elle est <strong>gratuite</strong>, fonctionne <strong>hors ligne</strong> apr\u00e8s la premi\u00e8re visite, et s\u2019installe sur Android, iPhone, Windows, macOS et Linux.</p>` }
+      ]
+    },
+    fl: {
+      h1: "\u2139\ufe0f Fii mun",
+      cards: [
+        { t: "\ud83d\udcdc Winndugol \u0253ooyngol e heewngol",
+          b: `<p>Pulaar (fulfulde) winndirtee ko e <strong>ajami</strong> \u2014 alkule aarabu \u0253eydaa\u0257e \u2014 gila e teemedde duu\u0253i \u0257uu\u0257\u0253i. Binndan\u0257e Ful\u0253e e ajami ko gooto e binndan\u0257e \u0253ur\u0257e \u0253ooyde e nokku hee : ko \u0257uu\u0253i e binndan\u0257e \u0257e en ndayngata hannde e latin walla adlam, ko e ajami \u0253e cosi \u0257e. <strong>Ajami harmonis\u00e9</strong> waawi humpitaade fof e pulaar : t\u00e2riikaaji, ganndal, yimre, ja\u014bde diina e nguurndam \u00f1alnde kala.</p>` },
+        { t: "\ud83e\udd1d Jaa\u0253ondiral",
+          b: `<p>Fii yo fof winndu e laawol gootol, karallo'en \u0253en harmonisasiima alkule ajami (e wiyde : <strong>alkule harmonis\u00e9 Bamako, 1987</strong>, sariya ISESCO / UNESCO). Oo app (application) jokki <strong>Deftere winndugol Ajami Pulaar \u21c4 Latin harmonis\u00e9</strong> e ka\u0253ir\u0257e janngingol <strong>Baba Ibrahim Barry (Ayouba Barry)</strong>, cosoowo kinndirgal CaramBolfubhe.</p><p>Kinndirgal pulaar ajami : <a href="https://keyman.com/keyboards/carambolfulbhe" target="_blank" rel="noopener">keyman.com/keyboards/carambolfulbhe</a></p>` },
+        { t: "\ud83c\udfaf Gollal oo app",
+          b: `<p>Winndugol ajami pulaar ina woni e bone majjere. Oo app ina walla fii \u0253uum yo \u0253um <strong>duum e anndee</strong> : tarugol, winndugol, haalugol, \u0257emmbindingol, e suudu janngirdu jokkondirndu, golle galle \u0257e ndewtaa, e binndan\u0257e \u0257e mbaawi winnditeede. Ko \u0257um meere, ina golla <strong>e nder internet</strong> (hors ligne) \u0253aawo njillu gadano, ina waawi wa\u0257eede e Android, iPhone, Windows, macOS e Linux.</p>` }
+      ]
+    },
+    ff: {
+      h1: "\u2139\ufe0f فِي مُنْ",
+      cards: [
+        { t: "\ud83d\udcdc وِنَّدُگٝلْ ࢠٝيْنْگٝلْ إࣹ هࣹيْنْگٝلْ",
+          b: `<p>پُلَرْ (فُلْفُلْدࣹ) وِنِّرْتࣹيْ كٝ إࣹ <strong>عَجَمِي</strong> \u2014 أَلْكُلࣹ عَرَبُ ࢠࣹيْدَاطࣹ \u2014 گِلَ إࣹ تࣹيْمࣹدّࣹ دُوࢠِ طُّطِّ. بِنْدَنْطࣹ فُلْࢠࣹ إࣹ عَجَمِي كٝ گٝوتٝ إࣹ بِنْدَنْطࣹ ࢠُرْطࣹ ࢠٝيْدࣹ إࣹ نٝكُّ هࣹيْ : كٝ طُّطِّ إࣹ بِنْدَنْطࣹ طࣹ إࣹنْ نْدَيْيْنْگَتَا هَنْدࣹ إࣹ لَتِنْ وَلَّ أَدْلَمْ، كٝ إࣹ عَجَمِي ࢠࣹ ݖٝسِ طࣹ. <strong>عَجَمِي هَرْمٝنِيزࣹ</strong> وَاوِي هُمْپِتَادࣹ فٝفْ إࣹ پُلَرْ : تَارِيكَاجِ، گَنَّدَلْ، يِمْرࣹ، جَنْدࣹ دِينَا إࣹ نْگُورْنْدَمْ ݧَلْنْدࣹ كَلَ.</p>` },
+        { t: "\ud83e\udd1d جَاࢠٝونْدِرَلْ",
+          b: `<p>فِي يٝ فٝفْ وِنْدُ إࣹ لَاوٝلْ گٝوتٝلْ، كَرَلّٝءࣹنْ ࢠࣹنْ هَرْمٝنِيزَاسِيمَ أَلْكُلࣹ عَجَمِي (إࣹ وِيدࣹ : <strong>أَلْكُلࣹ هَرْمٝنِيزࣹ بَمَكٝ، ١٩٨٧</strong>، سَرِيَ إِيسِسْكٝ / يُونࣹسْكٝ). أٝوْ أَبْ جٝكِّ <strong>دࣹفْتࣹرࣹ وِنَّدُگٝلْ عَجَمِي پُلَرْ ⇄ لَتِنْ هَرْمٝنِيزࣹ</strong> إࣹ كَࢠِرْطࣹ جَنِّنْگٝلْ <strong>بَابَ إِبْرَاهِيمْ بَارِّ (أَيُوبَ بَارِّ)</strong>، ݖٝسٝوْوٝ كِنَّرْگَلْ كَرَامْبٝلْفُبْهࣹ.</p><p>كِنَّرْگَلْ پُلَرْ عَجَمِي : <a href="https://keyman.com/keyboards/carambolfulbhe" target="_blank" rel="noopener">keyman.com/keyboards/carambolfulbhe</a></p>` },
+        { t: "\ud83c\udfaf گٝلَّلْ أٝوْ أَبْ",
+          b: `<p>وِنَّدُگٝلْ عَجَمِي پُلَرْ إِنَ وٝنِ إࣹ بٝنࣹ مَجِّرࣹ. أٝوْ أَبْ إِنَ وَلَّ فِي طُّمْ يٝ <strong>طُمْ دُومْ إࣹ أَنْدࣹيْ</strong> : تَرُگٝلْ، وِنَّدُگٝلْ، هَالُگٝلْ، طࣹمِّنْدِنْگٝلْ، إࣹ سُودُ جَنِّرْدُ جٝكّٝنْدِرْنْدُ، گٝلّࣹ گَلّࣹ طࣹ نْدࣹوْتَ، إࣹ بِنْدَنْطࣹ طࣹ مْبَاوِي وِنِّتࣹيْدࣹ. <strong>كٝ طُمْ مࣹيْرࣹ</strong>، إِنَ گٝلَّ <strong>إࣹ نْدࣹرْ إِنْتࣹرْنࣹتْ</strong> (هٝرْ لِينْيࣹ) ࢠَّوْوٝ نْجِلُّ گَدَنٝ، إِنَ وَاوِي وَطࣹيْدࣹ إࣹ أَنْدْرٝيِيدْ، إِيفٝونْ، وِنْدٝوْسْ، مَاكْٝئٝسْ إࣹ لِينُوكْسْ.</p>` }
+      ]
+    }
+  };
+
   routes.apropos = function () {
+    const l = (typeof I18N !== "undefined") ? I18N.lang() : "fr";
+    const P = PROPOS[l] || PROPOS.fr;
+    const aj = l === "ff";
+    const at = aj ? ' class="ajami" lang="ar"' : "";
     return (
-      '<h1>\u2139\ufe0f \u00c0 propos</h1>' +
-      '<div class="card"><h3>📜 Une \u00e9criture ancienne et pleine</h3>' +
-      "<p>Le pular (fulfulde) s\u2019\u00e9crit en <strong>ajami</strong> \u2014 caract\u00e8res arabes adapt\u00e9s \u2014 depuis plusieurs si\u00e8cles. Les manuscrits peuls en ajami sont parmi les plus anciens \u00e9crits de la r\u00e9gion : bien des textes que nous lisons aujourd\u2019hui en latin ou en adlam ont d\u2019abord \u00e9t\u00e9 r\u00e9dig\u00e9s en ajami.</p>" +
-      "<p>L\u2019ajami harmonis\u00e9 peut tout exprimer en pular : r\u00e9cits, sciences, po\u00e9sie, enseignements religieux et vie quotidienne.</p></div>" +
-      '<div class="card"><h3>🤝 L\'harmonisation</h3>' +
-      "<p>Pour que tous \u00e9crivent de la m\u00eame fa\u00e7on, les sp\u00e9cialistes ont harmonis\u00e9 l\'alphabet ajami (r\u00e9f\u00e9rence : <strong>alphabet harmonis\u00e9 de Bamako, 1987</strong>, norme ISESCO / UNESCO). Cette application suit le <strong>Manuel de transcription Ajami Pulaar \u21c4 Latin harmonis\u00e9</strong> et le support p\u00e9dagogique de <strong>Baba Ibrahim Barry (Ayouba Barry)</strong>, concepteur du clavier CaramBolfubhe.</p>" +
-      '<p>Clavier pulaar ajami : <a href="https://keyman.com/keyboards/carambolfulbhe" target="_blank" rel="noopener">keyman.com/keyboards/carambolfulbhe</a></p></div>' +
-      '<div class="card"><h3>🎯 La mission de cette application</h3>' +
-      "<p>L\u2019\u00e9criture ajami pulaar est menac\u00e9e de disparition. Cette application aide \u00e0 la <strong>p\u00e9renniser</strong> et \u00e0 la <strong>faire conna\u00eetre</strong> : lire, \u00e9crire, parler, r\u00e9viser, avec une salle de cours connect\u00e9e, des devoirs corrig\u00e9s et des documents imprimables.</p>" +
-      "<p>Elle est <strong>gratuite</strong>, fonctionne <strong>hors ligne</strong> apr\u00e8s la premi\u00e8re visite, et s\u2019installe sur Android, iPhone, Windows, macOS et Linux.</p></div>" +
-      '<p class="muted" style="text-align:center">👁️ Visites du site : <strong class="visit-count">' + (visitCount === null ? "\u2026" : visitCount) + "</strong></p>" +
-      '<p><button class="btn gold" id="shareFromApropos">📤 Partager l\'application</button></p>' +
+      "<h1" + at + ">" + P.h1 + "</h1>" +
+      P.cards.map((c) =>
+        '<div class="card"><h3' + at + ">" + c.t + "</h3>" +
+        "<div" + at + ">" + c.b + "</div></div>"
+      ).join("") +
+      '<p class="muted" style="text-align:center">\ud83d\udc41\ufe0f Visites du site : <strong class="visit-count">' + (visitCount === null ? "\u2026" : visitCount) + "</strong></p>" +
+      '<p><button class="btn gold" id="shareFromApropos">\ud83d\udce4 Partager l\u2019application</button></p>' +
       '<div class="no-print">' + socialLinks() + "</div>"
     );
   };
