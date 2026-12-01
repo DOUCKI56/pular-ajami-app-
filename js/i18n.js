@@ -136,7 +136,68 @@ const I18N = (function () {
       "Enregistrer": "Danndu",
       "Apprenant": "Janngoowo",
       "Enseignant": "Jannginoowo"
-    }
+    },
+    en: {
+      "Accueil": "Home",
+      "Lire — l'alphabet": "Read — Alphabet",
+      "Fiches pédagogiques": "Teaching cards",
+      "Écrire — atelier": "Write — Workshop",
+      "Parler — prononciation": "Speak — Pronunciation",
+      "Réviser — quiz": "Revise — Quiz",
+      "Salle de cours": "Classroom",
+      "Poser une question": "Ask a question",
+      "Déposer un devoir": "Submit homework",
+      "Documents (PDF)": "Documents (PDF)",
+      "Partager (QR)": "Share (QR)",
+      "À propos": "About",
+      "Clavier ajami": "Ajami keyboard",
+      "Administration": "Administration",
+      "Paramètres": "Settings",
+      "Lire": "Read",
+      "Écrire": "Write",
+      "Quiz": "Quiz",
+      "Cours": "Lessons",
+      "Installer": "Install",
+      "séances terminées": "lessons completed",
+      "lettres harmonisées": "harmonized letters",
+      "quiz tentés": "quizzes attempted",
+      "devoirs déposés": "homework submitted",
+      "Commencer": "Start",
+      "Ouvrir": "Open",
+      "Se tester": "Test yourself",
+      "Entrer": "Enter",
+      "Télécharger": "Download",
+      "Découvrir": "Discover",
+      "Partager": "Share",
+      "Enregistrer": "Save",
+      "Apprenant": "Learner",
+      "Enseignant": "Teacher",
+      "Découvrez les lettres et les 4 consonnes prénasalisées de l'alphabet ajami harmonisé, leurs formes et leurs sons.": "Discover the letters and the 4 prenasalized consonants of the harmonized Ajami alphabet, their shapes and their sounds.",
+      "Atelier d'écriture : entraînez-vous à tracer les lettres et les mots.": "Writing workshop: practise tracing letters and words.",
+      "Écoutez la prononciation et enregistrez-vous.": "Listen to the pronunciation and record yourself.",
+      "Quiz de révision : alphabet, voyelles, vocabulaire.": "Revision quizzes: alphabet, vowels, vocabulary.",
+      "Posez vos questions aux formateurs.": "Ask your questions to the trainers.",
+      "Déposez vos devoirs et consultez les corrections.": "Submit your homework and view the corrections.",
+      "PDF et fichiers légers à télécharger.": "Light PDF files to download.",
+      "Faites connaître l'ajami pulaar : envoyez l'application à vos contacts.": "Spread the word about Pular Ajami: send the app to your contacts.",
+      "Histoire de l'écriture ajami pulaar et mission de cette application.": "History of Pular Ajami writing and the mission of this app.",
+      "📥 Documents téléchargeables": "📥 Downloadable documents",
+      "Fichiers légers (quelques Ko) consultables hors ligne. Les PDF sont aussi imprimables.": "Light files (a few KB) usable offline. PDFs can also be printed.",
+      "⚙️ Paramètres": "⚙️ Settings",
+      "Votre nom d'apprenant": "Your learner name",
+      "Mon rôle": "My role",
+      "Vous êtes :": "You are:",
+      "Revenir en simple apprenant": "Switch back to simple learner",
+      "Réinitialiser": "Reset",
+      "Tout réinitialiser": "Reset everything",
+      "🏫 Salle de cours connectée": "🏫 Connected classroom",
+      "💾 Enregistrer la connexion": "💾 Save the connection",
+      "⬇️ Recevoir les contenus de la classe": "⬇️ Receive class content",
+      "🖨️ Imprimer l'affiche": "🖨️ Print the poster",
+      "📤 Partager le lien": "📤 Share the link",
+      "⌨️ Activer le clavier ajami": "⌨️ Activate the Ajami keyboard",
+      "Guide d'utilisation": "User guide"
+    },
   };
 
   const VIEWS = {
@@ -151,13 +212,17 @@ const I18N = (function () {
     fl: { accueil: "Galle", lire: "Janngugol", fiches: "Janngirɗe", ecrire: "Windugol", parler: "Wowlugol",
           reviser: "Rewtagol", cours: "Suudu janngirde", formateurs: "Nulal", devoirs: "Golle",
           documents: "Binndi", qrcode: "Yaltinde", apropos: "Ko fayti e", clavier: "Ñoggirde",
-          admin: "Njuɓɓudi", parametres: "Teeltugol", seance: "Janngirde" }
+          admin: "Njuɓɓudi", parametres: "Teeltugol", seance: "Janngirde" },
+    en: { accueil: "Home", lire: "Read", fiches: "Cards", ecrire: "Write", parler: "Speak",
+          reviser: "Revise", cours: "Classroom", formateurs: "Trainers", devoirs: "Homework",
+          documents: "Documents", qrcode: "Share", apropos: "About", clavier: "Keyboard",
+          admin: "Administration", parametres: "Settings", seance: "Lesson" }
   };
 
   function lang() {
     if (typeof Store === "undefined") return "fr";
     const l = Store.get("uiLang", "fr");
-    return (l === "ar" || l === "ff" || l === "fl") ? l : "fr";
+    return (l === "ar" || l === "en" || l === "ff" || l === "fl") ? l : "fr";
   }
 
   function walk(node, dict, ajami) {
@@ -211,7 +276,7 @@ const I18N = (function () {
   }
 
   function setLang(l) {
-    if (typeof Store !== "undefined") Store.set("uiLang", (l === "ar" || l === "ff" || l === "fl") ? l : "fr");
+    if (typeof Store !== "undefined") Store.set("uiLang", (l === "ar" || l === "en" || l === "ff" || l === "fl") ? l : "fr");
   }
 
   /* ---- Transcription automatique latin -> ajami (mode « Pular ajami ») ----
