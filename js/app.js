@@ -832,6 +832,7 @@
       '<div class="notice">' + esc(F.notice) + "</div>" +
       '<p class="lead">' + esc(F.header) + "</p>" +
       '<p style="text-align:center;font-size:1.6rem"><span class="ajami">' + esc(F.motto) + "</span></p>" +
+      (F.motto2 ? '<p style="text-align:center;font-size:1.25rem"><span class="ajami">' + esc(F.motto2) + "</span></p>" : "") +
       F.list.map(card).join("") +
       '<div class="card"><h3>Cr\u00e9dits</h3>' +
       '<p>Support con\u00e7u par <strong>Baba Ibrahim Barry (Ayouba Barry)</strong> \u2014 concepteur du clavier CaramBolfubhe \u00b7 cr\u00e9ateur du Labo4.</p>' +

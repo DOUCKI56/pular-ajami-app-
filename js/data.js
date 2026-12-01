@@ -382,6 +382,7 @@ DATA.trainers = [
 DATA.fiches = {
   header: "Présentation du support pédagogique · 15 pages · Norme ISESCO / UNESCO",
   motto: "وِنْندࣹنْ جَنْنگࣹنْ بِنْندِ پُلَرْ فِنَاتَوَا",
+  motto2: "وَنُطْنُ جَنَّتَيْنِ يُلْزِفِنَا تَوَا",
   notice: "Support complémentaire conçu par Baba Ibrahim Barry (Ayouba Barry), concepteur du clavier CaramBolfubhe. Conventions alignées sur le manuel de référence validé (alphabet harmonisé de Bamako, 1987) ; en cas de doute, le manuel validé fait foi.",
   list: [
     { n: 1, title: "Les voyelles · Masiŋe · Harakat", lead: "Cinq voyelles, chacune se pose sur une lettre-support (ici ب) :", items: [
