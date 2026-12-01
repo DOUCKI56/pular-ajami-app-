@@ -914,8 +914,6 @@
       '<div class="card"><h3>🎯 La mission de cette application</h3>' +
       "<p>L\u2019\u00e9criture ajami pulaar est menac\u00e9e de disparition. Cette application aide \u00e0 la <strong>p\u00e9renniser</strong> et \u00e0 la <strong>faire conna\u00eetre</strong> : lire, \u00e9crire, parler, r\u00e9viser, avec une salle de cours connect\u00e9e, des devoirs corrig\u00e9s et des documents imprimables.</p>" +
       "<p>Elle est <strong>gratuite</strong>, fonctionne <strong>hors ligne</strong> apr\u00e8s la premi\u00e8re visite, et s\u2019installe sur Android, iPhone, Windows, macOS et Linux.</p></div>" +
-      '<div class="card"><h3>💻 Code source ouvert</h3>' +
-      '<p>Le projet est libre et ouvert \u00e0 tous : <a href="https://github.com/DOUCKI56/pular-ajami-app-" target="_blank" rel="noopener">github.com/DOUCKI56/pular-ajami-app-</a></p></div>' +
       '<p class="muted" style="text-align:center">👁️ Visites du site : <strong class="visit-count">' + (visitCount === null ? "\u2026" : visitCount) + "</strong></p>" +
       '<p><button class="btn gold" id="shareFromApropos">📤 Partager l\'application</button></p>' +
       '<div class="no-print">' + socialLinks() + "</div>"
