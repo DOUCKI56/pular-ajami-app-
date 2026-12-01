@@ -11,6 +11,23 @@
   /* mode « Pular ajami » : l'ajami doit dominer l'affichage (lire, écrire...) */
   const isFf = () => (typeof I18N !== "undefined" && I18N.lang() === "ff");
   let SYL = []; // syllabaire complet (Lire) : [{aj, lat}, ...]
+  /* liste partagée des 182 syllabes (26 lettres x 7 formes) : Lire + Administration (audio) */
+  function sylFormsList() {
+    const FORMS = [
+      { d: "\u064e", v: "a" }, { d: "\u064f", v: "u" }, { d: "\u0650", v: "i" },
+      { d: "\u065d", v: "o" }, { d: "\u08f9", v: "e" },
+      { d: "\u0651", v: null }, { d: "\u0652", v: null },
+    ];
+    const out = [];
+    D.alphabet.forEach((L) => {
+      const base = L.latin;
+      FORMS.forEach((f) => {
+        const lat = f.v ? base + f.v : (f.d === "\u0651" ? (L.prenasal ? base[0] + base : base + base) : base);
+        out.push({ aj: L.aj + f.d, lat: lat });
+      });
+    });
+    return out;
+  }
   const today = () => new Date().toISOString().slice(0, 10);
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const ROLE_LABEL = { learner: "Apprenant", teacher: "Enseignant", admin: "Administrateur" };
@@ -392,24 +409,14 @@
       '<span class="aj">' + esc(d.aj) + "</span>" +
       '<div class="lt' + (isFf() ? " muted" : "") + '">' + esc(d.sound) + "</div>" +
       '<div class="tag"><span class="badge gold">' + esc(d.name) + "</span></div></div>").join("");
-    const SYL_FORMS = [
-      { d: "\u064e", v: "a" },
-      { d: "\u064f", v: "u" },
-      { d: "\u0650", v: "i" },
-      { d: "\u065d", v: "o" },
-      { d: "\u08f9", v: "e" },
-      { d: "\u0651", v: null },
-      { d: "\u0652", v: null },
-    ];
-    SYL = [];
-    const syllabary = D.alphabet.map((L) => {
+    SYL = sylFormsList();
+    const syllabary = D.alphabet.map((L, li) => {
       const base = L.latin;
-      const btns = SYL_FORMS.map((f) => {
-        const lat = f.v ? base + f.v : (f.d === "\u0651" ? (L.prenasal ? base[0] + base : base + base) : base);
-        SYL.push({ aj: L.aj + f.d, lat: lat });
-        return '<button type="button" class="syl-btn" data-syl="' + (SYL.length - 1) + '">' +
-          '<span class="aj ajami">' + esc(L.aj + f.d) + "</span>" +
-          '<span class="lt' + (isFf() ? " muted" : "") + '">' + esc(lat) + "</span></button>";
+      const btns = SYL.slice(li * 7, li * 7 + 7).map((s, fi) => {
+        const idx = li * 7 + fi;
+        return '<button type="button" class="syl-btn" data-syl="' + idx + '">' +
+          '<span class="aj ajami">' + esc(s.aj) + "</span>" +
+          '<span class="lt' + (isFf() ? " muted" : "") + '">' + esc(s.lat) + "</span></button>";
       }).join("");
       return '<div class="card syl-group">' +
         '<div class="syl-head"><span class="aj ajami">' + esc(L.aj) + "</span>" +
@@ -596,6 +603,11 @@
     if (key.startsWith("L:")) {
       const l = D.alphabet.find((x) => x.latin === key.slice(2));
       return l ? "lettre " + l.latin + " (" + l.name + ")" : key.slice(2);
+    }
+    if (key.startsWith("S:")) {
+      const l = key.slice(2);
+      const sy = sylFormsList().find((x) => x.lat === l);
+      return sy ? "syllabe " + sy.lat + " \u2014 " + sy.aj : l;
     }
     return key;
   }
@@ -1334,9 +1346,10 @@
       vocabList +
 
       '<h2>🎙️ Prononciations audio — votre voix (' + Object.keys(c.audio || {}).length + ')</h2>' +
-      '<div class="card"><label for="aTarget">Mot ou lettre à prononcer</label><select id="aTarget">' +
+      '<div class="card"><label for="aTarget">Mot, lettre ou syllabe à prononcer</label><select id="aTarget">' +
       D.vocabulary.map((w) => '<option value="V:' + esc(w.id || w.latin) + '">mot : ' + esc(w.latin) + ' — ' + esc(w.fr) + '</option>').join("") +
       D.alphabet.map((L) => '<option value="L:' + esc(L.latin) + '">lettre : ' + esc(L.latin) + ' (' + esc(L.name) + ')</option>').join("") +
+      sylFormsList().map((sy) => '<option value="S:' + esc(sy.lat) + '">syllabe : ' + esc(sy.lat) + ' \u2014 ' + esc(sy.aj) + '</option>').join("") +
       '</select>' +
       '<p style="margin-top:10px"><button class="btn" id="recordAudioBtn">🎙️ Enregistrer ma voix</button> ' +
       '<button class="btn gold" id="saveAudio" disabled>💾 Sauvegarder la prononciation</button></p>' +
