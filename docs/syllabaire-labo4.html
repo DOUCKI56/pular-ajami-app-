@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Syllabaire جِنْكِنْ پُلَّر — Lecture initiale</title>
+<style>
+  :root {
+    --fond: #fbf8f2;
+    --carte: #ffffff;
+    --encre: #26303f;
+    --doux: #6b7280;
+    --vert: #0d7a5f;
+    --vert-pale: #e6f3ee;
+    --or: #b98a3c;
+    --or-pale: #f6eedd;
+    --bleu: #3b6fa0;
+    --bleu-pale: #e8f0f8;
+    --terre: #a35a35;
+    --terre-pale: #f8e9e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--fond);
+    color: var(--encre);
+    line-height: 1.65;
+  }
+  .ar {
+    font-family: "Amiri", "Scheherazade New", "Traditional Arabic", "Noto Naskh Arabic", serif;
+    direction: rtl;
+  }
+  header {
+    background: linear-gradient(120deg, var(--vert), #149073 60%, var(--or));
+    color: #fff;
+    text-align: center;
+    padding: 44px 20px 34px;
+  }
+  header h1 { margin: 0; font-weight: 600; font-size: 1.7rem; }
+  header .ar { font-size: 2.1rem; margin: 14px 0 6px; }
+  header p { margin: 4px 0 0; opacity: .92; font-size: .95rem; }
+  nav.sommaire {
+    max-width: 900px;
+    margin: 26px auto 0;
+    padding: 0 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  nav.sommaire a {
+    background: var(--carte);
+    color: var(--vert);
+    text-decoration: none;
+    border: 1px solid var(--vert-pale);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: .85rem;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 18px 60px; }
+  section.page {
+    background: var(--carte);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin: 22px 0;
+    border-top: 4px solid var(--or);
+    box-shadow: 0 1px 8px rgba(38,48,63,.06);
+    scroll-margin-top: 16px;
+  }
+  section.page h2 {
+    margin: 0 0 2px;
+    font-weight: 600;
+    color: var(--vert);
+    font-size: 1.15rem;
+  }
+  section.page .lettre-titre {
+    font-family: "Amiri", "Traditional Arabic", serif;
+    font-size: 1.5rem;
+    color: var(--or);
+  }
+  .syllabes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 4px;
+  }
+  .syllabes span {
+    font-family: "Amiri", "Traditional Arabic", serif;
+    font-size: 1.45rem;
+    background: var(--vert-pale);
+    color: #145243;
+    border-radius: 8px;
+    padding: 2px 12px;
+  }
+  .syllabes.longues span { background: var(--bleu-pale); color: #2c5578; }
+  .ligne {
+    margin: 12px 0 0;
+    font-family: "Amiri", "Traditional Arabic", serif;
+    font-size: 1.35rem;
+    direction: rtl;
+    text-align: right;
+  }
+  .ligne.mots { color: #4a3b2a; }
+  .phrase {
+    margin: 12px 0 0;
+    font-family: "Amiri", "Traditional Arabic", serif;
+    font-size: 1.3rem;
+    direction: rtl;
+    text-align: right;
+    color: #8f2f2f;
+    background: var(--terre-pale);
+    border-radius: 8px;
+    padding: 8px 14px;
+  }
+  .lecture {
+    margin: 6px 0 0;
+    font-size: .88rem;
+    color: var(--doux);
+    font-style: italic;
+  }
+  .ok { }
+  .notice {
+    background: var(--or-pale);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: .92rem;
+    margin: 18px 0;
+  }
+  footer {
+    text-align: center;
+    color: var(--doux);
+    font-size: .88rem;
+    padding: 20px;
+    border-top: 1px solid #e5ddcb;
+  }
+  @media print {
+    body { background: #fff; }
+    header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section.page { box-shadow: none; border: 1px solid #e5ddcb; page-break-inside: avoid; }
+    nav.sommaire { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Syllabaire de lecture initiale</h1>
+  <p class="ar">جِنْكِنْ پُلَّر</p>
+  <p>Transcription Labo4 · 30 pages connues (séries 1 à 4) · reçues le 28/11/2026</p>
+</header>
+
+<nav class="sommaire">
+  <a href="#p1">أ</a> <a href="#p2">ب</a> <a href="#p3">ت</a> <a href="#p4">ط</a>
+  <a href="#p5">ج</a> <a href="#p6">ح</a> <a href="#p7">ر</a> <a href="#p8">س</a>
+  <a href="#p9">ظ</a> <a href="#p10">ݝ</a> <a href="#p11">ن</a> <a href="#p12">ف</a>
+  <a href="#p13">ق</a> <a href="#p14">ك</a> <a href="#p15">ل</a> <a href="#p16">م</a>
+  <a href="#p17">ن</a> <a href="#p18">ڃ</a> <a href="#p19">ݧ</a> <a href="#p20">ند</a>
+  <a href="#p21">ه</a> <a href="#p22">و</a> <a href="#p23">ي</a>
+  <a href="#p24">بْ</a> <a href="#p25">پْ</a> <a href="#p26">دْ</a> <a href="#p27">گْ</a> <a href="#p28">ثْ</a>
+</nav>
+
+<main>
+
+  <div class="notice">
+    Lecture des syllabes : brèves (a, i, u, o = ٝ) puis longues (aa, ii, uu, oo, ee = ءࣹي), suivies d'une rangée de mots puis d'une phrase d'exercice introduite par la consigne <span class="ar">فࣹلْݖٍ وٝوْ</span> (Felcin wow, « lis et dis »). Les mots suivis d'un pointillé sont des lectures à confirmer.
+  </div>
+
+  <section class="page" id="p1">
+    <h2><span class="lettre-titre">أ</span> · a</h2>
+    <div class="syllabes"><span>أَ</span><span>أِ</span><span>أُ</span><span>أٝ</span></div>
+    <div class="syllabes longues"><span>أَا</span><span>إِي</span><span>أُو</span><span>أٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots">عَاٰلِمُ · أَرْ · أَوْ · إِحْبَتُ · أَرْ · إِرْتَ</p>
+    <p class="ligne mots">أَنْدِگَلْ · أَونْگَلْ · أَومْگَلْ · أَگْوُ · أَنْوُ · إَنْوُو · إِنْطَنْ · إِيرْدُ · إَوْلْ</p>
+    <p class="phrase">فࣹلْݖٍ وٝوْ : أَنْدُگَلْ أَنْدا لَكْ فُطُوْدْ گَنْدَلْ</p>
+  </section>
+
+  <section class="page" id="p2">
+    <h2><span class="lettre-titre">ب</span> · b</h2>
+    <div class="syllabes"><span>بَ</span><span>بِ</span><span>بُ</span><span>بٝ</span></div>
+    <div class="syllabes longues"><span>بَا</span><span>بِي</span><span>بُو</span><span>بٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots">بَابْ · بَالْ · بِرْمَ · بِمَنْ · بِنْطِ · بَوْطِ · بِنْ · بُوتْ</p>
+    <p class="ligne mots">بَوْبْ · بَوْفْ · بَنْتْ · بَرْتْ · بَرْلْ</p>
+    <p class="phrase">نَرْمَ بِمَنْ إِ جِنْكِنْ بِنْطِ إِ تَاوْ بِنْ لَكْ نَنْدْ مِيْدِ إِ يَاٰطُ بِرْدْ</p>
+  </section>
+
+  <section class="page" id="p3">
+    <h2><span class="lettre-titre">ت</span> · t</h2>
+    <div class="syllabes"><span>تَ</span><span>تِ</span><span>تُ</span><span>تٝ</span></div>
+    <div class="syllabes longues"><span>تَا</span><span>تِي</span><span>تُو</span><span>تٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots">تَابَلْ · تَا رْدُ · تَلَكْ · تَگْ · تِينْدْ · تُورْ · تُوْبْ</p>
+    <p class="ligne mots">تُوْلْ · تُوتْ · تُبْ · تَيْلْ · تَيْگْ · تَرْ</p>
+    <p class="phrase">تُوبْ تَلْ إِ تَيْگْ تُوْلْ لَكْ تُوْلْ تَنْتَا</p>
+  </section>
+
+  <section class="page" id="p4">
+    <h2><span class="lettre-titre">ط</span> · đ (d implosif)</h2>
+    <div class="syllabes"><span>طَ</span><span>طِ</span><span>طُ</span><span>طٝ</span></div>
+    <div class="syllabes longues"><span>طَا</span><span>طِي</span><span>طُو</span><span>طٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots">طَابِلْ · طَا رْدُ · طَلَكْ · طِگْ <span class="ok">·</span> تُورْ · تُوْبْ</p>
+    <p class="ligne mots">طُوْلْ · طُوطْ · طَبَّ · طِيلَ · طِيرْ</p>
+    <p class="phrase">طُوبَ طِيلَ طِيقْ طُولَ لُكْ طُولَ طَنَا</p>
+  </section>
+
+  <section class="page" id="p5">
+    <h2><span class="lettre-titre">ج</span> · j</h2>
+    <div class="syllabes"><span>جَ</span><span>جِ</span><span>جُ</span><span>جٝ</span></div>
+    <div class="syllabes longues"><span>جَا</span><span>جِي</span><span>جُو</span><span>جٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots">جَانْ · جَابِرْ · جُوطِبْ <span class="ok">·</span> جَجْ · جُورْ · جَرَتْ · جَرَنْ · جَلْتْ · جُوگَلْ · جَنَرْ</p>
+    <p class="ligne mots">جُووْلْ · جَلَّ · جَمْ · حَيْرْ · حَلُو · جُووْلْ · حَمْ · جَلِي · جُورْ · جَرَتْ · وَيْتْ · وَبْ</p>
+  </section>
+
+  <section class="page" id="p6">
+    <h2><span class="lettre-titre">ح</span> · h</h2>
+    <div class="syllabes"><span>حَ</span><span>حِ</span><span>حُ</span><span>حٝ</span></div>
+    <div class="syllabes longues"><span>حَا</span><span>حِي</span><span>حُو</span><span>حٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots">حَحْحَحَ <span class="ok">·</span> حُوحُلْ · حِيحِلْ · حُوحُلْ · حَحْحَحَ</p>
+    <p class="ligne mots">حَحْ · حَحْ · حِيحِلْ · حُوحُلْ · حِيحِلْ · حُوحُلْ</p>
+  </section>
+
+  <section class="page" id="p7">
+    <h2><span class="lettre-titre">ر</span> · r</h2>
+    <div class="syllabes"><span>رَ</span><span>رِ</span><span>رُ</span><span>رٝ</span></div>
+    <div class="syllabes longues"><span>رَا</span><span>رِي</span><span>رُو</span><span>رٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots">رَوْنَ · رَوْنْكَلْ · رَمْكَلْ</p>
+    <p class="ligne mots">رَكْكَلْ · رِيْوْكَلْ · رِسْكَلْ · رَيْتْكَلْ</p>
+    <p class="ligne mots">رَيْنْكَلْ · رِسْكَلْ · رَيْتْكَلْ</p>
+    <p class="phrase">سَبْ رَمْ رَيْنْ لَكْ دَكْ دُوْمَ</p>
+  </section>
+
+  <section class="page" id="p8">
+    <h2><span class="lettre-titre">س</span> · s</h2>
+    <div class="syllabes"><span>سَ</span><span>سِ</span><span>سُ</span><span>سٝ</span></div>
+    <div class="syllabes longues"><span>سَا</span><span>سِي</span><span>سُو</span><span>سٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots">سُوطْ · سُورْ · سِفَتْ <span class="ok">·</span> سِطْ · سُوْطْ · سُوغْ <span class="ok">·</span> سِيرْ · سِرْ · سُتْ</p>
+    <p class="phrase">سيت نبر أنغل هيسبت</p>
+  </section>
+
+  <section class="page" id="p9">
+    <h2><span class="lettre-titre">ظ</span> · ẓ</h2>
+    <div class="syllabes"><span>ظَ</span><span>ظِ</span><span>ظُ</span><span>ظٝ</span></div>
+    <div class="syllabes longues"><span>ظَا</span><span>ظِي</span><span>ظُو</span><span>ظٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots"><span class="ok">ظَلْطَلَ · طَيْطَ · پَوْتَ · ظُوْرَ · ظَتْ · ظَوْتَ · طَظَ · طَيْمَكَلْ · ظَنَكَ</span></p>
+    <p class="ligne mots"><span class="ok">ظَيْتَكَلْ · طَيْطَرُ · إِطَزْنَكَلْ · إِطَرْنَكَلْ · لَكْ · ظَرْنَزْنَ · إِظْتَيْمَنْ</span></p>
+  </section>
+
+  <section class="page" id="p10">
+    <h2><span class="lettre-titre">ݝ</span> · ŋ</h2>
+    <div class="syllabes"><span>ݝَ</span><span>ݝِ</span><span>ݝُ</span><span>ݝٝ</span></div>
+    <div class="syllabes longues"><span>ݝَا</span><span>ݝِي</span><span>ݝُو</span><span>ݝٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots">ݝَرْ · <span class="ok">ݝَاوَ · ݝَارَكَلْ · ݝَزْمَكَلْ · ݝَيْكَلْ · ݝَرْمَكَلْ · ݝَوْكَلْ</span></p>
+    <p class="ligne mots"><span class="ok">ݝُوْلَكَلْ · ݝَوْطَكَلْ · ݝَيْكَلْ · ݝَزْمَكَلْ · ݝَرْمِينْ · ݝَيْنِنْ</span></p>
+  </section>
+
+  <section class="page" id="p11">
+    <h2><span class="lettre-titre">ن</span> · n</h2>
+    <div class="syllabes"><span>نَ</span><span>نِ</span><span>نُ</span><span>نٝ</span></div>
+    <div class="syllabes longues"><span>نَا</span><span>نِي</span><span>نُو</span><span>نٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots"><span class="ok">نَپَ · نَپَ · نِيْوْ · نِلْبِدْ · نِپَلْ · نِپَوْلْ · نُوْتُ · نُوْنْسُ · نُوْسُ · نِيْوُ · نِيْوْتُ · نِيْوْلُ · نِيْوْپُرْ · نِلِيْرْ</span></p>
+    <p class="phrase"><span class="ok">نِپَلْ نِپَوْلْ نِكَرْ نِرْپُوْلْ نِيْوْ وِلْدُ نِيْوُ بِنِسْبُ وَالَائِكْ</span></p>
+  </section>
+
+  <section class="page" id="p12">
+    <h2><span class="lettre-titre">ف</span> · f</h2>
+    <div class="syllabes"><span>فَ</span><span>فِ</span><span>فُ</span><span>فٝ</span></div>
+    <div class="syllabes longues"><span>فَا</span><span>فِي</span><span>فُو</span><span>فٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots"><span class="ok">فِرْتَكَلْ · فَلْتَكَلْ · فَرْ · فُوْتَكَلْ · فُوْكَلْ · فُوْنَ</span></p>
+    <p class="phrase"><span class="ok">فِرْ فُوْرَ فِتِيْوَ. فَتَنْ قَامْنَدِرْنَ فِي وَتْ فُوْتَرْرِينَ</span></p>
+  </section>
+
+  <section class="page" id="p13">
+    <h2><span class="lettre-titre">ق</span> · q</h2>
+    <div class="syllabes"><span>قَ</span><span>قِ</span><span>قُ</span><span>قٝ</span></div>
+    <div class="syllabes longues"><span>قَا</span><span>قِي</span><span>قُو</span><span>قٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots"><span class="ok">قِيْرَ · قِزْتَكَلْ · فُرْجَانَ · لَكَ</span></p>
+    <p class="phrase"><span class="ok">دَالَ اللهِ لَكْ إِپُوْلْ وَنْئِدْ نْگُوْرْدِنْ. حِنْ إِيْدْ نْدَلْ إِ قَامْ وَنْدَهْ هَكْقَلْ</span></p>
+  </section>
+
+  <section class="page" id="p14">
+    <h2><span class="lettre-titre">ك</span> · k</h2>
+    <div class="syllabes"><span>كَ</span><span>كِ</span><span>كُ</span><span>كٝ</span></div>
+    <div class="syllabes longues"><span>كَا</span><span>كِي</span><span>كُو</span><span>كٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots"><span class="ok">كَطْنَكَلْ · كَتَا · كَنْكَلْ · كَيْدْ · كَيْرْتُو · كَلْ · كَنْوُ · كَنْوَلَ · كَرْلَكَ</span></p>
+    <p class="phrase"><span class="ok">كَتَا إِ كَانْوُ سِيْدَنْتَا</span></p>
+  </section>
+
+  <section class="page" id="p15">
+    <h2><span class="lettre-titre">ل</span> · l</h2>
+    <div class="syllabes"><span>لَ</span><span>لِ</span><span>لُ</span><span>لٝ</span></div>
+    <div class="syllabes longues"><span>لَا</span><span>لِي</span><span>لُو</span><span>لٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots"><span class="ok">لَزْلَ · لَنْطَنْ · لَانْتَكَلْ · لِيْمَانْ · لُوْنْكَلْ · لَوْنْكَلْ · لُوْكَلْ · لُوْنْدْ</span></p>
+    <p class="phrase"><span class="ok">لُوْرْ لِلَيْ إلْلَمَا. إِلْوُنْدَمَا لَكْ إِبْيِيْهَا مَا يِرَا</span></p>
+  </section>
+
+  <section class="page" id="p16">
+    <h2><span class="lettre-titre">م</span> · m</h2>
+    <div class="syllabes"><span>مَ</span><span>مِ</span><span>مُ</span><span>مٝ</span></div>
+    <div class="syllabes longues"><span>مَا</span><span>مِي</span><span>مُو</span><span>مٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots"><span class="ok">مَاجَ · مِيْلَ · مِيْوُ · مِيرَنْ · مُمْنَتْ · مُوْرَ · مُنْدْ · مُلْفُ</span></p>
+    <p class="phrase"><span class="ok">مِيرْ مِيْلَكَ. مَانْدُو مَنْجَ لَكْ كُوْرْطُ طُوْطْ</span></p>
+  </section>
+
+  <section class="page" id="p17">
+    <h2><span class="lettre-titre">ن</span> · n (série 3)</h2>
+    <div class="syllabes"><span>نَ</span><span>نِ</span><span>نُ</span><span>نٝ</span></div>
+    <div class="syllabes longues"><span>نَا</span><span>نِي</span><span>نُو</span><span>نٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots"><span class="ok">نَپَ · نَپَ · نِيْوْ · نِلْبِدْ · نِپَلْ · نِپَوْلْ · نُوْتُ · نُوْنْسُ · نُوْسُ · نِيْوُ · نِيْوْتُ · نِيْوْلُ · نِيْوْپُرْ · نِلِيْرْ</span></p>
+  </section>
+
+  <section class="page" id="p18">
+    <h2><span class="lettre-titre">ڃ</span> · nj</h2>
+    <div class="syllabes"><span>ڃَ</span><span>ڃِ</span><span>ڃُ</span><span>ڃٝ</span></div>
+    <div class="syllabes longues"><span>ڃَا</span><span>ڃِي</span><span>ڃُو</span><span>ڃٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots">نَجُوْرْ · <span class="ok">نَجْرِمْ · نَجْرِكَلْ</span></p>
+    <p class="phrase"><span class="ok">نَجُوْرْ نَجْرِمْ لَكْ يِرْهَلْنِ وَنَاهَلْنِ</span></p>
+  </section>
+
+  <section class="page" id="p19">
+    <h2><span class="lettre-titre">ݧ</span> · ñ</h2>
+    <div class="syllabes"><span>ݧَ</span><span>ݧِ</span><span>ݧُ</span><span>ݧٝ</span></div>
+    <div class="syllabes longues"><span>ݧَا</span><span>ݧِي</span><span>ݧُو</span><span>ݧٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots"><span class="ok">ݧَارْ · ݧَلَّرْ · ݧِيْوُلْ · ݧِيْوُنْدْ</span></p>
+  </section>
+
+  <section class="page" id="p20">
+    <h2><span class="lettre-titre">ند</span> · nd (prénasalisée)</h2>
+    <div class="syllabes"><span>ندَ</span><span>ندِ</span><span>ندُ</span><span>ندٝ</span></div>
+    <div class="syllabes longues"><span>ندَا</span><span>ندِي</span><span>ندُو</span><span>ندٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots"><span class="ok">ندَكُوْلْ · ندَنَكْ · ندُوْلْ · ندِرْيْ · ندِيْوْ · ندُوْرْ · ندُوْسْ</span></p>
+    <p class="phrase"><span class="ok">بِنْدِيْنْ سَاجِي كَنْدُنْثْ لَكْ دِيْثْنْ مَا كَنْدُنْكْ</span></p>
+  </section>
+
+  <section class="page" id="p21">
+    <h2><span class="lettre-titre">ه</span> · h (série 3)</h2>
+    <div class="syllabes"><span>هَ</span><span>هِ</span><span>هُ</span><span>هٝ</span></div>
+    <div class="syllabes longues"><span>هَا</span><span>هِي</span><span>هُو</span><span>هٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots">هُوْرْ · <span class="ok">هُرْدْ · هِيْمَارْ · هِيْلْ · هَمُوْدْ · هُتْاَرْ · هُوْرْ · هُرْسْ</span></p>
+    <p class="phrase"><span class="ok">هَبْرْ هَبِيْكْ : هَلْدْ هِلْدْ نْ هَنْدْ لَكْ إِهْنْدْ إِهْنْدْ</span></p>
+  </section>
+
+  <section class="page" id="p22">
+    <h2><span class="lettre-titre">و</span> · w</h2>
+    <div class="syllabes"><span>وَ</span><span>وِ</span><span>وُ</span><span>وٝ</span></div>
+    <div class="syllabes longues"><span>وَا</span><span>وِي</span><span>وُو</span><span>وٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots"><span class="ok">وَا دْ · وَا نْدْ · وَا دِرْ · وُرْتُرْ · وُرْدَكَلْ · وِيْكَلْ · وُو دْرْ · وُرْتُكَلْ · وُرْمَكَلْ</span></p>
+    <p class="phrase"><span class="ok">وَرْنْ كُوْ جُوْطْ كَطْ، بِنْا طَنْ لَكْ فَاجِي أُوْرِيْلْنْ</span></p>
+  </section>
+
+  <section class="page" id="p23">
+    <h2><span class="lettre-titre">ي</span> · y</h2>
+    <div class="syllabes"><span>يَ</span><span>يِ</span><span>يُ</span><span>يٝ</span></div>
+    <div class="syllabes longues"><span>يَا</span><span>يِي</span><span>يُو</span><span>يٝو</span><span>ءࣹي</span></div>
+    <p class="ligne mots"><span class="ok">يَا رْ · يُو رْ · يِيْنْگْ · يِيْتُرْ · يُوْگُلْ · يُوْنْگُلْ · يُوْلْ · يُوْنْدُلْ · يُوْنْسُلْ · يُوْسُلْ · يِيْسْ · يِيْرْ</span></p>
+    <p class="phrase"><span class="ok">يُوْرْگُلْ. فُلْسِنْ وُو : يُو رْ إِ يَابِدْ مُوْسَا مِثْ</span></p>
+  </section>
+
+  <section class="page" id="p24">
+    <h2><span class="lettre-titre">بْ</span> · b (sukun)</h2>
+    <div class="syllabes"><span>بْ</span><span>بَ</span><span>بُ</span><span>بِي</span><span>بَا</span></div>
+    <div class="syllabes longues"><span>بُو</span><span>بُو</span><span>بِي</span></div>
+    <p class="ligne mots"><span class="ok">بِسْگُلْ · بِرْگُلْ · بَمِلْ · بِرْدُگُلْ · بِطُگُلْ · بُوْنْدْ · بُوْرْ · بُوْلْ · بِلْلْ · بِرْنْدْ · بِلْرْ</span></p>
+    <p class="phrase"><span class="ok">بِسْگُلْ بِرَاطْنْ بِرْدُگُلْ لَكْ وُوْبِگُلْ هَا بِرْتْرْ</span></p>
+  </section>
+
+  <section class="page" id="p25">
+    <h2><span class="lettre-titre">پْ</span> · p (sukun)</h2>
+    <div class="syllabes"><span>پْ</span><span>پَ</span><span>پُ</span><span>پِي</span><span>پَا</span></div>
+    <div class="syllabes longues"><span>پُو</span><span>پُو</span><span>پِي</span></div>
+    <p class="ligne mots"><span class="ok">پِرْنِثْ · پَالْكَلْ · پِگْلَلْ · پِشْنِدْ · پِيْ · پُوْرْ · پُوْرْوْنْدْ · پِلْلْ · پِرْنْدْ · پُلْرْ</span></p>
+    <p class="phrase"><span class="ok">پِيْكَنْ إِيْ! پِيْكَنْ لَكْ پِيْهِنْ پِلْرْتِيْ</span></p>
+  </section>
+
+  <section class="page" id="p26">
+    <h2><span class="lettre-titre">دْ</span> · d (sukun)</h2>
+    <div class="syllabes"><span>دْ</span><span>دَ</span><span>دُ</span><span>دِي</span><span>دَا</span></div>
+    <div class="syllabes longues"><span>دُو</span><span>دُو</span><span>دِي</span></div>
+    <p class="ligne mots">دَلْ · <span class="ok">دَزْنَگَلْ · دَنْبْ · دِنْگْرَا · دِيْدِرْ · دِيُوْلْ · دُوْلَكْلَلْ · دُوْلِرْ · دُكْمْ</span></p>
+    <p class="phrase"><span class="ok">دُومْ دِيرِرْ دِسْلْ : دَمْلْ لَكْ دَلْ دَطْلْ هِيْلِكْ إِهْرْسْ</span></p>
+  </section>
+
+  <section class="page" id="p27">
+    <h2><span class="lettre-titre">گْ</span> · g (sukun)</h2>
+    <div class="syllabes"><span>گْ</span><span>گَ</span><span>گُ</span><span>گِي</span><span>گَا</span></div>
+    <div class="syllabes longues"><span>گُو</span><span>گُو</span><span>گِي</span></div>
+    <p class="ligne mots">گَازْ · <span class="ok">گُوْگَلْ · گَطْ · گِمْنِزْلْ · گَزْلْ · گِيُوْلْ · گُرْلْ · گِجْ · گُمْ · گِرْ · گِكِرْ · گِرْثْ</span></p>
+    <p class="ligne">فُلْسِنْ وُو : <span class="ok">كَكْرْهَمَا</span></p>
+    <p class="phrase"><span class="ok">يَارْ گِرْهَمَا إُرْثَا طْنْ. كَمَنْثْ كِكِرْ كَانِكَلْ گِرْثْ</span></p>
+  </section>
+
+  <section class="page" id="p28">
+    <h2><span class="lettre-titre">ثْ</span> · th (sukun)</h2>
+    <div class="syllabes"><span>ثْ</span><span>ثَ</span><span>نِ</span><span>نِي</span><span>نَا</span></div>
+    <div class="syllabes longues"><span>نُو</span><span>نُو</span><span>نِي</span></div>
+    <p class="ligne mots"><span class="ok">نَمْ · ثَالْكْ · ثَامْ · يُوْرْ · يِنْسْ · نَلْلْ · نِطْلْ · نَمْرَنْ · نِثْكَلْلْ · نِدْ · نُوْرْ · نِنْدْ</span></p>
+    <p class="phrase"><span class="ok">نِدْ إِنِمْ إِنَامُوْجَ لَكْ فُوْثْ أَنْدِرَا</span></p>
+  </section>
+
+</main>
+
+<footer>
+  Syllabaire « جِنْكِنْ پُلَّر » · Transcription Labo4 · Baba Ibrahim Barry (Ayouba Barry)<br />
+  Créateur du Labo4 · Document HTML autonome
+</footer>
+
+</body>
+</html>

@@ -472,6 +472,7 @@ DATA.docs = [
   { file: "docs/presentation-projet.html", label: "🤝 Kit de présentation du projet (HTML imprimable)", note: "Document à joindre aux demandes de partenariat : mission, outil, fondements, partenariats et QR code." },
   { file: "docs/affiche-alphabet.html", label: "Affiche de l'alphabet harmonisé (HTML imprimable)", note: "22 consonnes + prénasalisées + voyelles sur une page A4 — à imprimer et afficher en classe." },
   { file: "docs/fiche-lecture-syllabes.html", label: "Fiche de lecture — syllabes (HTML imprimable)", note: "Syllabes brèves, longues, fermées et prénasalisées pour lire à voix haute." },
+  { file: "docs/syllabaire-labo4.html", label: "\ud83d\udcd8 Syllabaire \u062c\u0650\u0646\u0652\u0643\u0650\u0646\u0652 \u067e\u064f\u0644\u0651\u064e\u0631 \u2014 Lecture initiale (Labo4, HTML imprimable)", note: "Syllabes br\u00e8ves et longues, mots et phrases d\u2019exercice (Felcin wow), s\u00e9ries 1 \u00e0 4 \u2014 Baba Ibrahim Barry." },
   { file: "docs/fiche-vocabulaire-classe.html", label: "Fiche de vocabulaire pour la classe (HTML imprimable)", note: "17 mots validés avec ajami, latin, français et catégories." },
   { file: "docs/guide-alphabet.pdf", label: "Guide de l'alphabet harmonisé (PDF)", note: "Consonnes standard et spécifiques, avec exemples validés." },
   { file: "docs/guide-voyelles.pdf", label: "Guide des voyelles et règles (PDF)", note: "Voyelles brèves et longues, siège du Hamza, règles 6 à 10." },
