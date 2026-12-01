@@ -237,3 +237,15 @@ table.simple th { background: var(--green-light); }
   .content { padding: 0; }
   .poster { border-width: 2px; box-shadow: none; }
 }
+
+/* Syllabaire complet (Lire) */
+.syl-group { padding: 12px 14px; }
+.syl-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.syl-head .aj { font-size: 2rem; font-weight: 700; }
+.syl-head .lt { font-weight: 700; color: var(--green-dark); font-size: 1rem; }
+.syl-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.syl-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--card); border: 1px solid #e0d8c6; border-radius: 10px; padding: 6px 10px; cursor: pointer; font-family: inherit; }
+.syl-btn .aj { font-size: 1.5rem; }
+.syl-btn .lt { font-size: .72rem; color: var(--green-dark); font-weight: 600; }
+.syl-btn .lt.muted { color: var(--muted); font-weight: 400; }
+.syl-btn:hover { border-color: var(--gold); background: #fffdf5; }

@@ -10,6 +10,7 @@
   const aj = (s) => '<span class="ajami">' + esc(s) + "</span>";
   /* mode « Pular ajami » : l'ajami doit dominer l'affichage (lire, écrire...) */
   const isFf = () => (typeof I18N !== "undefined" && I18N.lang() === "ff");
+  let SYL = []; // syllabaire complet (Lire) : [{aj, lat}, ...]
   const today = () => new Date().toISOString().slice(0, 10);
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const ROLE_LABEL = { learner: "Apprenant", teacher: "Enseignant", admin: "Administrateur" };
@@ -391,6 +392,31 @@
       '<span class="aj">' + esc(d.aj) + "</span>" +
       '<div class="lt' + (isFf() ? " muted" : "") + '">' + esc(d.sound) + "</div>" +
       '<div class="tag"><span class="badge gold">' + esc(d.name) + "</span></div></div>").join("");
+    const SYL_FORMS = [
+      { d: "\u064e", v: "a" },
+      { d: "\u064f", v: "u" },
+      { d: "\u0650", v: "i" },
+      { d: "\u065d", v: "o" },
+      { d: "\u08f9", v: "e" },
+      { d: "\u0651", v: null },
+      { d: "\u0652", v: null },
+    ];
+    SYL = [];
+    const syllabary = D.alphabet.map((L) => {
+      const base = L.latin;
+      const btns = SYL_FORMS.map((f) => {
+        const lat = f.v ? base + f.v : (f.d === "\u0651" ? (L.prenasal ? base[0] + base : base + base) : base);
+        SYL.push({ aj: L.aj + f.d, lat: lat });
+        return '<button type="button" class="syl-btn" data-syl="' + (SYL.length - 1) + '">' +
+          '<span class="aj ajami">' + esc(L.aj + f.d) + "</span>" +
+          '<span class="lt' + (isFf() ? " muted" : "") + '">' + esc(lat) + "</span></button>";
+      }).join("");
+      return '<div class="card syl-group">' +
+        '<div class="syl-head"><span class="aj ajami">' + esc(L.aj) + "</span>" +
+        '<span class="lt' + (isFf() ? " muted" : "") + '">' + esc(base) + "</span>" +
+        (L.prenasal ? '<span class="badge gold">pr\u00e9nasalis\u00e9e</span>' : "") + "</div>" +
+        '<div class="syl-row">' + btns + "</div></div>";
+    }).join("");
     return (
       '<h1>\ud83d\udcd6 Lire \u2014 l\'alphabet ajami pulaar harmonis\u00e9</h1>' +
       '<p class="lead">15 consonnes standard, 7 consonnes sp\u00e9cifiques et 4 consonnes pr\u00e9nasalis\u00e9es, avec les voyelles et les r\u00e8gles valid\u00e9es. <span class="muted">R\u00e9f\u00e9rence : ' + esc(DATA.meta.reference) + '.</span> Touchez une lettre pour l\'\u00e9couter et voir son exemple.</p>' +
@@ -407,6 +433,9 @@
       '<p>' + D.vowels.lengthening.rows.map((r) => aj(r.aj) + (isFf() ? "" : " = " + esc(r.latin))).join(" \u00b7 ") + "</p></div>" +
       "</div>" +
       '<h2>Consonnes pr\u00e9nasalis\u00e9es (toujours avec Noun)</h2>' + digraphs +
+      '<h2>Syllabaire complet \u2014 toutes les voyelles, Chadda et Sukun</h2>' +
+      '<p class="muted">Touchez une syllabe pour \u00e9couter sa prononciation : consonne + voyelles par d\u00e9faut (a, u, i, o \u065d, e \u08f9), puis Chadda \u0651 (doublement) et Sukun \u0652 (consonne seule).</p>' +
+      '<div class="grid cols2">' + syllabary + "</div>" +
       '<h2>R\u00e8gles orthographiques majeures</h2>' + rules +
       '<p><a class="btn gold" href="' + esc(DATA.meta.rulesDoc) + '">\ud83d\udce5 T\u00e9l\u00e9charger le manuel complet</a></p>'
     );
@@ -457,6 +486,13 @@
       card.addEventListener("click", () => showVowel(D.vowels.list[+card.dataset.v])));
     $$(".letter-card[data-d]").forEach((card) =>
       card.addEventListener("click", () => showDiacritic(DATA.diacritics[+card.dataset.d])));
+    $$(".syl-btn").forEach((b) =>
+      b.addEventListener("click", async () => {
+        const f = SYL[+b.dataset.syl];
+        if (!f) return;
+        const ok = await playAudioKey("S:" + f.lat);
+        if (!ok) speak(f.lat);
+      }));
   };
 
   routes.ecrire = function () {
