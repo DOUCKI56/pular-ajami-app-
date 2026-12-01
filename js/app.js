@@ -1269,7 +1269,7 @@
       '<p style="margin-top:10px"><button class="btn" id="recordAudioBtn">🎙️ Enregistrer ma voix</button> ' +
       '<button class="btn gold" id="saveAudio" disabled>💾 Sauvegarder la prononciation</button></p>' +
       '<audio id="audioPreview" controls hidden style="width:100%;margin-top:10px"></audio>' +
-      '<p class="muted">Votre voix remplace la voix automatique pour ce mot dans « Lire » et « Parler ». Enregistrez 1 à 2 mots (15 s max). Réenregistrez pour corriger.</p></div>' +
+      '<p class="muted">Votre voix remplace la voix automatique dans « Lire » et « Parler ». Enregistrez un mot, une phrase ou une leçon complète (jusqu’à 20 Mo). Réenregistrez pour corriger.</p></div>' +
       (Object.keys(c.audio || {}).map((k) =>
         '<div class="card list-item"><strong>🔊 ' + esc(audioLabel(k)) + '</strong>' +
         '<span class="meta"> enregistré le ' + esc((c.audio[k] || {}).date || "") + '</span>' +
