@@ -76,6 +76,8 @@ const I18N = (function () {
       "Salle de cours": "سُودُ جَنِّرْدُ",
       "Poser une question": "نَامْنُ طُمْ",
       "Déposer un devoir": "نࣹلْدُ گٝلّࣹ گَلّࣹ",
+      "Bibliothèque": "بِبِيٝتࣹكْ",
+      "Médiathèque": "مࣹدِيَتࣹكْ",
       "Documents (PDF)": "طࣹرِ",
       "Partager (QR)": "لٝلُّ",
       "À propos": "فِي مُنْ",
