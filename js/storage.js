@@ -25,7 +25,7 @@ const Store = (() => {
   }
 
   function reset() {
-    ["profile", "progress", "quizStats", "questions", "homeworks", "trainerMode", "content", "role", "auth", "sync", "syncState"].forEach(remove);
+    ["profile", "progress", "quizStats", "questions", "homeworks", "forum", "trainerMode", "content", "role", "auth", "sync", "syncState"].forEach(remove);
   }
 
   /* Profil */
@@ -60,6 +60,10 @@ const Store = (() => {
   function homeworks() { return get("homeworks", []); }
   function saveHomeworks(list) { set("homeworks", list); }
 
+  /* Forum Fulẓe : [{id, title, author, date, body, replies: [{key, name, text, date}]}] */
+  function forum() { return get("forum", []); }
+  function saveForum(list) { set("forum", list); }
+
   /* Mode formateur (démo locale, sans serveur) */
   function trainerMode() { return get("trainerMode", false); }
   function setTrainerMode(v) { set("trainerMode", v); }
@@ -93,7 +97,7 @@ const Store = (() => {
   function saveContent(c) { set("content", c); }
 
   return { get, set, remove, reset, profile, progress, setProgress, quizStats,
-           addQuizResult, questions, saveQuestions, homeworks, saveHomeworks,
+           addQuizResult, questions, saveQuestions, homeworks, saveHomeworks, forum, saveForum,
            trainerMode, setTrainerMode, content, saveContent,
            DEFAULT_ADMIN_CODE, auth, saveAuth, role, setRole };
 })();

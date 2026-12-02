@@ -70,6 +70,24 @@ const Sync = (function () {
     return { list: Object.keys(map).map((k) => map[k]), added: added };
   }
 
+  function replyKey2(r) { return r.key || [r.name, r.date, r.text].join("|"); }
+
+  function mergeForum(local, remote) {
+    const map = {};
+    local.forEach((t) => { map[t.id] = t; });
+    let added = 0;
+    remote.forEach((t) => {
+      if (!t || !t.id) return;
+      const cur = map[t.id];
+      if (!cur) { map[t.id] = t; added++; return; }
+      cur.replies = cur.replies || [];
+      const seen = {};
+      cur.replies.forEach((r) => { seen[replyKey2(r)] = true; });
+      (t.replies || []).forEach((r) => { if (!seen[replyKey2(r)]) cur.replies.push(r); });
+    });
+    return { list: Object.keys(map).map((k) => map[k]), added: added };
+  }
+
   function mergeSubmissions(local, remote) {
     const map = {};
     local.forEach((s) => { map[s.id] = s; });
@@ -83,7 +101,7 @@ const Sync = (function () {
   }
 
   function applyRemote(d) {
-    const summary = { content: 0, questions: 0, submissions: 0 };
+    const summary = { content: 0, questions: 0, submissions: 0, forum: 0 };
     if (d.content) {
       if (typeof Files !== "undefined" && Files.detach) {
         return Files.detach(d.content).then((light) => {
@@ -109,6 +127,11 @@ const Sync = (function () {
       const m = mergeSubmissions(Store.homeworks(), d.submissions);
       Store.saveHomeworks(m.list);
       summary.submissions = m.added;
+    }
+        if (d.forum && d.forum.length) {
+      const m = mergeForum(Store.forum(), d.forum);
+      Store.saveForum(m.list);
+      summary.forum = m.added;
     }
     return summary;
   }
@@ -145,6 +168,7 @@ const Sync = (function () {
     }
     if (w.indexOf("questions") !== -1) body.questions = Store.questions();
     if (w.indexOf("submissions") !== -1) body.submissions = Store.homeworks();
+    if (w.indexOf("forum") !== -1) body.forum = Store.forum();
     try {
       const r = await fetch(c.url, {
         method: "POST",
@@ -167,5 +191,6 @@ const Sync = (function () {
 
   return { cfg: cfg, state: state, save: save, disconnect: disconnect, ready: ready,
            pull: pull, push: push, applyRemote: applyRemote,
-           mergeContent: mergeContent, mergeQuestions: mergeQuestions, mergeSubmissions: mergeSubmissions };
+           mergeContent: mergeContent, mergeQuestions: mergeQuestions, mergeSubmissions: mergeSubmissions,
+           mergeForum: mergeForum };
 })();

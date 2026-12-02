@@ -1126,6 +1126,127 @@
     });
   };
 
+  /* ---------- Forum Ful\u1e93e \u2014 le grand plateau d'\u00e9change ---------- */
+
+  function forumNow() {
+    return new Date().toISOString().slice(0, 16).replace("T", " ");
+  }
+
+  routes.forum = function () {
+    const threads = (Store.forum() || []).slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    const canModerate = Store.role() !== "learner";
+    const syncOk = typeof Sync !== "undefined" && Sync.ready();
+    const list = threads.map((t) => {
+      const replies = (t.replies || []).map((r) =>
+        '<div class="list-item" style="margin:6px 0;padding-left:10px;border-left:3px solid var(--ok)">' +
+        "<strong>" + esc(r.name) + "</strong>" +
+        '<span class="meta"> \u00b7 ' + esc(r.date || "") + "</span>" +
+        (canModerate ? ' <button class="btn small danger" data-del-reply="' + esc(r.key || "") + '" data-tid="' + esc(t.id) + '" style="float:right">\ud83d\uddd1\ufe0f</button>' : "") +
+        "<p style=\"margin:4px 0 0\">" + esc(r.text) + "</p></div>").join("");
+      return '<div class="card list-item"><strong>\ud83d\udde3\ufe0f ' + esc(t.title) + "</strong>" +
+        '<span class="meta"> \u2014 ' + esc(t.author) + " \u00b7 " + esc(t.date || "") + "</span>" +
+        (canModerate ? ' <button class="btn small danger" data-del-thread="' + esc(t.id) + '" style="float:right">\ud83d\uddd1\ufe0f</button>' : "") +
+        '<p style="margin:6px 0">' + esc(t.body) + "</p>" +
+        "<details><summary>R\u00e9ponses (" + (t.replies || []).length + ")</summary>" + replies +
+        '<div style="margin-top:8px">' +
+        '<input type="text" id="rname-' + esc(t.id) + '" placeholder="Votre nom">' +
+        '<input type="text" id="rtext-' + esc(t.id) + '" placeholder="Votre r\u00e9ponse\u2026" style="margin-top:6px">' +
+        '<p style="margin-top:6px"><button class="btn small" data-reply="' + esc(t.id) + '">\u2795 R\u00e9pondre</button></p></div>' +
+        "</details></div>";
+    }).join("") ||
+      '<p class="muted">Aucun sujet pour le moment. Ouvrez le premier sujet du grand plateau d\u2019\u00e9change des Ful\u1e93e ci-dessous !</p>';
+    const syncBar =
+      '<div class="card" style="margin:14px 0"><strong>\ud83c\udf10 \u00c9changes entre appareils et entre pays</strong>' +
+      (syncOk ?
+        '<p style="margin:6px 0"><button class="btn small" id="forumPull">\u2b07\ufe0f Recevoir les \u00e9changes du monde</button> ' +
+        '<button class="btn small ghost" id="forumPush">\u2b06\ufe0f Publier mes \u00e9changes</button></p>' :
+        '<p class="muted" style="margin:6px 0">Pour \u00e9changer entre appareils, connectez la salle de cours (menu \ud83c\udfeb Salle de cours \u2192 adresse et cl\u00e9 de classe). Sans connexion, les \u00e9changes restent sur cet appareil.</p>') +
+      "</div>";
+    const form =
+      "<h2>\u2795 Ouvrir un nouveau sujet</h2>" +
+      '<div class="card">' +
+      '<label for="thName">Votre nom</label><input type="text" id="thName" placeholder="Ex : Baba Ibrahim Barry">' +
+      '<label for="thTitle">Titre du sujet</label><input type="text" id="thTitle" placeholder="Ex : La place de l\u2019ajami dans l\u2019\u00e9cole coranique">' +
+      '<label for="thText">Votre message</label><textarea id="thText" rows="3" placeholder="Partagez votre r\u00e9flexion avec les Ful\u1e93e du monde\u2026"></textarea>' +
+      '<p style="margin-top:10px"><button class="btn" id="addThread">\ud83d\udde3\ufe0f Publier le sujet</button></p>' +
+      '<p class="muted">Courtoisie et respect obligatoires : les administrateurs et enseignants veillent au bon d\u00e9roulement des \u00e9changes et peuvent retirer tout message inadapt\u00e9.</p></div>';
+    return (
+      "<h1>\ud83c\udf0d Forum Ful\u1e93e</h1>" +
+      '<p class="lead">Le grand plateau d\u2019\u00e9change de tous les Ful\u1e93e du monde : ici, chacun peut ouvrir un sujet, r\u00e9pondre, transmettre le savoir des anc\u00eatres et faire vivre la <strong>langue pular \u00e0 caract\u00e8res harmonis\u00e9s</strong>. <span class="ajami" lang="ar">\u062c\u064e\u0627\u0680\u065d\u0646\u0652\u062f\u0650\u0626\u065d\u0631\u064e\u0644\u0652</span></p>' +
+      "<h2>\ud83d\udde3\ufe0f Les sujets d'\u00e9change (" + threads.length + ")</h2>" + list +
+      syncBar + form
+    );
+  };
+
+  binders.forum = function () {
+    const addBtn = $("#addThread");
+    if (addBtn) addBtn.addEventListener("click", async () => {
+      const name = $("#thName").value.trim() || (Store.profile() || {}).name || "";
+      const title = $("#thTitle").value.trim();
+      const text = $("#thText").value.trim();
+      if (!name) { alert("Indiquez votre nom pour participer au forum."); return; }
+      if (!title || !text) { alert("\u00c9crivez le titre ET le message du sujet."); return; }
+      const list = Store.forum() || [];
+      list.unshift({ id: uid(), title, author: name, date: forumNow(), body: text, replies: [] });
+      Store.saveForum(list);
+      let msg = "Sujet publi\u00e9 dans le Forum Ful\u1e93e \u2705";
+      if (typeof Sync !== "undefined" && Sync.ready()) {
+        const r = await Sync.push(["forum"]).catch(() => null);
+        if (r && r.ok) msg += "\n\ud83c\udf10 Vos \u00e9changes ont \u00e9t\u00e9 envoy\u00e9s vers la classe connect\u00e9e.";
+        else msg += "\n\u26a0\ufe0f Non envoy\u00e9 vers la classe connect\u00e9e (r\u00e9essayez avec \u2b06\ufe0f Publier).";
+      }
+      alert(msg);
+      nav();
+    });
+    $$("[data-reply]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        const tid = b.dataset.reply;
+        const name = ($("#rname-" + tid) || {}).value;
+        const text = (($("#rtext-" + tid) || {}).value || "").trim();
+        const who = (name || "").trim() || (Store.profile() || {}).name || "";
+        if (!who) { alert("Indiquez votre nom pour r\u00e9pondre."); return; }
+        if (!text) { alert("\u00c9crivez votre r\u00e9ponse."); return; }
+        const t = (Store.forum() || []).find((x) => x.id === tid);
+        if (!t) return;
+        t.replies = t.replies || [];
+        t.replies.push({ key: uid(), name: who, text, date: forumNow() });
+        Store.saveForum(Store.forum());
+        if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["forum"]).catch(() => {});
+        alert("R\u00e9ponse publi\u00e9e \u2705");
+        nav();
+      }));
+    $$("[data-del-thread]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        if (!confirm("Supprimer ce sujet du forum ?")) return;
+        Store.saveForum((Store.forum() || []).filter((x) => x.id !== b.dataset.delThread));
+        if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["forum"]).catch(() => {});
+        nav();
+      }));
+    $$("[data-del-reply]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        if (!confirm("Supprimer cette r\u00e9ponse ?")) return;
+        const t = (Store.forum() || []).find((x) => x.id === b.dataset.tid);
+        if (t) {
+          t.replies = (t.replies || []).filter((r) => (r.key || "") !== b.dataset.delReply);
+          Store.saveForum(Store.forum());
+          if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["forum"]).catch(() => {});
+        }
+        nav();
+      }));
+    const pullBtn = $("#forumPull");
+    if (pullBtn) pullBtn.addEventListener("click", async () => {
+      const r = await Sync.pull();
+      alert(r.ok ? "\u00c9changes re\u00e7us du monde \u2705 (" + ((r.summary || {}).forum || 0) + " nouveaux)" : "\u00c9chec de la r\u00e9ception : " + (r.error || "?"));
+      nav();
+    });
+    const pushBtn = $("#forumPush");
+    if (pushBtn) pushBtn.addEventListener("click", async () => {
+      const r = await Sync.push(["forum"]);
+      alert(r.ok ? "Vos \u00e9changes ont \u00e9t\u00e9 publi\u00e9s \u2705" : "\u00c9chec de la publication : " + (r.error || "?"));
+      nav();
+    });
+  };
+
   /* ---------- Partage et promotion ---------- */
 
   const APP_URL = "https://doucki56.github.io/pular-ajami-app-/";
