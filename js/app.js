@@ -70,6 +70,7 @@
       meta: DATA.meta,
       numbers: DATA.numbers,
       practice: DATA.practice,
+      library: c.library || [],
       docs: DATA.docs,
       trainers: DATA.trainers,
       vocabulary: DATA.vocabulary.filter((w) => !c.deletedVocab.includes(w.latin))
@@ -924,6 +925,101 @@
       '<h1>📥 Documents téléchargeables</h1>' +
       '<p class="lead">Fichiers légers (quelques Ko) consultables hors ligne. Les PDF sont aussi imprimables.</p>' + docs
     );
+  };
+
+  /* ---------- Bibliothèque mondiale ---------- */
+
+  async function openStoredLibrary(id, download) {
+    const f = (Store.content().library || []).find((x) => x.id === id);
+    if (!f) { alert("Œuvre introuvable sur cet appareil."); return; }
+    const data = f.data || (typeof Files !== "undefined" && Files.get ? await Files.get(id) : "");
+    if (!data) { alert("Fichier introuvable sur cet appareil."); return; }
+    const url = URL.createObjectURL(dataURLtoBlob(data));
+    const isPdf = /pdf/.test(f.type || "") || /\.pdf$/i.test(f.fileName || "");
+    const a = document.createElement("a");
+    a.href = url;
+    if (download || !isPdf) { a.download = f.fileName || "oeuvre"; a.click(); }
+    else { window.open(url, "_blank"); }
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  routes.bibliotheque = function () {
+    const lib = D.library || [];
+    const levels = ["D\u00e9butant", "Interm\u00e9diaire", "Avanc\u00e9"];
+    const oeuvres = levels.map((lv) => {
+      const list = D.sessions.filter((s) => s.level === lv);
+      if (!list.length) return "";
+      return "<h2>" + esc(lv) + "</h2>" + list.map((s) =>
+        '<div class="card list-item"><h3>' + esc(s.title) + "</h3>" +
+        '<p class="meta">\u23f1 ' + esc(s.duration) + " \u2014 " + esc(s.level) + "</p>" +
+        '<a class="btn small" href="#/seance-' + s.id + '">Ouvrir la s\u00e9ance</a></div>').join("");
+    }).join("");
+    const docs = DATA.docs.map((d) =>
+      '<div class="card list-item"><h3>' + esc(d.label) + "</h3><p class='muted'>" + esc(d.note) + "</p>" +
+      '<a class="btn small" href="' + esc(d.file) + '" download>\u2b07\ufe0f T\u00e9l\u00e9charger</a></div>').join("");
+    const canManage = Store.role() !== "learner";
+    const depots = lib.map((f) =>
+      '<div class="card list-item"><strong>' + esc(f.title) + "</strong>" +
+      (f.author ? ' <span class="meta">\u2014 ' + esc(f.author) + "</span>" : "") +
+      '<span class="meta"> \ud83d\udcce ' + esc(f.fileName) + " \u00b7 " + Math.max(1, Math.round(f.size / 1024)) + " Ko \u00b7 " + esc(f.date || "") + "</span>" +
+      (f.desc ? '<p class="muted">' + esc(f.desc) + "</p>" : "") +
+      '<div style="margin-top:6px">' +
+      '<button class="btn small" data-open-lib="' + esc(f.id) + '">\ud83d\udcd6 Ouvrir</button> ' +
+      '<button class="btn small ghost" data-dl-lib="' + esc(f.id) + '">\u2b07\ufe0f T\u00e9l\u00e9charger</button>' +
+      (canManage ? ' <button class="btn small danger" data-del-lib="' + esc(f.id) + '" style="float:right">\ud83d\uddd1\ufe0f</button>' : "") +
+      "</div></div>").join("") ||
+      '<p class="muted">Aucune \u0153uvre d\u00e9pos\u00e9e pour le moment. Les administrateurs peuvent d\u00e9poser les tr\u00e9sors de la biblioth\u00e8que ci-dessous.</p>';
+    const addForm = canManage ?
+      "<h2>\u2795 D\u00e9poser une \u0153uvre dans la biblioth\u00e8que</h2>" +
+      '<div class="card">' +
+      '<label for="libTitle">Titre de l\'œuvre</label><input type="text" id="libTitle" placeholder="Ex : Qasida de...">' +
+      '<label for="libAuthor">Auteur / transmetteur</label><input type="text" id="libAuthor" placeholder="Ex : Baba Ibrahim Barry">' +
+      '<label for="libDesc">Description (facultatif)</label><textarea id="libDesc" rows="2" placeholder="De quoi s\'agit-il ?"></textarea>' +
+      '<label for="libFile">Fichier (PDF, Word, image \u2014 20 Mo max)</label><input type="file" id="libFile">' +
+      '<p style="margin-top:10px"><button class="btn" id="addLibraryFile">\ud83d\udcda D\u00e9poser dans la biblioth\u00e8que</button></p></div>' : "";
+    return (
+      "<h1>\ud83c\udf0d Biblioth\u00e8que mondiale des Ful\u1e93e</h1>" +
+      '<p class="lead">Le grand projet d\'échange : rassembler tous les trésors écrits en <strong>ajami pular à caractères harmonisés</strong> \u2014 poèmes, qasidas, leçons, documents \u2014 pour les transmettre aux Fulɓe du monde entier. <span class="muted">(Le Syllabaire جِنْكِنْ پُلَّر de Baba Ibrahim Barry en est la première contribution.)</span></p>' +
+      "<h2>\ud83d\udcdc Les textes et leçons publiés (" + D.sessions.length + ")</h2>" + oeuvres +
+      "<h2>\ud83d\udcc4 Les documents imprimables (" + DATA.docs.length + ")</h2>" + docs +
+      "<h2>\ud83d\udcda Les œuvres déposées (" + lib.length + ")</h2>" + depots +
+      addForm
+    );
+  };
+
+  binders.bibliotheque = function () {
+    $$("[data-open-lib]").forEach((b) =>
+      b.addEventListener("click", () => openStoredLibrary(b.dataset.openLib, false)));
+    $$("[data-dl-lib]").forEach((b) =>
+      b.addEventListener("click", () => openStoredLibrary(b.dataset.dlLib, true)));
+    $$("[data-del-lib]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        if (!confirm("Retirer cette œuvre de la bibliothèque ?")) return;
+        const c = Store.content();
+        c.library = (c.library || []).filter((x) => x.id !== b.dataset.delLib);
+        if (typeof Files !== "undefined" && Files.del) Files.del(b.dataset.delLib);
+        await persistContent(c);
+      }));
+    const addBtn = $("#addLibraryFile");
+    if (addBtn) addBtn.addEventListener("click", async () => {
+      const input = $("#libFile");
+      const file = input.files && input.files[0];
+      if (!file) { alert("Choisissez d'abord un fichier (PDF, Word ou image)."); return; }
+      if (file.size > MAX_FILE) { alert("Fichier trop lourd (" + mo(file.size) + "). Limite : 20 Mo par fichier."); return; }
+      const title = $("#libTitle").value.trim() || file.name.replace(/\.[^.]+$/, "");
+      const src = await compressImage(file);
+      if (src.size > MAX_FILE) { alert("Fichier trop lourd même après compression (" + mo(src.size) + "). Limite : 20 Mo par fichier."); return; }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const c = Store.content();
+        if (!c.library) c.library = [];
+        c.library.push({ id: uid(), title, author: $("#libAuthor").value.trim(), desc: $("#libDesc").value.trim(),
+          fileName: src.name, type: src.type, size: src.size, date: today(), data: reader.result });
+        await persistContent(c);
+        alert("Œuvre déposée dans la bibliothèque \u2705");
+      };
+      reader.readAsDataURL(src);
+    });
   };
 
   /* ---------- Partage et promotion ---------- */
