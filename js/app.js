@@ -71,6 +71,7 @@
       numbers: DATA.numbers,
       practice: DATA.practice,
       library: c.library || [],
+      media: c.media || [],
       docs: DATA.docs,
       trainers: DATA.trainers,
       vocabulary: DATA.vocabulary.filter((w) => !c.deletedVocab.includes(w.latin))
@@ -1017,6 +1018,109 @@
           fileName: src.name, type: src.type, size: src.size, date: today(), data: reader.result });
         await persistContent(c);
         alert("Œuvre déposée dans la bibliothèque \u2705");
+      };
+      reader.readAsDataURL(src);
+    });
+  };
+
+  /* ---------- M\u00e9diath\u00e8que des Ful\u1e93e ---------- */
+
+  async function openStoredMedia(id, download) {
+    const f = (Store.content().media || []).find((x) => x.id === id);
+    if (!f) { alert("M\u00e9dia introuvable sur cet appareil."); return; }
+    const data = f.data || (typeof Files !== "undefined" && Files.get ? await Files.get(id) : "");
+    if (!data) { alert("Fichier introuvable sur cet appareil."); return; }
+    const url = URL.createObjectURL(dataURLtoBlob(data));
+    const a = document.createElement("a");
+    a.href = url;
+    if (download) { a.download = f.fileName || "media"; a.click(); }
+    else { window.open(url, "_blank"); }
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  routes.mediatheque = function () {
+    const medias = D.media || [];
+    const canManage = Store.role() !== "learner";
+    const audioStore = Store.content().audio || {};
+    const voices = Object.keys(audioStore).map((k) =>
+      '<div class="card list-item"><strong>\ud83d\udd0a ' + esc(audioLabel(k)) + "</strong>" +
+      '<span class="meta"> enregistr\u00e9 le ' + esc((audioStore[k] || {}).date || "") + "</span>" +
+      '<div style="margin-top:6px"><audio controls preload="none" data-src-rec="' + esc(k) + '"></audio></div></div>').join("") ||
+      '<p class="muted">Aucun enregistrement de voix pour le moment. Les formateurs peuvent enregistrer leur voix dans l\u2019Administration (mots, lettres et 182 syllabes).</p>';
+    const items = medias.map((f) => {
+      const t = f.type || "";
+      const player = /^audio\//.test(t) ?
+          '<audio controls preload="none" style="width:100%" data-src-media="' + esc(f.id) + '"></audio>' :
+          /^video\//.test(t) ?
+          '<video controls preload="none" style="max-width:100%" data-src-media="' + esc(f.id) + '"></video>' : "";
+      return '<div class="card list-item"><strong>\ud83c\udfac ' + esc(f.title) + "</strong>" +
+        (f.author ? ' <span class="meta">\u2014 ' + esc(f.author) + "</span>" : "") +
+        '<span class="meta"> \ud83d\udcce ' + esc(f.fileName) + " \u00b7 " + Math.max(1, Math.round(f.size / 1024)) + " Ko \u00b7 " + esc(f.date || "") + "</span>" +
+        (f.desc ? '<p class="muted">' + esc(f.desc) + "</p>" : "") +
+        (player ? '<div style="margin-top:6px">' + player + "</div>" : "") +
+        '<div style="margin-top:6px">' +
+        '<button class="btn small" data-open-med="' + esc(f.id) + '">\u25b6\ufe0f Ouvrir</button> ' +
+        '<button class="btn small ghost" data-dl-med="' + esc(f.id) + '">\u2b07\ufe0f T\u00e9l\u00e9charger</button>' +
+        (canManage ? ' <button class="btn small danger" data-del-med="' + esc(f.id) + '" style="float:right">\ud83d\uddd1\ufe0f</button>' : "") +
+        "</div></div>";
+    }).join("") ||
+      '<p class="muted">Aucun m\u00e9dia d\u00e9pos\u00e9 pour le moment. Les administrateurs peuvent d\u00e9poser ici chants, qasidas r\u00e9cit\u00e9es, po\u00e8mes, le\u00e7ons audio et vid\u00e9os ci-dessous.</p>';
+    const addForm = canManage ?
+      "<h2>\u2795 D\u00e9poser un m\u00e9dia dans la m\u00e9diath\u00e8que</h2>" +
+      '<div class="card">' +
+      '<label for="mediaTitle">Titre du m\u00e9dia</label><input type="text" id="mediaTitle" placeholder="Ex : Qasida r\u00e9cit\u00e9e par...">' +
+      '<label for="mediaAuthor">Auteur / voix</label><input type="text" id="mediaAuthor" placeholder="Ex : Baba Ibrahim Barry">' +
+      '<label for="mediaDesc">Description (facultatif)</label><textarea id="mediaDesc" rows="2" placeholder="De quoi s\u2019agit-il ?"></textarea>' +
+      '<label for="mediaFile">Fichier (audio, vid\u00e9o ou image \u2014 20 Mo max)</label><input type="file" id="mediaFile">' +
+      '<p style="margin-top:10px"><button class="btn" id="addMediaFile">\ud83c\udfac D\u00e9poser dans la m\u00e9diath\u00e8que</button></p></div>' : "";
+    return (
+      "<h1>\ud83c\udfac M\u00e9diath\u00e8que des Ful\u1e93e</h1>" +
+      '<p class="lead">\u00c9coutez et regardez les tr\u00e9sors parl\u00e9s des Ful\u1e93e : voix des lettres et syllabes, chants, qasidas r\u00e9cit\u00e9es, po\u00e8mes, le\u00e7ons enregistr\u00e9es \u2014 tout ce qui fait vivre la <strong>langue pular \u00e0 caract\u00e8res harmonis\u00e9s</strong>.</p>' +
+      "<h2>\ud83d\udd0a Les voix enregistr\u00e9es (" + Object.keys(audioStore).length + ")</h2>" + voices +
+      "<h2>\ud83c\udfac Les m\u00e9dias d\u00e9pos\u00e9s (" + medias.length + ")</h2>" + items +
+      addForm
+    );
+  };
+
+  binders.mediatheque = function () {
+    $$("[data-src-rec]").forEach((el) => {
+      const meta = (Store.content().audio || {})[el.dataset.srcRec];
+      if (meta && meta.data) el.src = meta.data;
+    });
+    $$("[data-src-media]").forEach(async (el) => {
+      const f = (Store.content().media || []).find((x) => x.id === el.dataset.srcMedia);
+      const data = f && (f.data || (typeof Files !== "undefined" && Files.get ? await Files.get(el.dataset.srcMedia) : ""));
+      if (data) el.src = URL.createObjectURL(dataURLtoBlob(data));
+    });
+    $$("[data-open-med]").forEach((b) =>
+      b.addEventListener("click", () => openStoredMedia(b.dataset.openMed, false)));
+    $$("[data-dl-med]").forEach((b) =>
+      b.addEventListener("click", () => openStoredMedia(b.dataset.dlMed, true)));
+    $$("[data-del-med]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        if (!confirm("Retirer ce m\u00e9dia de la m\u00e9diath\u00e8que ?")) return;
+        const c = Store.content();
+        c.media = (c.media || []).filter((x) => x.id !== b.dataset.delMed);
+        if (typeof Files !== "undefined" && Files.del) Files.del(b.dataset.delMed);
+        await persistContent(c);
+      }));
+    const addBtn = $("#addMediaFile");
+    if (addBtn) addBtn.addEventListener("click", async () => {
+      const input = $("#mediaFile");
+      const file = input.files && input.files[0];
+      if (!file) { alert("Choisissez d'abord un fichier (audio, vid\u00e9o ou image)."); return; }
+      if (file.size > MAX_FILE) { alert("Fichier trop lourd (" + mo(file.size) + "). Limite : 20 Mo par fichier."); return; }
+      const title = $("#mediaTitle").value.trim() || file.name.replace(/\.[^.]+$/, "");
+      const src = await compressImage(file);
+      if (src.size > MAX_FILE) { alert("Fichier trop lourd m\u00eame apr\u00e8s compression (" + mo(src.size) + "). Limite : 20 Mo par fichier."); return; }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const c = Store.content();
+        if (!c.media) c.media = [];
+        c.media.push({ id: uid(), title, author: $("#mediaAuthor").value.trim(), desc: $("#mediaDesc").value.trim(),
+          fileName: src.name, type: src.type, size: src.size, date: today(), data: reader.result });
+        await persistContent(c);
+        alert("M\u00e9dia d\u00e9pos\u00e9 dans la m\u00e9diath\u00e8que \u2705");
       };
       reader.readAsDataURL(src);
     });
