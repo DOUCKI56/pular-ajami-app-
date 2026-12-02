@@ -164,6 +164,33 @@ DATA.numbers = [
 ];
 
 /* ============ 7. SALLE DE COURS (séances) ============ */
+DATA.practice = [
+  { aj: "وِنَّدُگٝلْ", latin: "Winndugol", fr: "écrire" },
+  { aj: "تَرُگٝلْ", latin: "Tarugol", fr: "lire" },
+  { aj: "هَالُگٝلْ", latin: "Haalugol", fr: "parler" },
+  { aj: "طࣹمِّنْدِنْگٝلْ", latin: "Ɗemmbindingol", fr: "réviser (le quiz)" },
+  { aj: "سُودُ جَنِّرْدُ", latin: "Suudu janngirdu", fr: "salle de classe" },
+  { aj: "كَارْتَاجِ جَنِّنْگٝلْ", latin: "Kaartaaji janngingol", fr: "fiches pédagogiques" },
+  { aj: "جَࢠّٝرْگٝ", latin: "Jaɓɓorgo", fr: "accueil" },
+  { aj: "فِي مُنْ", latin: "Fii mun", fr: "à propos" },
+  { aj: "نَامْنُ طُمْ", latin: "Naamnu ɗum", fr: "poser une question" },
+  { aj: "نࣹلْدُ گٝلّࣹ گَلّࣹ", latin: "Neldu golle galle", fr: "déposer un devoir" },
+  { aj: "لٝلُّ", latin: "Lollu", fr: "partager" },
+  { aj: "كِنَّرْگَلْ", latin: "Kinndirgal", fr: "clavier" },
+  { aj: "تࣹيْلْتࣹ", latin: "Teelte", fr: "paramètres" },
+  { aj: "هُوتٝرْدࣹ", latin: "Hootorde", fr: "guide d'utilisation" },
+  { aj: "نجَارࣹ", latin: "njaare", fr: "l'arachide" },
+  { aj: "ندࣹرْ", latin: "nder", fr: "dans, dedans" },
+  { aj: "هࣹنْندُ", latin: "hendu", fr: "le vent" },
+  { aj: "وِنْدَنْدِ", latin: "windandi", fr: "noter, écrire (n fermé — règles 9 et 9 bis)" },
+  { aj: "هَࢠࣹيدࣹ", latin: "haɓeyde", fr: "se battre (-de, Fulfulde)" },
+  { aj: "هَبِگٝلْ", latin: "haɓegol", fr: "se battre (-gol, Fuuta Jalon)" },
+  { aj: "تَالِبَاجٝ", latin: "Taalibaaju", fr: "l'élève" },
+  { aj: "جَاࢠٝندِرَلْ", latin: "Jaɓondiral", fr: "l'harmonisation" },
+  { aj: "لَنْندَلْ", latin: "landandol", fr: "questionner (règle 9 bis : نْ + ند)" },
+  { aj: "گٝلَّلْ", latin: "Gollal", fr: "le travail" }
+];
+
 DATA.sessions = [
   {
     id: "s1", level: "Débutant", title: "Découverte de l'ajami pulaar harmonisé",

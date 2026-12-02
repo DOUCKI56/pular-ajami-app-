@@ -69,6 +69,7 @@
       rules: DATA.rules,
       meta: DATA.meta,
       numbers: DATA.numbers,
+      practice: DATA.practice,
       docs: DATA.docs,
       trainers: DATA.trainers,
       vocabulary: DATA.vocabulary.filter((w) => !c.deletedVocab.includes(w.latin))
@@ -527,14 +528,22 @@
       '" title="Stylo ' + c[1] + '" aria-label="Stylo ' + c[1] + '"></button>').join(" ");
     const options = DATA.alphabet.map((L) =>
       '<option value="' + esc(L.aj) + '">' + (isFf() ? esc(L.aj) + " \u2014 " + esc(L.latin) : esc(L.name) + " (" + esc(L.latin) + ")") + "</option>").join("");
+    const sylOptions = sylFormsList().map((sy) =>
+      '<option value="' + esc(sy.aj) + '">' + (isFf() ? esc(sy.aj) + " — " + esc(sy.lat) : esc(sy.lat) + " — " + esc(sy.aj)) + "</option>").join("");
     const words = D.vocabulary.map((w) =>
+      '<option value="' + esc(w.aj) + '">' + (isFf() ? esc(w.aj) + " — " + esc(w.fr) : esc(w.latin) + " — " + esc(w.fr)) + "</option>").join("");
+    const practice = (D.practice || []).map((w) =>
       '<option value="' + esc(w.aj) + '">' + (isFf() ? esc(w.aj) + " — " + esc(w.fr) : esc(w.latin) + " — " + esc(w.fr)) + "</option>").join("");
     return (
       '<h1>✍️ Écrire — atelier</h1>' +
-      '<p class="lead">Choisissez une lettre ou un mot, observez le modèle à droite, puis tracez-le sur le tableau. <span class="muted">(Sens d\'écriture : de droite à gauche.)</span></p>' +
+      '<p class="lead">Choisissez une lettre, une syllabe ou un mot, observez le modèle à droite, puis tracez-le sur le tableau. <span class="muted">(Sens d\'écriture : de droite à gauche.)</span></p>' +
       '<div class="card">' +
-      '<label for="pickLetter">Lettre</label><select id="pickLetter">' + options + "</select>" +
-      '<label for="pickWord">… ou mot complet</label><select id="pickWord"><option value="">— choisir un mot —</option>' + words + "</select>" +
+      '<label for="pickLetter">Lettre ou syllabe</label><select id="pickLetter">' +
+      '<optgroup label="Lettres">' + options + "</optgroup>" +
+      '<optgroup label="Syllabes (lettre + voyelles, Chadda, Sukun)">' + sylOptions + "</optgroup>" +
+      "</select>" +
+      '<label for="pickWord">… ou mot complet</label><select id="pickWord"><option value="">— choisir un mot —</option>'  + '<optgroup label="Vocabulaire">' + words + "</optgroup>" +
+      '<optgroup label="Mots d\'entraînement">' + practice + "</optgroup>" + "</select>" +
       '<div class="write-ref ajami" id="writeRef">' + esc(DATA.alphabet[0].aj) + "</div>" +
       '<div id="penRow" style="text-align:center;margin:6px 0"><span class="muted">\uD83D\uDDA5\uFE0F Stylo :</span> ' + pensHtml +
       '<button type="button" class="pen-btn eraser" id="eraserBoard" title="Gomme (efface partiellement)" aria-label="Gomme">\ud83e\uddfd</button> <span class="muted small">Gomme</span></div>' +
