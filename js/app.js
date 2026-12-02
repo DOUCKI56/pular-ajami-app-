@@ -138,12 +138,21 @@
     ctx.lineJoin = "round";
     ctx.lineWidth = 5;
     ctx.strokeStyle = "#0e7c66";
+    let erasing = false; /* gomme : efface partiellement sans toucher au bouton Effacer (tout) */
+    const ERASER_W = 22;
     const pos = (e) => {
       const r = canvas.getBoundingClientRect();
       return [((e.touches ? e.touches[0].clientX : e.clientX) - r.left) * (canvas.width / r.width),
               ((e.touches ? e.touches[0].clientY : e.clientY) - r.top) * (canvas.height / r.height)];
     };
-    const start = (e) => { drawing = true; ctx.beginPath(); ctx.moveTo(...pos(e)); e.preventDefault(); };
+    const start = (e) => {
+      drawing = true;
+      ctx.beginPath();
+      ctx.moveTo(...pos(e));
+      ctx.globalCompositeOperation = erasing ? "destination-out" : "source-over";
+      ctx.lineWidth = erasing ? ERASER_W : 5;
+      e.preventDefault();
+    };
     const move = (e) => { if (!drawing) return; ctx.lineTo(...pos(e)); ctx.stroke(); e.preventDefault(); };
     const stop = () => { drawing = false; };
     canvas.addEventListener("mousedown", start);
@@ -165,9 +174,18 @@
     $$("#penRow [data-pen]").forEach((b) =>
       b.addEventListener("click", () => {
         ctx.strokeStyle = b.dataset.pen;
+        erasing = false;
+        canvas.style.cursor = "crosshair";
         $$("#penRow [data-pen]").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
       }));
+    const eraser = $("#eraserBoard");
+    if (eraser) eraser.addEventListener("click", () => {
+      erasing = true;
+      canvas.style.cursor = "cell";
+      $$("#penRow [data-pen]").forEach((x) => x.classList.remove("active"));
+      eraser.classList.add("active");
+    });
   }
 
   /* ---------- Enregistrement audio ---------- */
@@ -518,7 +536,8 @@
       '<label for="pickLetter">Lettre</label><select id="pickLetter">' + options + "</select>" +
       '<label for="pickWord">… ou mot complet</label><select id="pickWord"><option value="">— choisir un mot —</option>' + words + "</select>" +
       '<div class="write-ref ajami" id="writeRef">' + esc(DATA.alphabet[0].aj) + "</div>" +
-      '<div id="penRow" style="text-align:center;margin:6px 0"><span class="muted">\uD83D\uDDA5\uFE0F Stylo :</span> ' + pensHtml + "</div>" +
+      '<div id="penRow" style="text-align:center;margin:6px 0"><span class="muted">\uD83D\uDDA5\uFE0F Stylo :</span> ' + pensHtml +
+      '<button type="button" class="pen-btn eraser" id="eraserBoard" title="Gomme (efface partiellement)" aria-label="Gomme">\ud83e\uddfd</button> <span class="muted small">Gomme</span></div>' +
       '<canvas id="board" width="560" height="260"></canvas>' +
       '<div style="text-align:center">' +
       '<button class="btn small ghost" id="clearBoard">🧽 Effacer</button> ' +
