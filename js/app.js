@@ -452,6 +452,7 @@
       '<div id="letterDetail" class="section"></div>' +
       '<h2>D\u00e9tail des voyelles et si\u00e8ge du Hamza</h2>' +
       '<p class="muted">' + esc(D.vowels.intro) + "</p>" +
+      '<p class="muted">🎤 Astuce : enregistrez votre propre voix pour les lettres, voyelles et syllabes dans 🔑 Administration → « 🎙️ Prononciations audio — votre voix » — elle remplace automatiquement la voix robot ici.</p>' +
       '<div class="card"><table class="simple"><tr><th>Signe</th><th>Sur Hamza (d\u00e9but)</th><th>Son</th><th>Nom</th></tr>' + vowels + "</table></div>" +
       '<div class="grid cols2">' +
       '<div class="card"><h3>' + esc(D.vowels.initial.title) + "</h3>" +
@@ -495,7 +496,7 @@
         "</div>" +
         '<div style="text-align:center;margin-top:10px">' +
         '<button class="btn small" id="hearVowel">\ud83d\udd0a \u00c9couter \u00ab ' + esc(isFf() ? v.init : v.sound) + ' \u00bb</button></div></div>';
-      $("#hearVowel").addEventListener("click", () => speak("Voyelle " + v.sound + ", " + v.name));
+      $("#hearVowel").addEventListener("click", async () => { const ok = await playAudioKey("W:" + v.sound[0]); if (!ok) speak("Voyelle " + v.sound + ", " + v.name); });
       $("#letterDetail").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     $$(".letter-card[data-i]").forEach((card) =>
@@ -633,6 +634,11 @@
     if (key.startsWith("L:")) {
       const l = D.alphabet.find((x) => x.latin === key.slice(2));
       return l ? "lettre " + l.latin + " (" + l.name + ")" : key.slice(2);
+    }
+    if (key.startsWith("W:")) {
+      const k = key.slice(2);
+      const v = (D.vowels.list || []).find((x) => x.sound[0] === k && !x.variant);
+      return v ? "voyelle " + v.sound + " (" + v.name + ")" : "voyelle " + k;
     }
     if (key.startsWith("S:")) {
       const l = key.slice(2);
@@ -1705,6 +1711,7 @@
       '<div class="card"><label for="aTarget">Mot, lettre ou syllabe à prononcer</label><select id="aTarget">' +
       D.vocabulary.map((w) => '<option value="V:' + esc(w.id || w.latin) + '">mot : ' + esc(w.latin) + ' — ' + esc(w.fr) + '</option>').join("") +
       D.alphabet.map((L) => '<option value="L:' + esc(L.latin) + '">lettre : ' + esc(L.latin) + ' (' + esc(L.name) + ')</option>').join("") +
+      (D.vowels.list || []).filter((v) => !v.variant).map((v) => '<option value="W:' + v.sound[0] + '">voyelle : ' + esc(v.sound) + ' (' + esc(v.name) + ')</option>').join("") +
       sylFormsList().map((sy) => '<option value="S:' + esc(sy.lat) + '">syllabe : ' + esc(sy.lat) + ' \u2014 ' + esc(sy.aj) + '</option>').join("") +
       '</select>' +
       '<p style="margin-top:10px"><button class="btn" id="recordAudioBtn">🎙️ Enregistrer ma voix</button> ' +
