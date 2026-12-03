@@ -479,6 +479,9 @@
         (L.desc ? '<p style="text-align:center" class="muted">' + esc(L.desc) + "</p>" : "") +
         '<div class="forms"><div class="form-box"><span class="faj ajami">' + esc(L.ex.aj) + '</span><span class="flbl">' + esc(L.ex.latin) + "</span></div></div>" +
         (L.note ? '<p class="muted">' + esc(L.note) + "</p>" : "") +
+        ((Store.content().audio || {})["L:" + L.latin] ?
+          '<p style="text-align:center;margin:6px 0" class="muted">\ud83c\udfa4 Votre voix enregistr\u00e9e sera jou\u00e9e.</p>' :
+          '<p style="text-align:center;margin:6px 0" class="muted">\ud83e\udd16 Voix robot (votre voix n\u2019est pas encore enregistr\u00e9e sur cet appareil \u2014 voir \ud83d\udd11 Administration).</p>') +
         '<div style="text-align:center;margin-top:10px">' +
         '<button class="btn small" id="hearLetter">\ud83d\udd0a \u00c9couter \u00ab ' + esc(isFf() ? L.ex.aj : L.ex.latin) + ' \u00bb</button></div></div>';
       $("#hearLetter").addEventListener("click", async () => { const ok = await playAudioKey("L:" + L.latin); if (!ok) speak("Lettre " + L.latin + ", exemple : " + L.ex.latin); });
@@ -494,6 +497,9 @@
         '<div class="form-box"><span class="faj ajami">' + esc(v.aj) + '</span><span class="flbl">sur une consonne</span></div>' +
         '<div class="form-box"><span class="faj ajami">' + esc(v.init) + '</span><span class="flbl">en d\u00e9but de mot (Hamza)</span></div>' +
         "</div>" +
+        ((Store.content().audio || {})["W:" + v.sound[0]] ?
+          '<p style="text-align:center;margin:6px 0" class="muted">\ud83c\udfa4 Votre voix enregistr\u00e9e sera jou\u00e9e.</p>' :
+          '<p style="text-align:center;margin:6px 0" class="muted">\ud83e\udd16 Voix robot (votre voix n\u2019est pas encore enregistr\u00e9e sur cet appareil \u2014 voir \ud83d\udd11 Administration).</p>') +
         '<div style="text-align:center;margin-top:10px">' +
         '<button class="btn small" id="hearVowel">\ud83d\udd0a \u00c9couter \u00ab ' + esc(isFf() ? v.init : v.sound) + ' \u00bb</button></div></div>';
       $("#hearVowel").addEventListener("click", async () => { const ok = await playAudioKey("W:" + v.sound[0]); if (!ok) speak("Voyelle " + v.sound + ", " + v.name); });
@@ -519,8 +525,16 @@
       b.addEventListener("click", async () => {
         const f = SYL[+b.dataset.syl];
         if (!f) return;
-        const ok = await playAudioKey("S:" + f.lat);
-        if (!ok) speak(f.lat);
+        let ok = await playAudioKey("S:" + f.lat);
+        if (!ok) {
+          const cons = f.lat[0] || "";
+          const rest = f.lat.slice(1);
+          const vow = rest && "auioe".indexOf(rest[0]) !== -1 ? rest[0] : "";
+          const p1 = cons ? await playAudioKey("L:" + cons) : false;
+          const p2 = vow ? await playAudioKey("W:" + vow) : true;
+          if (!p1 && !p2) speak(f.lat);
+          ok = true;
+        }
       }));
   };
 
@@ -622,7 +636,7 @@
     if (!meta) return false;
     const d = meta.data || (await Files.get("audio:" + key));
     if (!d) return false;
-    try { new Audio(d).play(); return true; } catch { return false; }
+    try { await new Audio(d).play(); return true; } catch { return false; }
   }
 
   function audioLabel(key) {
@@ -1717,7 +1731,8 @@
       '<p style="margin-top:10px"><button class="btn" id="recordAudioBtn">🎙️ Enregistrer ma voix</button> ' +
       '<button class="btn gold" id="saveAudio" disabled>💾 Sauvegarder la prononciation</button></p>' +
       '<audio id="audioPreview" controls hidden style="width:100%;margin-top:10px"></audio>' +
-      '<p class="muted">Votre voix remplace la voix automatique dans « Lire » et « Parler ». Enregistrez un mot, une phrase ou une leçon complète (jusqu’à 20 Mo). Réenregistrez pour corriger.</p></div>' +
+      '<p class="muted">Votre voix remplace la voix automatique dans « Lire » et « Parler ». Enregistrez un mot, une phrase ou une leçon complète (jusqu’à 20 Mo). R\u00e9enregistrez pour corriger.</p>' +
+      '<p class="muted">\u26a0\ufe0f Vos enregistrements sont gard\u00e9s sur cet appareil uniquement : pour les partager avec les apprenants, utilisez \u2b06\ufe0f Envoyer / \u2b07\ufe0f Recevoir de la salle de cours connect\u00e9e.</p></div>' +
       (Object.keys(c.audio || {}).map((k) =>
         '<div class="card list-item"><strong>🔊 ' + esc(audioLabel(k)) + '</strong>' +
         '<span class="meta"> enregistré le ' + esc((c.audio[k] || {}).date || "") + '</span>' +
