@@ -979,7 +979,7 @@
       '<label for="libFile">Fichier (PDF, Word, image \u2014 20 Mo max)</label><input type="file" id="libFile">' +
       '<p style="margin-top:10px"><button class="btn" id="addLibraryFile">\ud83d\udcda D\u00e9poser dans la biblioth\u00e8que</button></p></div>' : "";
     return (
-      "<h1>\ud83c\udf0d Biblioth\u00e8que mondiale des Ful\u1e93e</h1>" +
+      "<h1>\ud83c\udf0d Biblioth\u00e8que mondiale des Ful\u0253e</h1>" +
       '<p class="lead">Le grand projet d\'échange : rassembler tous les trésors écrits en <strong>ajami pular à caractères harmonisés</strong> \u2014 poèmes, qasidas, leçons, documents \u2014 pour les transmettre aux Fulɓe du monde entier. <span class="muted">(Le Syllabaire جِنْكِنْ پُلَّر de Baba Ibrahim Barry en est la première contribution.)</span></p>' +
       "<h2>\ud83d\udcdc Les textes et leçons publiés (" + D.sessions.length + ")</h2>" + oeuvres +
       "<h2>\ud83d\udcc4 Les documents imprimables (" + DATA.docs.length + ")</h2>" + docs +
@@ -1023,7 +1023,7 @@
     });
   };
 
-  /* ---------- M\u00e9diath\u00e8que des Ful\u1e93e ---------- */
+  /* ---------- M\u00e9diath\u00e8que des Ful\u0253e ---------- */
 
   async function openStoredMedia(id, download) {
     const f = (Store.content().media || []).find((x) => x.id === id);
@@ -1074,8 +1074,8 @@
       '<label for="mediaFile">Fichier (audio, vid\u00e9o ou image \u2014 20 Mo max)</label><input type="file" id="mediaFile">' +
       '<p style="margin-top:10px"><button class="btn" id="addMediaFile">\ud83c\udfac D\u00e9poser dans la m\u00e9diath\u00e8que</button></p></div>' : "";
     return (
-      "<h1>\ud83c\udfac M\u00e9diath\u00e8que des Ful\u1e93e</h1>" +
-      '<p class="lead">\u00c9coutez et regardez les tr\u00e9sors parl\u00e9s des Ful\u1e93e : voix des lettres et syllabes, chants, qasidas r\u00e9cit\u00e9es, po\u00e8mes, le\u00e7ons enregistr\u00e9es \u2014 tout ce qui fait vivre la <strong>langue pular \u00e0 caract\u00e8res harmonis\u00e9s</strong>.</p>' +
+      "<h1>\ud83c\udfac M\u00e9diath\u00e8que des Ful\u0253e</h1>" +
+      '<p class="lead">\u00c9coutez et regardez les tr\u00e9sors parl\u00e9s des Ful\u0253e : voix des lettres et syllabes, chants, qasidas r\u00e9cit\u00e9es, po\u00e8mes, le\u00e7ons enregistr\u00e9es \u2014 tout ce qui fait vivre la <strong>langue pular \u00e0 caract\u00e8res harmonis\u00e9s</strong>.</p>' +
       "<h2>\ud83d\udd0a Les voix enregistr\u00e9es (" + Object.keys(audioStore).length + ")</h2>" + voices +
       "<h2>\ud83c\udfac Les m\u00e9dias d\u00e9pos\u00e9s (" + medias.length + ")</h2>" + items +
       addForm
@@ -1126,7 +1126,7 @@
     });
   };
 
-  /* ---------- Forum Ful\u1e93e \u2014 le grand plateau d'\u00e9change ---------- */
+  /* ---------- Forum Ful\u0253e \u2014 le grand plateau d'\u00e9change ---------- */
 
   function forumNow() {
     return new Date().toISOString().slice(0, 16).replace("T", " ");
@@ -1154,7 +1154,7 @@
         '<p style="margin-top:6px"><button class="btn small" data-reply="' + esc(t.id) + '">\u2795 R\u00e9pondre</button></p></div>' +
         "</details></div>";
     }).join("") ||
-      '<p class="muted">Aucun sujet pour le moment. Ouvrez le premier sujet du grand plateau d\u2019\u00e9change des Ful\u1e93e ci-dessous !</p>';
+      '<p class="muted">Aucun sujet pour le moment. Ouvrez le premier sujet du grand plateau d\u2019\u00e9change des Ful\u0253e ci-dessous !</p>';
     const syncBar =
       '<div class="card" style="margin:14px 0"><strong>\ud83c\udf10 \u00c9changes entre appareils et entre pays</strong>' +
       (syncOk ?
@@ -1167,12 +1167,12 @@
       '<div class="card">' +
       '<label for="thName">Votre nom</label><input type="text" id="thName" placeholder="Ex : Baba Ibrahim Barry">' +
       '<label for="thTitle">Titre du sujet</label><input type="text" id="thTitle" placeholder="Ex : La place de l\u2019ajami dans l\u2019\u00e9cole coranique">' +
-      '<label for="thText">Votre message</label><textarea id="thText" rows="3" placeholder="Partagez votre r\u00e9flexion avec les Ful\u1e93e du monde\u2026"></textarea>' +
+      '<label for="thText">Votre message</label><textarea id="thText" rows="3" placeholder="Partagez votre r\u00e9flexion avec les Ful\u0253e du monde\u2026"></textarea>' +
       '<p style="margin-top:10px"><button class="btn" id="addThread">\ud83d\udde3\ufe0f Publier le sujet</button></p>' +
       '<p class="muted">Courtoisie et respect obligatoires : les administrateurs et enseignants veillent au bon d\u00e9roulement des \u00e9changes et peuvent retirer tout message inadapt\u00e9.</p></div>';
     return (
-      "<h1>\ud83c\udf0d Forum Ful\u1e93e</h1>" +
-      '<p class="lead">Le grand plateau d\u2019\u00e9change de tous les Ful\u1e93e du monde : ici, chacun peut ouvrir un sujet, r\u00e9pondre, transmettre le savoir des anc\u00eatres et faire vivre la <strong>langue pular \u00e0 caract\u00e8res harmonis\u00e9s</strong>. <span class="ajami" lang="ar">\u062c\u064e\u0627\u0680\u065d\u0646\u0652\u062f\u0650\u0626\u065d\u0631\u064e\u0644\u0652</span></p>' +
+      "<h1>\ud83c\udf0d Forum Ful\u0253e</h1>" +
+      '<p class="lead">Le grand plateau d\u2019\u00e9change de tous les Ful\u0253e du monde : ici, chacun peut ouvrir un sujet, r\u00e9pondre, transmettre le savoir des anc\u00eatres et faire vivre la <strong>langue pular \u00e0 caract\u00e8res harmonis\u00e9s</strong>. <span class="ajami" lang="ar">\u062c\u064e\u0627\u0680\u065d\u0646\u0652\u062f\u0650\u0626\u065d\u0631\u064e\u0644\u0652</span></p>' +
       "<h2>\ud83d\udde3\ufe0f Les sujets d'\u00e9change (" + threads.length + ")</h2>" + list +
       syncBar + form
     );
@@ -1189,7 +1189,7 @@
       const list = Store.forum() || [];
       list.unshift({ id: uid(), title, author: name, date: forumNow(), body: text, replies: [] });
       Store.saveForum(list);
-      let msg = "Sujet publi\u00e9 dans le Forum Ful\u1e93e \u2705";
+      let msg = "Sujet publi\u00e9 dans le Forum Ful\u0253e \u2705";
       if (typeof Sync !== "undefined" && Sync.ready()) {
         const r = await Sync.push(["forum"]).catch(() => null);
         if (r && r.ok) msg += "\n\ud83c\udf10 Vos \u00e9changes ont \u00e9t\u00e9 envoy\u00e9s vers la classe connect\u00e9e.";

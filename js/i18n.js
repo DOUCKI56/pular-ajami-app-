@@ -78,6 +78,7 @@ const I18N = (function () {
       "Déposer un devoir": "نࣹلْدُ گٝلّࣹ گَلّࣹ",
       "Bibliothèque": "بِبِيٝتࣹكْ",
       "Médiathèque": "مࣹدِيَتࣹكْ",
+      "Forum Fulɓe": "\u062f\u0650\u064a\u0633\u065d\u0646\u062f\u0650\u0631\u064e\u0644\u0652 \u0641\u064f\u0644\u0652\u0680\u08f9",
       "Documents (PDF)": "طࣹرِ",
       "Partager (QR)": "لٝلُّ",
       "À propos": "فِي مُنْ",
