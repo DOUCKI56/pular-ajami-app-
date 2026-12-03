@@ -375,7 +375,7 @@
     const nbQ = Store.questions().length;
     const nbH = Store.homeworks().length;
     return (
-      '<h1>Iskaaka na, ' + esc(p.name || "apprenant") + ' !</h1>' +
+      '<h1>Élève, ' + esc(p.name || "apprenant") + ' !</h1>' +
       '<p class="lead">Bienvenue dans votre application d\'apprentissage du <strong>pular</strong> écrit en <strong>ajami harmonisé</strong> (norme JCMWA 1998).</p>' +
       '<div class="stats">' +
       '<div class="stat"><div class="num">' + done + " / " + D.sessions.length + '</div><div class="lbl">séances terminées</div></div>' +
