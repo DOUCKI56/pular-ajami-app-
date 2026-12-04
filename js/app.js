@@ -673,7 +673,7 @@
     return new Blob([arr], { type: mime });
   }
 
-  const MAX_FILE = 20 * 1024 * 1024;
+  const MAX_FILE = 100 * 1024 * 1024;
 
   function compressImage(file) {
     return new Promise((resolve) => {
@@ -996,7 +996,7 @@
       '<label for="libTitle">Titre de l\'œuvre</label><input type="text" id="libTitle" placeholder="Ex : Qasida de...">' +
       '<label for="libAuthor">Auteur / transmetteur</label><input type="text" id="libAuthor" placeholder="Ex : Baba Ibrahim Barry">' +
       '<label for="libDesc">Description (facultatif)</label><textarea id="libDesc" rows="2" placeholder="De quoi s\'agit-il ?"></textarea>' +
-      '<label for="libFile">Fichier (PDF, Word, image \u2014 20 Mo max)</label><input type="file" id="libFile">' +
+      '<label for="libFile">Fichier (PDF, Word, image \u2014 100 Mo max)</label><input type="file" id="libFile">' +
       '<p style="margin-top:10px"><button class="btn" id="addLibraryFile">\ud83d\udcda D\u00e9poser dans la biblioth\u00e8que</button></p></div>' : "";
     return (
       "<h1>\ud83c\udf0d Biblioth\u00e8que mondiale des Ful\u0253e</h1>" +
@@ -1026,10 +1026,10 @@
       const input = $("#libFile");
       const file = input.files && input.files[0];
       if (!file) { alert("Choisissez d'abord un fichier (PDF, Word ou image)."); return; }
-      if (file.size > MAX_FILE) { alert("Fichier trop lourd (" + mo(file.size) + "). Limite : 20 Mo par fichier."); return; }
+      if (file.size > MAX_FILE) { alert("Fichier trop lourd (" + mo(file.size) + "). Limite : 100 Mo par fichier."); return; }
       const title = $("#libTitle").value.trim() || file.name.replace(/\.[^.]+$/, "");
       const src = await compressImage(file);
-      if (src.size > MAX_FILE) { alert("Fichier trop lourd même après compression (" + mo(src.size) + "). Limite : 20 Mo par fichier."); return; }
+      if (src.size > MAX_FILE) { alert("Fichier trop lourd même après compression (" + mo(src.size) + "). Limite : 100 Mo par fichier."); return; }
       const reader = new FileReader();
       reader.onload = async () => {
         const c = Store.content();
@@ -1091,7 +1091,7 @@
       '<label for="mediaTitle">Titre du m\u00e9dia</label><input type="text" id="mediaTitle" placeholder="Ex : Qasida r\u00e9cit\u00e9e par...">' +
       '<label for="mediaAuthor">Auteur / voix</label><input type="text" id="mediaAuthor" placeholder="Ex : Baba Ibrahim Barry">' +
       '<label for="mediaDesc">Description (facultatif)</label><textarea id="mediaDesc" rows="2" placeholder="De quoi s\u2019agit-il ?"></textarea>' +
-      '<label for="mediaFile">Fichier (audio, vid\u00e9o ou image \u2014 20 Mo max)</label><input type="file" id="mediaFile">' +
+      '<label for="mediaFile">Fichier (audio, vid\u00e9o ou image \u2014 100 Mo max)</label><input type="file" id="mediaFile">' +
       '<p style="margin-top:10px"><button class="btn" id="addMediaFile">\ud83c\udfac D\u00e9poser dans la m\u00e9diath\u00e8que</button></p></div>' : "";
     return (
       "<h1>\ud83c\udfac M\u00e9diath\u00e8que des Ful\u0253e</h1>" +
@@ -1129,10 +1129,10 @@
       const input = $("#mediaFile");
       const file = input.files && input.files[0];
       if (!file) { alert("Choisissez d'abord un fichier (audio, vid\u00e9o ou image)."); return; }
-      if (file.size > MAX_FILE) { alert("Fichier trop lourd (" + mo(file.size) + "). Limite : 20 Mo par fichier."); return; }
+      if (file.size > MAX_FILE) { alert("Fichier trop lourd (" + mo(file.size) + "). Limite : 100 Mo par fichier."); return; }
       const title = $("#mediaTitle").value.trim() || file.name.replace(/\.[^.]+$/, "");
       const src = await compressImage(file);
-      if (src.size > MAX_FILE) { alert("Fichier trop lourd m\u00eame apr\u00e8s compression (" + mo(src.size) + "). Limite : 20 Mo par fichier."); return; }
+      if (src.size > MAX_FILE) { alert("Fichier trop lourd m\u00eame apr\u00e8s compression (" + mo(src.size) + "). Limite : 100 Mo par fichier."); return; }
       const reader = new FileReader();
       reader.onload = async () => {
         const c = Store.content();
@@ -1732,7 +1732,7 @@
       '<button class="btn gold" id="saveAudio" disabled>\ud83d\udcbe Sauvegarder la prononciation</button>' +
       ' <button class="btn" id="sendAudioClass">\ud83d\udce4 Envoyer vers la classe</button></p>' +
       '<audio id="audioPreview" controls hidden style="width:100%;margin-top:10px"></audio>' +
-      '<p class="muted">Votre voix remplace la voix automatique dans « Lire » et « Parler ». Enregistrez un mot, une phrase ou une leçon complète (jusqu’à 20 Mo). R\u00e9enregistrez pour corriger.</p>' +
+      '<p class="muted">Votre voix remplace la voix automatique dans « Lire » et « Parler ». Enregistrez un mot, une phrase ou une leçon complète (jusqu’à 100 Mo). R\u00e9enregistrez pour corriger.</p>' +
       '<p class="muted">\u26a0\ufe0f Vos enregistrements sont gard\u00e9s sur cet appareil uniquement : pour les partager avec les apprenants, utilisez \u2b06\ufe0f Envoyer / \u2b07\ufe0f Recevoir de la salle de cours connect\u00e9e.</p></div>' +
       (Object.keys(c.audio || {}).map((k) =>
         '<div class="card list-item"><strong>🔊 ' + esc(audioLabel(k)) + '</strong>' +
@@ -1755,7 +1755,7 @@
       '<h2>📄 Cours en fichier (PDF / Word) (' + (c.courses || []).length + ') · total : ' +
       mo((c.courses || []).reduce((s, f) => s + (f.size || 0), 0)) + '</h2>' +
       '<div class="card"><label for="cTitle">Titre du cours</label><input type="text" id="cTitle" placeholder="Leçon 9 — Les consonnes spécifiques">' +
-      '<label for="cFile">Fichier (PDF, Word, image, TXT ou HTML — 20 Mo max ; les images sont compressées automatiquement)</label>' +
+      '<label for="cFile">Fichier (PDF, Word, image, TXT ou HTML — 100 Mo max ; les images sont compressées automatiquement)</label>' +
       '<input type="file" id="cFile" accept=".pdf,.doc,.docx,.txt,.html,.jpg,.jpeg,.png,.webp">' +
       '<p style="margin-top:10px"><button class="btn" id="addCourseFile">📎 Ajouter le fichier comme cours</button></p>' +
       '<p class="muted">Le fichier est enregistré dans l\'application sur cet appareil (grande capacité) et partagé à la classe connectée. Les images sont compressées automatiquement ; PDF et Word sont gardés tels quels.</p></div>' +
@@ -1962,10 +1962,10 @@
       const input = $("#cFile");
       const file = input.files && input.files[0];
       if (!file) { alert("Choisissez d'abord un fichier (PDF, Word ou image)."); return; }
-      if (file.size > MAX_FILE) { alert("Fichier trop lourd (" + mo(file.size) + "). Limite : 20 Mo par fichier."); return; }
+      if (file.size > MAX_FILE) { alert("Fichier trop lourd (" + mo(file.size) + "). Limite : 100 Mo par fichier."); return; }
       const title = $("#cTitle").value.trim() || file.name.replace(/\.[^.]+$/, "");
       const src = await compressImage(file);
-      if (src.size > MAX_FILE) { alert("Fichier trop lourd même après compression (" + mo(src.size) + "). Limite : 20 Mo par fichier."); return; }
+      if (src.size > MAX_FILE) { alert("Fichier trop lourd même après compression (" + mo(src.size) + "). Limite : 100 Mo par fichier."); return; }
       const reader = new FileReader();
       reader.onload = async () => {
         const c = Store.content();
@@ -2008,7 +2008,7 @@
         recRec.onstop = () => {
           stream.getTracks().forEach((t) => t.stop());
           const blob = new Blob(recChunks, { type: "audio/webm" });
-          if (blob.size > 20 * 1024 * 1024) { alert("Enregistrement trop long (20 Mo max). Enregistrez plus court."); return; }
+          if (blob.size > 100 * 1024 * 1024) { alert("Enregistrement trop long (100 Mo max). Enregistrez plus court."); return; }
           const fr = new FileReader();
           fr.onload = () => {
             recData = fr.result;

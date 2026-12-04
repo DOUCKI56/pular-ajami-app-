@@ -101,6 +101,11 @@ const Files = (() => {
         if (a && a.data) { await put("audio:" + k, a.data); delete a.data; }
       }
     }
+    for (const key of ["library", "media"]) {
+      for (const f of content[key] || []) {
+        if (f && f.data) { await put(f.id, f.data); delete f.data; }
+      }
+    }
     return content;
   }
 
