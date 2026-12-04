@@ -1531,99 +1531,75 @@
   }
 
   const GAS_SERVEUR_CODE = `/**
- * SALLE DE COURS CONNECTÉE + FORUM FULƁE — Serveur Google Apps Script (version 2)
- * ---------------------------------------------------------------------------
- * Cette version ajoute le Forum Fulɓe : les sujets et les réponses circulent
- * entre tous les appareils connectés (même adresse + même clé de classe).
+ * SALLE DE COURS CONNECTÉE + FORUM FULƁE — Google Apps Script
+ * Basé sur le script d'origine (stockage via fichier Google Drive
+ * « pular-ajami-classe.json ») : AUCUNE donnée n'est perdue.
+ * Les 2 ajouts sont marqués « AJOUT FORUM ».
  *
- * DÉPLOIEMENT :
- *   1. script.google.com → ouvrez votre projet (ou créez-en un)
- *   2. Collez TOUT ce code à la place de l'ancien
- *   3. Enregistrer (icône disquette)
- *   4. Déployer → Gérer les déploiements → ✏️ Modifier →
- *      Version : « Nouvelle version » → Déployer
- *      (⚠️ sans cette étape, l'ancienne version continue de tourner !)
- *   5. Copiez l'adresse /exec dans l'application :
- *      ⚙️ Paramètres → 🫀 Salle de cours connectée → adresse + clé de classe
- *
- * NOTE : si vous remplacez un ancien script qui contenait déjà des cours ou
- * des devoirs, renvoyez-les depuis l'appareil principal (boutons d'envoi)
- * après la mise à jour.
+ * MISE À JOUR (obligatoire pour que le changement s'applique) :
+ *   Enregistrer 💾 → Déployer → Gérer les déploiements → ✏️ Modifier →
+ *   Version : « Nouvelle version » → Déployer.
  */
 
-var PREFIX_ = "salle-classe:";
+const CLE = "trewq-pular-";
 
-function doGet(e) {
+const NOM_FICHIER = "pular-ajami-classe.json";
+
+function fichier() {
+  const it = DriveApp.getFilesByName(NOM_FICHIER);
+  return it.hasNext() ? it.next()
+    : DriveApp.createFile(NOM_FICHIER, "{}", "application/json");
+}
+
+function lire() {
   try {
-    var key = param_(e, "key");
-    if (!key) return json_({ ok: false, error: "cle manquante" });
-    var st = readStore_(key);
-    var out = { ok: true, updatedAt: st.updatedAt || "" };
-    ["content", "questions", "submissions", "forum"].forEach(function (f) {
-      if (st.data[f] !== undefined) out[f] = st.data[f];
-    });
-    return json_(out);
-  } catch (err) {
-    return json_({ ok: false, error: String(err) });
+    return JSON.parse(fichier().getBlob().getDataAsString("UTF-8"));
+  } catch (e) {
+    return {};
   }
 }
 
-function doPost(e) {
-  try {
-    var body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
-    var key = body.key ? String(body.key) : "";
-    if (!key) return json_({ ok: false, error: "cle manquante" });
-    var st = readStore_(key);
-    ["content", "questions", "submissions", "forum"].forEach(function (f) {
-      if (body[f] !== undefined) st.data[f] = body[f];
-    });
-    st.updatedAt = new Date().toISOString().slice(0, 16).replace("T", " ");
-    writeStore_(key, st);
-    return json_({ ok: true, updatedAt: st.updatedAt });
-  } catch (err) {
-    return json_({ ok: false, error: String(err) });
-  }
+function ecrire(d) {
+  fichier().setContent(JSON.stringify(d));
 }
 
-/* ---------- Stockage (une « salle » par clé de classe) ---------- */
-
-function readStore_(key) {
-  var raw = props_().getProperty(PREFIX_ + key);
-  if (raw) {
-    try {
-      var st = JSON.parse(raw);
-      if (st && st.data) return st;
-      return { data: st, updatedAt: "" };
-    } catch (e) {}
-  }
-  return { data: {}, updatedAt: "" };
-}
-
-function writeStore_(key, st) {
-  props_().setProperty(PREFIX_ + key, JSON.stringify(st));
-}
-
-function props_() {
-  return PropertiesService.getScriptProperties();
-}
-
-function param_(e, name) {
-  return e && e.parameter ? String(e.parameter[name] || "").trim() : "";
-}
-
-function json_(obj) {
-  return ContentService
-    .createTextOutput(JSON.stringify(obj))
+function repondre(o) {
+  return ContentService.createTextOutput(JSON.stringify(o))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-/* Utilitaire facultatif : effacer une salle (à lancer dans l'éditeur)
-function viderSalle(key) {
-  props_().deleteProperty(PREFIX_ + key);
-  return "Salle vidée : " + key;
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if ((p.key || "") !== CLE) return repondre({ ok: false, error: "cle" });
+  if (p.action === "get") {
+    const d = lire();
+    return repondre({
+      ok: true,
+      content: d.content || null,
+      questions: d.questions || [],
+      submissions: d.submissions || [],
+      forum: d.forum || [], // AJOUT FORUM : renvoyer les sujets du Forum Fulɓe
+      updatedAt: d.updatedAt || ""
+    });
+  }
+  return repondre({ ok: false, error: "action" });
 }
-*/
-`;
+
+function doPost(e) {
+  let b = {};
+  try { b = JSON.parse(e.postData.contents); }
+  catch (err) { return repondre({ ok: false, error: "json" }); }
+  if ((b.key || "") !== CLE) return repondre({ ok: false, error: "cle" });
+  const d = lire();
+  if (b.content) d.content = b.content;
+  if (b.questions) d.questions = b.questions;
+  if (b.submissions) d.submissions = b.submissions;
+  if (b.forum) d.forum = b.forum; // AJOUT FORUM : enregistrer les sujets du Forum Fulɓe
+  d.updatedAt = new Date().toISOString();
+  ecrire(d);
+  return repondre({ ok: true, updatedAt: d.updatedAt });
+}
+`;;
 
   function syncCardHtml() {
     if (typeof Sync === "undefined") return "";
