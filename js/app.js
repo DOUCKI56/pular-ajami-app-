@@ -1530,6 +1530,101 @@
     return parts.length ? '<p class="muted">' + parts.join(" · ") + "</p>" : "";
   }
 
+  const GAS_SERVEUR_CODE = `/**
+ * SALLE DE COURS CONNECTÉE + FORUM FULƁE — Serveur Google Apps Script (version 2)
+ * ---------------------------------------------------------------------------
+ * Cette version ajoute le Forum Fulɓe : les sujets et les réponses circulent
+ * entre tous les appareils connectés (même adresse + même clé de classe).
+ *
+ * DÉPLOIEMENT :
+ *   1. script.google.com → ouvrez votre projet (ou créez-en un)
+ *   2. Collez TOUT ce code à la place de l'ancien
+ *   3. Enregistrer (icône disquette)
+ *   4. Déployer → Gérer les déploiements → ✏️ Modifier →
+ *      Version : « Nouvelle version » → Déployer
+ *      (⚠️ sans cette étape, l'ancienne version continue de tourner !)
+ *   5. Copiez l'adresse /exec dans l'application :
+ *      ⚙️ Paramètres → 🫀 Salle de cours connectée → adresse + clé de classe
+ *
+ * NOTE : si vous remplacez un ancien script qui contenait déjà des cours ou
+ * des devoirs, renvoyez-les depuis l'appareil principal (boutons d'envoi)
+ * après la mise à jour.
+ */
+
+var PREFIX_ = "salle-classe:";
+
+function doGet(e) {
+  try {
+    var key = param_(e, "key");
+    if (!key) return json_({ ok: false, error: "cle manquante" });
+    var st = readStore_(key);
+    var out = { ok: true, updatedAt: st.updatedAt || "" };
+    ["content", "questions", "submissions", "forum"].forEach(function (f) {
+      if (st.data[f] !== undefined) out[f] = st.data[f];
+    });
+    return json_(out);
+  } catch (err) {
+    return json_({ ok: false, error: String(err) });
+  }
+}
+
+function doPost(e) {
+  try {
+    var body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    var key = body.key ? String(body.key) : "";
+    if (!key) return json_({ ok: false, error: "cle manquante" });
+    var st = readStore_(key);
+    ["content", "questions", "submissions", "forum"].forEach(function (f) {
+      if (body[f] !== undefined) st.data[f] = body[f];
+    });
+    st.updatedAt = new Date().toISOString().slice(0, 16).replace("T", " ");
+    writeStore_(key, st);
+    return json_({ ok: true, updatedAt: st.updatedAt });
+  } catch (err) {
+    return json_({ ok: false, error: String(err) });
+  }
+}
+
+/* ---------- Stockage (une « salle » par clé de classe) ---------- */
+
+function readStore_(key) {
+  var raw = props_().getProperty(PREFIX_ + key);
+  if (raw) {
+    try {
+      var st = JSON.parse(raw);
+      if (st && st.data) return st;
+      return { data: st, updatedAt: "" };
+    } catch (e) {}
+  }
+  return { data: {}, updatedAt: "" };
+}
+
+function writeStore_(key, st) {
+  props_().setProperty(PREFIX_ + key, JSON.stringify(st));
+}
+
+function props_() {
+  return PropertiesService.getScriptProperties();
+}
+
+function param_(e, name) {
+  return e && e.parameter ? String(e.parameter[name] || "").trim() : "";
+}
+
+function json_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/* Utilitaire facultatif : effacer une salle (à lancer dans l'éditeur)
+function viderSalle(key) {
+  props_().deleteProperty(PREFIX_ + key);
+  return "Salle vidée : " + key;
+}
+*/
+`;
+
   function syncCardHtml() {
     if (typeof Sync === "undefined") return "";
     const c = Sync.cfg();
@@ -1788,6 +1883,10 @@
       '<p style="margin-top:8px"><button class="btn gold" id="syncPush">⬆️ Envoyer mes contenus vers la classe</button> ' +
       '<button class="btn" id="syncPullAdmin">⬇️ Recevoir</button></p>' +
       syncStateText() + '</div>' +
+      '<h2>\ud83d\udda5\ufe0f Script du serveur de classe (Google Apps Script)</h2>' +
+      '<div class="card"><p class="muted">Ce petit programme fait circuler les \u00e9changes entre tous les appareils (cours, devoirs, questions et <strong>Forum Ful\u0253e</strong>). Copiez-le ci-dessous, puis sur <strong>script.google.com</strong> collez-le \u00e0 la place de l\'ancien : Enregistrer \ud83d\udcbe, puis D\u00e9ployer \u2192 G\u00e9rer les d\u00e9ploiements \u2192 \u270f\ufe0f Modifier \u2192 Version : \u00ab Nouvelle version \u00bb \u2192 D\u00e9ployer.</p>' +
+      '<textarea id="gasCode" rows="8" readonly style="font-family:monospace;direction:ltr;text-align:left">' + esc(GAS_SERVEUR_CODE) + '</textarea>' +
+      '<p style="margin-top:8px"><button class="btn gold" id="copyGas">\ud83d\udccb Copier le script</button></p></div>' +
       '<h2>💾 Sauvegarde des contenus</h2>' +
       '<div class="card"><p class="muted">Exportez vos contenus personnalisés en JSON (sauvegarde ou transfert vers un autre appareil), ou importez un fichier exporté.</p>' +
       '<p style="margin-top:8px"><button class="btn small" id="exportContent">⬇️ Exporter les contenus (JSON)</button> ' +
@@ -1864,6 +1963,18 @@
         alert("Reçu : " + (s.questions || 0) + " question(s), " + (s.submissions || 0) + " dépôt(s).");
         buildData();
         nav();
+      });
+      const gasCopy = $("#copyGas");
+      if (gasCopy) gasCopy.addEventListener("click", async () => {
+        const ta = $("#gasCode");
+        try {
+          await navigator.clipboard.writeText(ta.value);
+          alert("Script copi\u00e9 \u2705 Collez-le sur script.google.com \u00e0 la place de l'ancien, puis D\u00e9ployer \u2192 G\u00e9rer les d\u00e9ploiements \u2192 \u270f\ufe0f Modifier \u2192 \u00ab Nouvelle version \u00bb \u2192 D\u00e9ployer.");
+        } catch (e) {
+          ta.focus(); ta.select();
+          try { document.execCommand("copy"); alert("Script copi\u00e9 \u2705"); }
+          catch (e2) { alert("Copie impossible : touchez longtemps le texte, puis \u00ab Tout s\u00e9lectionner \u00bb et \u00ab Copier \u00bb."); }
+        }
       });
     $("#addVocab").addEventListener("click", () => {
       const w = { aj: $("#vAj").value.trim(), latin: $("#vLatin").value.trim(),
