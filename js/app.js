@@ -1178,6 +1178,7 @@
     const syncBar =
       '<div class="card" style="margin:14px 0"><strong>\ud83c\udf10 \u00c9changes entre appareils et entre pays</strong>' +
       (syncOk ?
+        '<p class="muted" style="margin:6px 0">D\u00e8s qu\u2019un appareil publie, les autres re\u00e7oivent automatiquement les nouveaux \u00e9changes \u00e0 l\u2019ouverture du forum (ou avec le bouton ci-dessous).</p>' +
         '<p style="margin:6px 0"><button class="btn small" id="forumPull">\u2b07\ufe0f Recevoir les \u00e9changes du monde</button> ' +
         '<button class="btn small ghost" id="forumPush">\u2b06\ufe0f Publier mes \u00e9changes</button></p>' :
         '<p class="muted" style="margin:6px 0">Pour \u00e9changer entre appareils, connectez la salle de cours (menu \ud83c\udfeb Salle de cours \u2192 adresse et cl\u00e9 de classe). Sans connexion, les \u00e9changes restent sur cet appareil.</p>') +
@@ -1265,6 +1266,12 @@
       alert(r.ok ? "Vos \u00e9changes ont \u00e9t\u00e9 publi\u00e9s \u2705" : "\u00c9chec de la publication : " + (r.error || "?"));
       nav();
     });
+    // R\u00e9ception automatique : quand on ouvre le forum, on va chercher les \u00e9changes du monde
+    if (typeof Sync !== "undefined" && Sync.ready()) {
+      Sync.pull().then((r) => {
+        if (r && r.ok && (r.summary || {}).forum > 0) nav();
+      }).catch(() => {});
+    }
   };
 
   /* ---------- Partage et promotion ---------- */
