@@ -1723,13 +1723,14 @@
 
       '<h2>🎙️ Prononciations audio — votre voix (' + Object.keys(c.audio || {}).length + ')</h2>' +
       '<div class="card"><label for="aTarget">Mot, lettre ou syllabe à prononcer</label><select id="aTarget">' +
-      D.vocabulary.map((w) => '<option value="V:' + esc(w.id || w.latin) + '">mot : ' + esc(w.latin) + ' — ' + esc(w.fr) + '</option>').join("") +
-      D.alphabet.map((L) => '<option value="L:' + esc(L.latin) + '">lettre : ' + esc(L.latin) + ' (' + esc(L.name) + ')</option>').join("") +
-      (D.vowels.list || []).filter((v) => !v.variant).map((v) => '<option value="W:' + v.sound[0] + '">voyelle : ' + esc(v.sound) + ' (' + esc(v.name) + ')</option>').join("") +
+      D.vocabulary.map((w) => '<option value="V:' + esc(w.id || w.latin) + '">mot : ' + esc(w.aj || "") + (w.aj ? " \u2014 " : "") + esc(w.latin) + ' \u2014 ' + esc(w.fr) + '</option>').join("") +
+      D.alphabet.map((L) => '<option value="L:' + esc(L.latin) + '">lettre : ' + esc(L.aj || "") + (L.aj ? " \u2014 " : "") + esc(L.latin) + ' (' + esc(L.name) + ')</option>').join("") +
+      (D.vowels.list || []).filter((v) => !v.variant).map((v) => '<option value="W:' + v.sound[0] + '">voyelle : ' + esc(v.init || "") + (v.init ? " \u2014 " : "") + esc(v.sound) + ' (' + esc(v.name) + ')</option>').join("") +
       sylFormsList().map((sy) => '<option value="S:' + esc(sy.lat) + '">syllabe : ' + esc(sy.lat) + ' \u2014 ' + esc(sy.aj) + '</option>').join("") +
       '</select>' +
       '<p style="margin-top:10px"><button class="btn" id="recordAudioBtn">🎙️ Enregistrer ma voix</button> ' +
-      '<button class="btn gold" id="saveAudio" disabled>💾 Sauvegarder la prononciation</button></p>' +
+      '<button class="btn gold" id="saveAudio" disabled>\ud83d\udcbe Sauvegarder la prononciation</button>' +
+      ' <button class="btn" id="sendAudioClass">\ud83d\udce4 Envoyer vers la classe</button></p>' +
       '<audio id="audioPreview" controls hidden style="width:100%;margin-top:10px"></audio>' +
       '<p class="muted">Votre voix remplace la voix automatique dans « Lire » et « Parler ». Enregistrez un mot, une phrase ou une leçon complète (jusqu’à 20 Mo). R\u00e9enregistrez pour corriger.</p>' +
       '<p class="muted">\u26a0\ufe0f Vos enregistrements sont gard\u00e9s sur cet appareil uniquement : pour les partager avec les apprenants, utilisez \u2b06\ufe0f Envoyer / \u2b07\ufe0f Recevoir de la salle de cours connect\u00e9e.</p></div>' +
@@ -2033,6 +2034,14 @@
       c.audio[$("#aTarget").value] = { data: recData, date: today() };
       await persistContent(c);
       alert("\u2705 Voix enregistr\u00e9e et publi\u00e9e (" + Math.round(recData.length * 0.75 / 1024) + " Ko).");
+    });
+    const sendBtn = $("#sendAudioClass");
+    if (sendBtn) sendBtn.addEventListener("click", async () => {
+      if (typeof Sync === "undefined" || !Sync.ready()) { alert("Connectez d\u2019abord la salle de cours (adresse et cl\u00e9) dans \u2699\ufe0f Param\u00e8tres."); return; }
+      sendBtn.disabled = true;
+      const r = await Sync.push(["content"]).catch((e) => ({ ok: false, error: String((e && e.message) || e) }));
+      sendBtn.disabled = false;
+      alert(r.ok ? "\u2705 Vos prononciations ont \u00e9t\u00e9 envoy\u00e9es vers la classe. Les apprenants les re\u00e7oivent avec \u2b07\ufe0f Recevoir." : "\u274c \u00c9chec de l\u2019envoi : " + (r.error || "?"));
     });
     $$('[data-play-audio]').forEach((b) =>
       b.addEventListener("click", () => playAudioKey(b.dataset.playAudio)));
