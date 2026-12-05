@@ -1304,19 +1304,19 @@
     const list = items.map((n) => {
       const paras = String(n.body || "").split(/\n+/).map((p) => p.trim()).filter(Boolean)
         .map((p) => '<p class="ajami" lang="ar" style="margin:8px 0">' + esc(p) + "</p>").join("");
-      return '<div class="card list-item"><strong>\U0001F4F0 ' + esc(n.title) + "</strong>" +
+      return '<div class="card list-item"><strong>📰 ' + esc(n.title) + "</strong>" +
         '<span class="meta"> \u2014 ' + esc(n.author || "") + " \u00b7 " + esc(n.date || "") + "</span>" +
-        (canPublish ? ' <button class="btn small danger" data-del-news="' + esc(n.id) + '" style="float:right">\U0001F5D1\uFE0F</button>' : "") +
+        (canPublish ? ' <button class="btn small danger" data-del-news="' + esc(n.id) + '" style="float:right">🗑️</button>' : "") +
         paras + "</div>";
     }).join("") ||
       '<p class="muted">Aucune actualit\u00e9 pour le moment. Les administrateurs et enseignants publieront ici les nouvelles et faits divers des Ful\u0253e, en pular \u00e0 caract\u00e8res harmonis\u00e9s.</p>';
     const syncBar =
-      '<div class="card" style="margin:14px 0"><strong>\U0001F310 Actualit\u00e9s entre appareils et entre pays</strong>' +
+      '<div class="card" style="margin:14px 0"><strong>🌐 Actualit\u00e9s entre appareils et entre pays</strong>' +
       (syncOk ?
         '<p class="muted" style="margin:6px 0">D\u00e8s qu\u2019un appareil publie une actualit\u00e9, les autres la re\u00e7oivent en ouvrant cette page (ou avec le bouton ci-dessous).</p>' +
         '<p style="margin:6px 0"><button class="btn small" id="kumpitePull">\u2b07\uFE0F Recevoir les actualit\u00e9s</button> ' +
         '<button class="btn small ghost" id="kumpitePush">\u2b06\uFE0F Envoyer mes actualit\u00e9s</button></p>' :
-        '<p class="muted" style="margin:6px 0">Pour partager les actualit\u00e9s entre appareils, connectez la salle de cours (menu \U0001F393 Salle de cours \u2192 adresse et cl\u00e9 de classe). Sans connexion, les actualit\u00e9s restent sur cet appareil.</p>') +
+        '<p class="muted" style="margin:6px 0">Pour partager les actualit\u00e9s entre appareils, connectez la salle de cours (menu 🎓 Salle de cours \u2192 adresse et cl\u00e9 de classe). Sans connexion, les actualit\u00e9s restent sur cet appareil.</p>') +
       "</div>";
     const form = canPublish ?
       "<h2>\u2795 Publier une actualit\u00e9</h2>" +
@@ -1325,12 +1325,12 @@
       '<input type="text" id="newsTitle" dir="rtl" placeholder="\u0643\u064f\u0646\u0652\u067e\u0650\u062a\u08f9 \u0641\u064f\u0644\u0652\u08a0\u08f9">' +
       '<label for="newsBody" style="margin-top:10px">Texte de l\u2019actualit\u00e9 (ajami harmonis\u00e9, un paragraphe par ligne)</label>' +
       '<textarea id="newsBody" rows="6" dir="rtl" style="font-size:1.15em"></textarea>' +
-      '<p style="margin-top:10px"><button class="btn" id="addNews">\U0001F4F0 Publier l\u2019actualit\u00e9</button></p>' +
+      '<p style="margin-top:10px"><button class="btn" id="addNews">📰 Publier l\u2019actualit\u00e9</button></p>' +
       '<p class="muted">L\u2019actualit\u00e9 part ensuite vers tous les appareils connect\u00e9s \u00e0 la classe (\u2b06\uFE0F Envoyer mes contenus, ou automatiquement ci-dessus).</p></div>' : "";
     return (
-      "<h1>\U0001F4F0 Kumpite Ful\u0253e <span class=\"ajami\" lang=\"ar\">\u0643\u064f\u0646\u0652\u067e\u0650\u062a\u08f9 \u0641\u064f\u0644\u0652\u08a0\u08f9</span></h1>" +
+      "<h1>📰 Kumpite Ful\u0253e <span class=\"ajami\" lang=\"ar\">\u0643\u064f\u0646\u0652\u067e\u0650\u062a\u08f9 \u0641\u064f\u0644\u0652\u08a0\u08f9</span></h1>" +
       '<p class="lead">L\u2019espace des <strong>actualit\u00e9s des Ful\u0253e</strong> : informations, faits divers et nouvelles du monde, \u00e9crits en <strong>pular \u00e0 caract\u00e8res harmonis\u00e9s</strong> pour que chaque passionn\u00e9 d\u2019ajami lise dans sa propre langue, avec attention et passion.</p>' +
-      "<h2>\U0001F4F0 Les actualit\u00e9s (" + items.length + ")</h2>" + list +
+      "<h2>📰 Les actualit\u00e9s (" + items.length + ")</h2>" + list +
       syncBar + form
     );
   };
