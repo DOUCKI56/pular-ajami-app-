@@ -230,7 +230,9 @@ table.simple th { background: var(--green-light); }
 .syl-btn .aj, .poster-ajami, .quiz-ajami { font-weight: 700; }
 
 /* Texte des séances : ajami toujours en gras pour bien détacher les voyelles basses (e ࣹ, o ٝ) */
-.lesson-text p { font-weight: 700; font-size: 1.12em; line-height: 1.9; }
+.text-size-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: .85rem; flex-wrap: wrap; }
+.text-size-bar .btn { min-width: 36px; padding: 4px 10px; }
+.lesson-text p { font-weight: 700; font-size: calc(1.12em * var(--lesson-scale, 1)); line-height: 1.9; }
 
 .notice { background: #fdf3d7; border: 1px solid #eedc9a; border-radius: 10px; padding: 10px 14px; font-size: .88rem; margin: 10px 0; }
 

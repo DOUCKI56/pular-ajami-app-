@@ -770,13 +770,19 @@
     const hw = D.homeworks.find((h) => h.session === s.id);
     const st = prog[s.id];
     const next = D.sessions[D.sessions.indexOf(s) + 1];
+    const scale = [1, 1.15, 1.3, 1.5][Math.max(0, Math.min(3, Store.get("lessonScale", 1) | 0))];
     return (
       '<a href="#/cours" class="muted">← Salle de cours</a>' +
       '<h1>' + esc(s.title) + "</h1>" +
       '<p class="meta">⏱ ' + esc(s.duration) + " — " + esc(s.level) + "</p>" +
       '<div class="card"><h3>Objectifs</h3><ul class="objectives">' +
       s.objectives.map((o) => "<li>" + esc(o) + "</li>").join("") + "</ul></div>" +
-      '<div class="card lesson-text"><h3>Leçon</h3>' + s.content.split("\n").map((p) => "<p>" + esc(p) + "</p>").join("") + "</div>" +
+      '<div class="card lesson-text" style="--lesson-scale:' + scale + '"><div class="text-size-bar">' +
+      '<span class="muted">Taille du texte :</span> ' +
+      '<button type="button" class="btn small ghost" id="tsMinus" title="Réduire le texte">A−</button> ' +
+      '<button type="button" class="btn small ghost" id="tsReset" title="Taille normale">A</button> ' +
+      '<button type="button" class="btn small ghost" id="tsPlus" title="Agrandir le texte">A+</button></div>' +
+      '<h3>Leçon</h3>' + s.content.split("\n").map((p) => "<p>" + esc(p) + "</p>").join("") + "</div>" +
       '<div class="card"><h3>Entraînement</h3>' +
       '<a class="btn small" href="#/reviser">🎯 Quiz « ' + esc(QUIZ_BANKS[s.quiz].title) + ' »</a> ' +
       '<a class="btn small ghost" href="#/ecrire">✍️ Atelier d\'écriture</a></div>' +
@@ -791,6 +797,15 @@
   };
 
   binders["seance"] = function () {
+    const sizeBtn = (delta) => {
+      const cur = Math.max(0, Math.min(3, Store.get("lessonScale", 1) | 0));
+      Store.set("lessonScale", Math.max(0, Math.min(3, cur + delta)));
+      nav();
+    };
+    const tsm = $("#tsMinus"), tsr = $("#tsReset"), tsp = $("#tsPlus");
+    if (tsm) tsm.addEventListener("click", () => sizeBtn(-1));
+    if (tsr) tsr.addEventListener("click", () => sizeBtn(0));
+    if (tsp) tsp.addEventListener("click", () => sizeBtn(1));
     const btn = $("#markDone");
     if (!btn) return;
     btn.addEventListener("click", () => {
