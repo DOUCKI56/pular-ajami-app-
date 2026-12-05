@@ -224,6 +224,11 @@ table.simple th { background: var(--green-light); }
 .stat .num { font-size: 1.7rem; font-weight: 800; color: var(--green-dark); }
 .stat .lbl { font-size: .78rem; color: var(--muted); }
 
+/* Listes déroulantes : ajami en gras (le navigateur l'applique quand il le permet)
+   pour bien faire ressortir le Teral ࣹ et le Toral ٝ dans les lettres et mots */
+#pickLetter option, #pickWord option, #aTarget option { font-weight: 700; }
+.syl-btn .aj, .poster-ajami, .quiz-ajami { font-weight: 700; }
+
 /* Texte des séances : ajami toujours en gras pour bien détacher les voyelles basses (e ࣹ, o ٝ) */
 .lesson-text p { font-weight: 700; font-size: 1.12em; line-height: 1.9; }
 
