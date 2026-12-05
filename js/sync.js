@@ -72,6 +72,9 @@ const Sync = (function () {
 
   function replyKey2(r) { return r.key || [r.name, r.date, r.text].join("|"); }
 
+  /* Les suppressions circulent grâce à des marqueurs { deleted: true } :
+     un sujet/réponse supprimé sur un appareil est effacé sur tous les autres,
+     et ne peut pas réapparaître. */
   function mergeForum(local, remote) {
     const map = {};
     local.forEach((t) => { map[t.id] = t; });
@@ -79,11 +82,20 @@ const Sync = (function () {
     remote.forEach((t) => {
       if (!t || !t.id) return;
       const cur = map[t.id];
+      if (t.deleted) { map[t.id] = t; return; }
+      if (cur && cur.deleted) return;
       if (!cur) { map[t.id] = t; added++; return; }
       cur.replies = cur.replies || [];
-      const seen = {};
-      cur.replies.forEach((r) => { seen[replyKey2(r)] = true; });
-      (t.replies || []).forEach((r) => { if (!seen[replyKey2(r)]) cur.replies.push(r); });
+      const byKey = {};
+      cur.replies.forEach((r) => { byKey[replyKey2(r)] = r; });
+      (t.replies || []).forEach((r) => {
+        const k = replyKey2(r);
+        if (!k) return;
+        if (r.deleted) { byKey[k] = r; return; }
+        if (byKey[k] && byKey[k].deleted) return;
+        if (!byKey[k]) byKey[k] = r;
+      });
+      cur.replies = Object.keys(byKey).map((k) => byKey[k]);
     });
     return { list: Object.keys(map).map((k) => map[k]), added: added };
   }

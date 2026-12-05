@@ -1168,11 +1168,11 @@
   }
 
   routes.forum = function () {
-    const threads = (Store.forum() || []).slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    const threads = (Store.forum() || []).filter((t) => !t.deleted).slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
     const canModerate = Store.role() !== "learner";
     const syncOk = typeof Sync !== "undefined" && Sync.ready();
     const list = threads.map((t) => {
-      const replies = (t.replies || []).map((r) =>
+      const replies = (t.replies || []).filter((r) => !r.deleted).map((r) =>
         '<div class="list-item" style="margin:6px 0;padding-left:10px;border-left:3px solid var(--ok)">' +
         "<strong>" + esc(r.name) + "</strong>" +
         '<span class="meta"> \u00b7 ' + esc(r.date || "") + "</span>" +
@@ -1254,7 +1254,9 @@
     $$("[data-del-thread]").forEach((b) =>
       b.addEventListener("click", async () => {
         if (!confirm("Supprimer ce sujet du forum ?")) return;
-        Store.saveForum((Store.forum() || []).filter((x) => x.id !== b.dataset.delThread));
+        Store.saveForum((Store.forum() || []).map((x) => x.id === b.dataset.delThread
+          ? { id: x.id, deleted: true, title: x.title, date: x.date }
+          : x));
         if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["forum"]).catch(() => {});
         nav();
       }));
@@ -1263,7 +1265,9 @@
         if (!confirm("Supprimer cette r\u00e9ponse ?")) return;
         const t = (Store.forum() || []).find((x) => x.id === b.dataset.tid);
         if (t) {
-          t.replies = (t.replies || []).filter((r) => (r.key || "") !== b.dataset.delReply);
+          t.replies = (t.replies || []).map((r) => (r.key || "") === b.dataset.delReply
+            ? { key: r.key, deleted: true, name: r.name, date: r.date, text: r.text }
+            : r);
           Store.saveForum(Store.forum());
           if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["forum"]).catch(() => {});
         }
