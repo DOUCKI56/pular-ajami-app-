@@ -176,7 +176,7 @@ DATA.practice = [
   { aj: "نَامْنُ طُمْ", latin: "Naamnu ɗum", fr: "poser une question" },
   { aj: "نࣹلْدُ گٝلّࣹ گَلّࣹ", latin: "Neldu golle galle", fr: "déposer un devoir" },
   { aj: "لٝلُّ", latin: "Lollu", fr: "partager" },
-  { aj: "كِنَّرْگَلْ", latin: "Winndirgal", fr: "clavier" },
+  { aj: "وِنْندِرْگَلْ پُلَرْ", latin: "Winndirgal Pular", fr: "clavier" },
   { aj: "تࣹيْلْتࣹ", latin: "Teelte", fr: "paramètres" },
   { aj: "هُوتٝرْدࣹ", latin: "Hootorde", fr: "guide d'utilisation" },
   { aj: "نجَارࣹ", latin: "njaare", fr: "l'arachide" },
