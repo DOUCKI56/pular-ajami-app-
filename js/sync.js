@@ -39,7 +39,8 @@ const Sync = (function () {
     mergeList("sessions", (s) => s.id);
     mergeList("homeworks", (h) => h.id);
     mergeList("courses", (f) => f.id);
-    ["deletedVocab", "deletedSessions", "deletedHomeworks"].forEach((k) => {
+    mergeList("news", (n) => n.id);
+    ["deletedVocab", "deletedSessions", "deletedHomeworks", "deletedNews"].forEach((k) => {
       const seen = {};
       out[k].concat(remote[k] || []).forEach((x) => { seen[x] = true; });
       out[k] = Object.keys(seen);

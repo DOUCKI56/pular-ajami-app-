@@ -82,7 +82,8 @@
         .concat(c.sessions.filter((x) => !DATA.sessions.some((d) => d.id === x.id))),
       homeworks: DATA.homeworks.filter((h) => !c.deletedHomeworks.includes(h.id))
         .map(applyCorrection)
-        .concat(c.homeworks.map(applyCorrection))
+        .concat(c.homeworks.map(applyCorrection)),
+      news: (c.news || []).filter((n) => !(c.deletedNews || []).includes(n.id))
     };
   }
   buildData();
@@ -393,6 +394,7 @@
       '<div class="card"><h3>💬 Formateurs</h3><p class="muted">' + (nbQ ? nbQ + " question(s) posée(s)." : "Posez vos questions aux formateurs.") + '</p><a class="btn small" href="#/formateurs">Poser une question</a></div>' +
       '<div class="card"><h3>📤 Devoirs</h3><p class="muted">Déposez vos devoirs et consultez les corrections.</p><a class="btn small" href="#/devoirs">Ouvrir</a></div>' +
       '<div class="card"><h3>📥 Documents</h3><p class="muted">PDF et fichiers légers à télécharger.</p><a class="btn small" href="#/documents">Télécharger</a></div>' +
+      '<div class="card"><h3>📰 Kumpite Fulɓe</h3><p class="muted">Les actualités des Fulɓe en pular ajami : كُنْپِتࣹ فُلْࢠࣹ.</p><a class="btn small" href="#/kumpite">Lire les actualités</a></div>' +
       '<div class="card"><h3>📲 Partager</h3><p class="muted">Faites connaître l\'ajami pulaar : envoyez l\'application à vos contacts.</p><button class="btn gold" id="shareApp">📤 Partager</button></div>' +
       '<div class="card"><h3>ℹ️ À propos</h3><p class="muted">Histoire de l\'écriture ajami pulaar et mission de cette application.</p><a class="btn small" href="#/apropos">Découvrir</a></div>' +
       "</div>" +
@@ -1293,6 +1295,92 @@
     }
   };
 
+  /* ---------- Kumpite Ful\u0253e — espace d'actualit\u00e9 ---------- */
+
+  routes.kumpite = function () {
+    const items = (D.news || []).slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    const canPublish = Store.role() !== "learner";
+    const syncOk = typeof Sync !== "undefined" && Sync.ready();
+    const list = items.map((n) => {
+      const paras = String(n.body || "").split(/\n+/).map((p) => p.trim()).filter(Boolean)
+        .map((p) => '<p class="ajami" lang="ar" style="margin:8px 0">' + esc(p) + "</p>").join("");
+      return '<div class="card list-item"><strong>\U0001F4F0 ' + esc(n.title) + "</strong>" +
+        '<span class="meta"> \u2014 ' + esc(n.author || "") + " \u00b7 " + esc(n.date || "") + "</span>" +
+        (canPublish ? ' <button class="btn small danger" data-del-news="' + esc(n.id) + '" style="float:right">\U0001F5D1\uFE0F</button>' : "") +
+        paras + "</div>";
+    }).join("") ||
+      '<p class="muted">Aucune actualit\u00e9 pour le moment. Les administrateurs et enseignants publieront ici les nouvelles et faits divers des Ful\u0253e, en pular \u00e0 caract\u00e8res harmonis\u00e9s.</p>';
+    const syncBar =
+      '<div class="card" style="margin:14px 0"><strong>\U0001F310 Actualit\u00e9s entre appareils et entre pays</strong>' +
+      (syncOk ?
+        '<p class="muted" style="margin:6px 0">D\u00e8s qu\u2019un appareil publie une actualit\u00e9, les autres la re\u00e7oivent en ouvrant cette page (ou avec le bouton ci-dessous).</p>' +
+        '<p style="margin:6px 0"><button class="btn small" id="kumpitePull">\u2b07\uFE0F Recevoir les actualit\u00e9s</button> ' +
+        '<button class="btn small ghost" id="kumpitePush">\u2b06\uFE0F Envoyer mes actualit\u00e9s</button></p>' :
+        '<p class="muted" style="margin:6px 0">Pour partager les actualit\u00e9s entre appareils, connectez la salle de cours (menu \U0001F393 Salle de cours \u2192 adresse et cl\u00e9 de classe). Sans connexion, les actualit\u00e9s restent sur cet appareil.</p>') +
+      "</div>";
+    const form = canPublish ?
+      "<h2>\u2795 Publier une actualit\u00e9</h2>" +
+      '<div class="card">' +
+      '<label for="newsTitle">Titre de l\u2019actualit\u00e9 (ajami harmonis\u00e9)</label>' +
+      '<input type="text" id="newsTitle" dir="rtl" placeholder="\u0643\u064f\u0646\u0652\u067e\u0650\u062a\u08f9 \u0641\u064f\u0644\u0652\u08a0\u08f9">' +
+      '<label for="newsBody" style="margin-top:10px">Texte de l\u2019actualit\u00e9 (ajami harmonis\u00e9, un paragraphe par ligne)</label>' +
+      '<textarea id="newsBody" rows="6" dir="rtl" style="font-size:1.15em"></textarea>' +
+      '<p style="margin-top:10px"><button class="btn" id="addNews">\U0001F4F0 Publier l\u2019actualit\u00e9</button></p>' +
+      '<p class="muted">L\u2019actualit\u00e9 part ensuite vers tous les appareils connect\u00e9s \u00e0 la classe (\u2b06\uFE0F Envoyer mes contenus, ou automatiquement ci-dessus).</p></div>' : "";
+    return (
+      "<h1>\U0001F4F0 Kumpite Ful\u0253e <span class=\"ajami\" lang=\"ar\">\u0643\u064f\u0646\u0652\u067e\u0650\u062a\u08f9 \u0641\u064f\u0644\u0652\u08a0\u08f9</span></h1>" +
+      '<p class="lead">L\u2019espace des <strong>actualit\u00e9s des Ful\u0253e</strong> : informations, faits divers et nouvelles du monde, \u00e9crits en <strong>pular \u00e0 caract\u00e8res harmonis\u00e9s</strong> pour que chaque passionn\u00e9 d\u2019ajami lise dans sa propre langue, avec attention et passion.</p>' +
+      "<h2>\U0001F4F0 Les actualit\u00e9s (" + items.length + ")</h2>" + list +
+      syncBar + form
+    );
+  };
+
+  binders.kumpite = function () {
+    const addBtn = $("#addNews");
+    if (addBtn) addBtn.addEventListener("click", async () => {
+      const title = $("#newsTitle").value.trim();
+      const body = $("#newsBody").value.trim();
+      if (!title || !body) { alert("\u00c9crivez le titre ET le texte de l\u2019actualit\u00e9."); return; }
+      const c = Store.content();
+      c.news = c.news || [];
+      c.news.unshift({ id: uid(), title, author: (Store.profile() || {}).name || "Administration", date: forumNow(), body });
+      await persistContent(c);
+      if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["content"]).catch(() => {});
+      alert("Actualit\u00e9 publi\u00e9e dans Kumpite Ful\u0253e \u2705");
+      nav();
+    });
+    $$("[data-del-news]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        if (!confirm("Supprimer cette actualit\u00e9 ?")) return;
+        const c = Store.content();
+        c.news = (c.news || []).filter((n) => n.id !== b.dataset.delNews);
+        c.deletedNews = c.deletedNews || [];
+        if (!c.deletedNews.includes(b.dataset.delNews)) c.deletedNews.push(b.dataset.delNews);
+        await persistContent(c);
+        if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["content"]).catch(() => {});
+      }));
+    const pullBtn = $("#kumpitePull");
+    if (pullBtn) pullBtn.addEventListener("click", async () => {
+      const r = await Sync.pull();
+      alert(r.ok ? "Actualit\u00e9s re\u00e7ues du monde \u2705" : "\u00c9chec de la r\u00e9ception : " + (r.error || "?"));
+      nav();
+    });
+    const pushBtn = $("#kumpitePush");
+    if (pushBtn) pushBtn.addEventListener("click", async () => {
+      const r = await Sync.push(["content"]);
+      alert(r.ok ? "Vos actualit\u00e9s ont \u00e9t\u00e9 publi\u00e9es \u2705" : "\u00c9chec de la publication : " + (r.error || "?"));
+      nav();
+    });
+    // R\u00e9ception automatique : \u00e0 l'ouverture de Kumpite, on va chercher les actualit\u00e9s du monde
+    // (on ne rafra\u00eechit la page que si de nouvelles actualit\u00e9s sont vraiment arriv\u00e9es)
+    if (typeof Sync !== "undefined" && Sync.ready()) {
+      const before = (Store.content().news || []).length;
+      Sync.pull().then((r) => {
+        const after = (Store.content().news || []).length;
+        if (r && r.ok && after > before) nav();
+      }).catch(() => {});
+    }
+  };
   /* ---------- Partage et promotion ---------- */
 
   const APP_URL = "https://doucki56.github.io/pular-ajami-app-/";
