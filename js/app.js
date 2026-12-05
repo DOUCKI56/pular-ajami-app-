@@ -1329,6 +1329,7 @@
       '<p class="muted">L\u2019actualit\u00e9 part ensuite vers tous les appareils connect\u00e9s \u00e0 la classe (\u2b06\uFE0F Envoyer mes contenus, ou automatiquement ci-dessus).</p></div>' : "";
     return (
       "<h1>📰 Kumpite Ful\u0253e <span class=\"ajami\" lang=\"ar\">\u0643\u064f\u0646\u0652\u067e\u0650\u062a\u08f9 \u0641\u064f\u0644\u0652\u08a0\u08f9</span></h1>" +
+      '<p class="muted" style="margin-top:6px">« Kumpite Fulɓe » signifie <strong>« actualité Fulɓe »</strong>.</p>' +
       '<p class="lead">L\u2019espace des <strong>actualit\u00e9s des Ful\u0253e</strong> : informations, faits divers et nouvelles du monde, \u00e9crits en <strong>pular \u00e0 caract\u00e8res harmonis\u00e9s</strong> pour que chaque passionn\u00e9 d\u2019ajami lise dans sa propre langue, avec attention et passion.</p>' +
       "<h2>📰 Les actualit\u00e9s (" + items.length + ")</h2>" + list +
       syncBar + form
