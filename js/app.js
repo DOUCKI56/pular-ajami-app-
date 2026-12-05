@@ -1918,7 +1918,7 @@ function doPost(e) {
         const btn = $("#syncPush");
         btn.disabled = true;
         btn.textContent = "⏳ Envoi…";
-        const res = await Sync.push(["content", "questions", "submissions"]);
+        const res = await Sync.push(["content", "questions", "submissions", "forum"]);
         if (!res.ok) {
           alert("Envoi impossible : " + (res.error === "config"
             ? "enregistrez d'abord l'adresse et la clé de classe dans ⚙️ Paramètres."
