@@ -544,13 +544,13 @@
       '<button type="button" class="pen-btn' + (c[0] === "#188038" ? " active" : "") + '" data-pen="' + c[0] +
       '" title="Stylo ' + c[1] + '" aria-label="Stylo ' + c[1] + '"></button>').join(" ");
     const options = DATA.alphabet.map((L) =>
-      '<option value="' + esc(L.aj) + '">' + (isFf() ? esc(L.aj) + " \u2014 " + esc(L.latin) : esc(L.name) + " (" + esc(L.latin) + ")") + "</option>").join("");
+      '<option value="' + esc(L.aj) + '">' + (isFf() ? esc(L.aj) + " \u2014 " + esc(L.latin) : esc(L.aj) + " \u2014 " + esc(L.name) + " (" + esc(L.latin) + ")") + "</option>").join("");
     const sylOptions = sylFormsList().map((sy) =>
       '<option value="' + esc(sy.aj) + '">' + (isFf() ? esc(sy.aj) + " — " + esc(sy.lat) : esc(sy.lat) + " — " + esc(sy.aj)) + "</option>").join("");
     const words = D.vocabulary.map((w) =>
-      '<option value="' + esc(w.aj) + '">' + (isFf() ? esc(w.aj) + " — " + esc(w.fr) : esc(w.latin) + " — " + esc(w.fr)) + "</option>").join("");
+      '<option value="' + esc(w.aj) + '">' + esc(w.aj) + " — " + esc(w.latin) + " — " + esc(w.fr) + "</option>").join("");
     const practice = (D.practice || []).map((w) =>
-      '<option value="' + esc(w.aj) + '">' + (isFf() ? esc(w.aj) + " — " + esc(w.fr) : esc(w.latin) + " — " + esc(w.fr)) + "</option>").join("");
+      '<option value="' + esc(w.aj) + '">' + esc(w.aj) + " — " + esc(w.latin) + " — " + esc(w.fr) + "</option>").join("");
     return (
       '<h1>✍️ Écrire — atelier</h1>' +
       '<p class="lead">Choisissez une lettre, une syllabe ou un mot, observez le modèle à droite, puis tracez-le sur le tableau. <span class="muted">(Sens d\'écriture : de droite à gauche.)</span></p>' +
