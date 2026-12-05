@@ -142,7 +142,7 @@ const Sync = (function () {
     const c = cfg();
     if (!c.url || !c.key) return { ok: false, error: "config" };
     const u = c.url + (c.url.indexOf("?") === -1 ? "?" : "&") +
-      "action=get&key=" + encodeURIComponent(c.key);
+      "action=get&key=" + encodeURIComponent(c.key) + "&_=" + Date.now();
     try {
       const r = await fetch(u);
       const d = await r.json();
