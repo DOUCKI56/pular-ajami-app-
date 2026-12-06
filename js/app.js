@@ -1120,9 +1120,10 @@
   };
 
   binders.mediatheque = function () {
-    $$("[data-src-rec]").forEach((el) => {
+    $$("[data-src-rec]").forEach(async (el) => {
       const meta = (Store.content().audio || {})[el.dataset.srcRec];
-      if (meta && meta.data) el.src = meta.data;
+      const data = meta && (meta.data || (typeof Files !== "undefined" && Files.get ? await Files.get("audio:" + el.dataset.srcRec) : ""));
+      if (data) el.src = data;
     });
     $$("[data-src-media]").forEach(async (el) => {
       const f = (Store.content().media || []).find((x) => x.id === el.dataset.srcMedia);
