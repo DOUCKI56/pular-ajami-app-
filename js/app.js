@@ -664,6 +664,34 @@
     return key;
   }
 
+  /* Titre HTML d'un enregistrement : ajami en gras + latin, partout. */
+  function ajSpan(txt) {
+    return '<span class="ajami" lang="ar" dir="rtl">' + esc(txt) + "</span>";
+  }
+  function audioLabelHtml(key) {
+    if (key.startsWith("V:")) {
+      const k = key.slice(2);
+      const w = D.vocabulary.find((x) => (x.id || x.latin) === k);
+      return w ? (w.aj ? ajSpan(w.aj) + " — " : "") + esc(w.latin + " (" + w.fr + ")") : esc(k);
+    }
+    if (key.startsWith("L:")) {
+      const l = D.alphabet.find((x) => x.latin === key.slice(2));
+      return l ? (l.aj ? ajSpan(l.aj) + " — " : "") + esc("lettre " + l.latin + " (" + l.name + ")") : esc(key.slice(2));
+    }
+    if (key.startsWith("W:")) {
+      const k = key.slice(2);
+      const v = (D.vowels.list || []).find((x) => x.sound[0] === k && !x.variant);
+      const aj = v && (v.init || v.aj);
+      return v ? ajSpan(aj) + " — " + esc("voyelle " + v.sound + " (" + v.name + ")") : ajSpan(k) + " — " + esc("voyelle " + k);
+    }
+    if (key.startsWith("S:")) {
+      const l = key.slice(2);
+      const sy = sylFormsList().find((x) => x.lat === l);
+      return sy ? esc("syllabe " + sy.lat + " — ") + ajSpan(sy.aj) : esc(l);
+    }
+    return esc(key);
+  }
+
   /* ---------- Cours en fichiers (PDF / Word) ---------- */
 
   function dataURLtoBlob(dataURL) {
@@ -1080,7 +1108,7 @@
     const canManage = Store.role() !== "learner";
     const audioStore = Store.content().audio || {};
     const voices = Object.keys(audioStore).map((k) =>
-      '<div class="card list-item"><strong>\ud83d\udd0a ' + esc(audioLabel(k)) + "</strong>" +
+      '<div class="card list-item"><strong>\ud83d\udd0a ' + audioLabelHtml(k) + "</strong>" +
       '<span class="meta"> enregistr\u00e9 le ' + esc((audioStore[k] || {}).date || "") + "</span>" +
       '<div style="margin-top:6px"><audio controls preload="none" data-src-rec="' + esc(k) + '"></audio></div></div>').join("") ||
       '<p class="muted">Aucun enregistrement de voix pour le moment. Les formateurs peuvent enregistrer leur voix dans l\u2019Administration (mots, lettres et 182 syllabes).</p>';
@@ -1922,7 +1950,7 @@ function doPost(e) {
       '<p class="muted">Votre voix remplace la voix automatique dans « Lire » et « Parler ». Enregistrez un mot, une phrase ou une leçon complète (jusqu’à 100 Mo). R\u00e9enregistrez pour corriger.</p>' +
       '<p class="muted">\u26a0\ufe0f Vos enregistrements sont gard\u00e9s sur cet appareil uniquement : pour les partager avec les apprenants, utilisez \u2b06\ufe0f Envoyer / \u2b07\ufe0f Recevoir de la salle de cours connect\u00e9e.</p></div>' +
       (Object.keys(c.audio || {}).map((k) =>
-        '<div class="card list-item"><strong>🔊 ' + esc(audioLabel(k)) + '</strong>' +
+        '<div class="card list-item"><strong>🔊 ' + audioLabelHtml(k) + '</strong>' +
         '<span class="meta"> enregistré le ' + esc((c.audio[k] || {}).date || "") + '</span>' +
         '<button class="btn small gold" data-play-audio="' + esc(k) + '" style="float:right">▶️</button>' +
         '<button class="btn small danger" data-del-audio="' + esc(k) + '" style="float:right">🗑️</button></div>').join("") ||
