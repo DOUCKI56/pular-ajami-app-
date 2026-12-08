@@ -544,7 +544,7 @@
     const pens = [["#111111", "noir"], ["#d93025", "rouge"], ["#188038", "vert"], ["#1a73e8", "bleu"]];
     const pensHtml = pens.map((c) =>
       '<button type="button" class="pen-btn' + (c[0] === "#188038" ? " active" : "") + '" data-pen="' + c[0] +
-      '" title="Stylo ' + c[1] + '" aria-label="Stylo ' + c[1] + '"></button>').join(" ");
+      '" style="background:' + c[0] + '" title="Stylo ' + c[1] + '" aria-label="Stylo ' + c[1] + '"></button>').join(" ");
     const options = DATA.alphabet.map((L) =>
       '<option value="' + esc(L.aj) + '">' + (isFf() ? esc(L.aj) + " \u2014 " + esc(L.latin) : esc(L.aj) + " \u2014 " + esc(L.name) + " (" + esc(L.latin) + ")") + "</option>").join("");
     const TAT = "ـ";
