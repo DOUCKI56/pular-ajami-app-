@@ -547,6 +547,20 @@
       '" title="Stylo ' + c[1] + '" aria-label="Stylo ' + c[1] + '"></button>').join(" ");
     const options = DATA.alphabet.map((L) =>
       '<option value="' + esc(L.aj) + '">' + (isFf() ? esc(L.aj) + " \u2014 " + esc(L.latin) : esc(L.aj) + " \u2014 " + esc(L.name) + " (" + esc(L.latin) + ")") + "</option>").join("");
+    const TAT = "ـ";
+    const posForms = (a, joins) => {
+      const out = [[joins ? a + TAT : a, "début"]];
+      if (joins) out.push([TAT + a + TAT, "milieu"]);
+      out.push([TAT + a, joins ? "fin" : "milieu / fin"]);
+      return out;
+    };
+    const formsOptions = DATA.alphabet.concat([
+      { aj: "ند", latin: "nd", joins: false },
+      { aj: "نب", latin: "nb", joins: true },
+      { aj: "نگ", latin: "ng", joins: true },
+      { aj: "نج", latin: "nj", joins: true }
+    ]).map((L) => posForms(L.aj, L.joins).map((p) =>
+      '<option value="' + esc(p[0]) + '">' + esc(p[0]) + " — " + esc(L.latin) + " — " + esc(p[1]) + "</option>").join("")).join("");
     const sylOptions = sylFormsList().map((sy) =>
       '<option value="' + esc(sy.aj) + '">' + (isFf() ? esc(sy.aj) + " — " + esc(sy.lat) : esc(sy.lat) + " — " + esc(sy.aj)) + "</option>").join("");
     const words = D.vocabulary.map((w) =>
@@ -559,6 +573,7 @@
       '<div class="card">' +
       '<label for="pickLetter">Lettre ou syllabe</label><select id="pickLetter">' +
       '<optgroup label="Lettres">' + options + "</optgroup>" +
+      '<optgroup label="Formes selon la position (début, milieu, fin)">' + formsOptions + "</optgroup>" +
       '<optgroup label="Syllabes (lettre + voyelles, Chadda, Sukun)">' + sylOptions + "</optgroup>" +
       "</select>" +
       '<label for="pickWord">… ou mot complet</label><select id="pickWord"><option value="">— choisir un mot —</option>'  + '<optgroup label="Vocabulaire">' + words + "</optgroup>" +
