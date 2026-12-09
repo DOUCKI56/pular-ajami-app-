@@ -2403,13 +2403,20 @@ function doPost(e) {
     } catch (e) {}
   }
 
-  /* ---------- Slogan d'ouverture (pop-up, se ferme avec ✕ ou en touchant le fond) ---------- */
+  /* ---------- Slogan d'ouverture (pop-up 1 fois par jour, se ferme avec ✕ ou en touchant le fond) ---------- */
   const sloganModal = $("#sloganModal");
   if (sloganModal) {
-    sloganModal.hidden = false;
     const closeSlogan = () => { sloganModal.hidden = true; };
     $("#sloganClose").addEventListener("click", closeSlogan);
     sloganModal.addEventListener("click", (e) => { if (e.target === sloganModal) closeSlogan(); });
+    let lastDay = null;
+    try { lastDay = localStorage.getItem("pular-ajami.slogan.lastDay"); } catch (e) {}
+    const d = new Date();
+    const today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    if (lastDay !== today) {
+      sloganModal.hidden = false;
+      try { localStorage.setItem("pular-ajami.slogan.lastDay", today); } catch (e) {}
+    }
   }
 
   migrateCourseFiles();
