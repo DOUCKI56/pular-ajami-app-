@@ -2403,6 +2403,15 @@ function doPost(e) {
     } catch (e) {}
   }
 
+  /* ---------- Slogan d'ouverture (pop-up, se ferme avec ✕ ou en touchant le fond) ---------- */
+  const sloganModal = $("#sloganModal");
+  if (sloganModal) {
+    sloganModal.hidden = false;
+    const closeSlogan = () => { sloganModal.hidden = true; };
+    $("#sloganClose").addEventListener("click", closeSlogan);
+    sloganModal.addEventListener("click", (e) => { if (e.target === sloganModal) closeSlogan(); });
+  }
+
   migrateCourseFiles();
   if (typeof I18N !== "undefined") I18N.applyChrome();
   route();

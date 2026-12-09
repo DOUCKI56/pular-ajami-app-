@@ -22,6 +22,8 @@
       <button class="install-btn" id="installBtn" hidden>Installer</button>
     </header>
 
+    <div class="slogan-ticker" dir="ltr" aria-hidden="true"><span lang="ar" dir="rtl">يَا جٝمْ يِــُٔـگٝلْ سِگُ بِنْندِ گٝرࣹلْ — كٝنٝ فَامِنࣹ جَنْنگَا وِنْندَا هَالَ پُلَرْ — تَ تُلْتُ تَ لࣹيتُ كَ جَنْندࣹ پُلَرْ</span></div>
+
     <nav class="sidebar" id="sidebar" aria-label="Navigation principale">
       <ul>
         <li><a href="#/accueil" data-nav="accueil">🏠 <span>Accueil</span></a></li>
@@ -58,6 +60,17 @@
       <a href="#/reviser" data-nav="reviser">🎯<span>Quiz</span></a>
       <a href="#/cours" data-nav="cours">🏫<span>Cours</span></a>
     </nav>
+  </div>
+
+  <!-- Slogan d'ouverture (pop-up) -->
+  <div class="slogan-modal" id="sloganModal" hidden>
+    <div class="slogan-box" role="dialog" aria-modal="true" aria-label="Slogan d'ouverture">
+      <button type="button" class="slogan-close" id="sloganClose" aria-label="Fermer">✕</button>
+      <div class="slogan-head" aria-hidden="true">✨</div>
+      <p class="slogan-line" lang="ar" dir="rtl">يَا جٝمْ يِــُٔـگٝلْ سِگُ بِنْندِ گٝرࣹلْ</p>
+      <p class="slogan-line" lang="ar" dir="rtl">كٝنٝ فَامِنࣹ جَنْنگَا وِنْندَا هَالَ پُلَرْ</p>
+      <p class="slogan-line" lang="ar" dir="rtl">تَ تُلْتُ تَ لࣹيتُ كَ جَنْندࣹ پُلَرْ</p>
+    </div>
   </div>
 
   <script src="js/data.js"></script>
