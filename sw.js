@@ -1,5 +1,5 @@
 /* Service worker — cache hors ligne simple (cache-first, mise à jour en arrière-plan). */
-const CACHE = "pular-ajami-v120";
+const CACHE = "pular-ajami-v121";
 const ASSETS = [
   "./",
   "index.html",
