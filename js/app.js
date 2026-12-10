@@ -822,6 +822,7 @@
       '<p class="meta">⏱ ' + esc(s.duration) + " — " + esc(s.level) + "</p>" +
       '<div class="card"><h3>Objectifs</h3><ul class="objectives">' +
       s.objectives.map((o) => "<li>" + esc(o) + "</li>").join("") + "</ul></div>" +
+      (s.content.indexOf("Version de TEST") !== -1 ? '<div class="test-warning" role="alert">⚠ <strong>Phase de test</strong> — Le Coran en pular ajami (caractères harmonisés) est une <strong>copie de travail NON CORRIGÉE</strong> : des erreurs peuvent subsister. Ne pas l\'utiliser comme référence définitive — merci de signaler toute erreur pour correction 🙏</div>' : "") +
       '<div class="card lesson-text" style="--lesson-scale:' + scale + '"><div class="text-size-bar">' +
       '<span class="muted">Taille du texte :</span> ' +
       '<button type="button" class="btn small ghost" id="tsMinus" title="Réduire le texte">A−</button> ' +
