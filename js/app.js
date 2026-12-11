@@ -394,7 +394,7 @@
       '<div class="card"><h3>💬 Formateurs</h3><p class="muted">' + (nbQ ? nbQ + " question(s) posée(s)." : "Posez vos questions aux formateurs.") + '</p><a class="btn small" href="#/formateurs">Poser une question</a></div>' +
       '<div class="card"><h3>📤 Devoirs</h3><p class="muted">Déposez vos devoirs et consultez les corrections.</p><a class="btn small" href="#/devoirs">Ouvrir</a></div>' +
       '<div class="card"><h3>📥 Documents</h3><p class="muted">PDF et fichiers légers à télécharger.</p><a class="btn small" href="#/documents">Télécharger</a></div>' +
-      '<div class="card"><h3>📰 Kumpite Fulɓe</h3><p class="muted">Les actualités des Fulɓe en pular ajami : كُنْپِتࣹ فُلْࢠࣹ.</p><a class="btn small" href="#/kumpite">Lire les actualités</a></div>' +
+      '<div class="card"><h3>📰 <span class="ajami" lang="ar">كُنْپِتࣹ فُلْࢠࣹ</span></h3><p class="muted">Les actualités des Fulɓe, en pular ajami.</p><a class="btn small" href="#/kumpite">Lire les actualités</a></div>' +
       '<div class="card"><h3>📲 Partager</h3><p class="muted">Faites connaître l\'ajami pulaar : envoyez l\'application à vos contacts.</p><button class="btn gold" id="shareApp">📤 Partager</button></div>' +
       '<div class="card"><h3>ℹ️ À propos</h3><p class="muted">Histoire de l\'écriture ajami pulaar et mission de cette application.</p><a class="btn small" href="#/apropos">Découvrir</a></div>' +
       "</div>" +
@@ -1349,14 +1349,16 @@
     const list = items.map((n) => {
       const paras = String(n.body || "").split(/\n+/).map((p) => p.trim()).filter(Boolean)
         .map((p) => '<p class="ajami" lang="ar" style="margin:8px 0">' + esc(p) + "</p>").join("");
-      return '<div class="card list-item"><strong>📰 ' + esc(n.title) + "</strong>" +
+      return '<div class="card list-item"><strong class="ajami" lang="ar" dir="rtl">📰 ' + esc(n.title) + "</strong>" +
         '<span class="meta"> \u2014 ' + esc(n.author || "") + " \u00b7 " + esc(n.date || "") + "</span>" +
         (canPublish ? ' <button class="btn small danger" data-del-news="' + esc(n.id) + '" style="float:right">🗑️</button>' : "") +
         paras + "</div>";
     }).join("") ||
+      '<p class="ajami" lang="ar" style="margin:8px 0">كُنْپِتࣹ مَ هِࢠࣹ ٴَامْندٝ. كُنْپِتࣹ فُلْࢠࣹ پٝنُيَاگَلْ هِࢠࣹ إࣹ أَبَجَدَ پُلَرْ.</p>' +
       '<p class="muted">Aucune actualit\u00e9 pour le moment. Les administrateurs et enseignants publieront ici les nouvelles et faits divers des Ful\u0253e, en pular \u00e0 caract\u00e8res harmonis\u00e9s.</p>';
     const syncBar =
-      '<div class="card" style="margin:14px 0"><strong>🌐 Actualit\u00e9s entre appareils et entre pays</strong>' +
+      '<div class="card" style="margin:14px 0"><strong>🌐 <span class="ajami" lang="ar">كُنْپِتࣹ إࣹ مَࢠّࣹ فٝدّٝ إࣹ لٝيْدِ فٝدّٝ</span></strong>' +
+      '<p class="muted" style="margin:4px 0 0">Actualit\u00e9s entre appareils et entre pays.</p>' +
       (syncOk ?
         '<p class="muted" style="margin:6px 0">D\u00e8s qu\u2019un appareil publie une actualit\u00e9, les autres la re\u00e7oivent en ouvrant cette page (ou avec le bouton ci-dessous).</p>' +
         '<p style="margin:6px 0"><button class="btn small" id="kumpitePull">\u2b07\uFE0F Recevoir les actualit\u00e9s</button> ' +
@@ -1366,17 +1368,18 @@
     const form = canPublish ?
       "<h2>\u2795 Publier une actualit\u00e9</h2>" +
       '<div class="card">' +
-      '<label for="newsTitle">Titre de l\u2019actualit\u00e9 (ajami harmonis\u00e9)</label>' +
+      '<label for="newsTitle"><span class="ajami" lang="ar">كُنْپِتࣹ فُلْࢠࣹ</span> — titre de l\u2019actualit\u00e9 (ajami harmonis\u00e9)</label>' +
       '<input type="text" id="newsTitle" dir="rtl" placeholder="\u0643\u064f\u0646\u0652\u067e\u0650\u062a\u08f9 \u0641\u064f\u0644\u0652\u08a0\u08f9">' +
-      '<label for="newsBody" style="margin-top:10px">Texte de l\u2019actualit\u00e9 (ajami harmonis\u00e9, un paragraphe par ligne)</label>' +
+      '<label for="newsBody" style="margin-top:10px"><span class="ajami" lang="ar">كُنْپِتࣹ فُلْࢠࣹ</span> — texte de l\u2019actualit\u00e9 (ajami harmonis\u00e9, un paragraphe par ligne)</label>' +
       '<textarea id="newsBody" rows="6" dir="rtl" style="font-size:1.15em"></textarea>' +
-      '<p style="margin-top:10px"><button class="btn" id="addNews">📰 Publier l\u2019actualit\u00e9</button></p>' +
+      '<p style="margin-top:10px"><button class="btn" id="addNews">📰 Publier l\u2019actualit\u00e9 <span class="ajami" lang="ar">كُنْپِتࣹ</span></button></p>' +
       '<p class="muted">L\u2019actualit\u00e9 part ensuite vers tous les appareils connect\u00e9s \u00e0 la classe (\u2b06\uFE0F Envoyer mes contenus, ou automatiquement ci-dessus).</p></div>' : "";
     return (
-      "<h1>📰 Kumpite Ful\u0253e <span class=\"ajami\" lang=\"ar\">\u0643\u064f\u0646\u0652\u067e\u0650\u062a\u08f9 \u0641\u064f\u0644\u0652\u08a0\u08f9</span></h1>" +
+      "<h1>📰 <span class=\"ajami\" lang=\"ar\">\u0643\u064f\u0646\u0652\u067e\u0650\u062a\u08f9 \u0641\u064f\u0644\u0652\u08a0\u08f9</span></h1>" +
       '<p class="muted" style="margin-top:6px">« Kumpite Fulɓe » signifie <strong>« actualité Fulɓe »</strong>.</p>' +
-      '<p class="lead">L\u2019espace des <strong>actualit\u00e9s des Ful\u0253e</strong> : informations, faits divers et nouvelles du monde, \u00e9crits en <strong>pular \u00e0 caract\u00e8res harmonis\u00e9s</strong> pour que chaque passionn\u00e9 d\u2019ajami lise dans sa propre langue, avec attention et passion.</p>' +
-      "<h2>📰 Les actualit\u00e9s (" + items.length + ")</h2>" + list +
+      '<p class="lead ajami" lang="ar" dir="rtl">هِࢠࣹ كَنْكٝ وٝنِ كُنْپِتࣹ فُلْࢠࣹ : كُنْپِتࣹ مَࢠّࣹ فٝدّٝ، يِمْࢠࣹ فٝدّٝ وٝنَالِ إࣹ أَبَجَدَ پُلَرْ.</p>' +
+      '<p class="lead muted">L\u2019espace des <strong>actualit\u00e9s des Ful\u0253e</strong> : informations, faits divers et nouvelles du monde, \u00e9crits en <strong>pular \u00e0 caract\u00e8res harmonis\u00e9s</strong> pour que chaque passionn\u00e9 d\u2019ajami lise dans sa propre langue, avec attention et passion.</p>' +
+      "<h2>📰 <span class=\"ajami\" lang=\"ar\">\u0643\u064f\u0646\u0652\u067e\u0650\u062a\u08f9</span> (" + items.length + ")</h2>" + list +
       syncBar + form
     );
   };
