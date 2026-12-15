@@ -1343,7 +1343,12 @@
   /* ---------- Kumpite Ful\u0253e — espace d'actualit\u00e9 ---------- */
 
   routes.kumpite = function () {
-    const items = (D.news || []).slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    const officialNews = (typeof DATA !== "undefined" && DATA.officialNews) || [];
+    const items = officialNews
+      .concat(D.news || [])
+      .filter((n) => !(D.deletedNews || []).includes(n.id))
+      .slice()
+      .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
     const canPublish = Store.role() !== "learner";
     const syncOk = typeof Sync !== "undefined" && Sync.ready();
     const list = items.map((n) => {
