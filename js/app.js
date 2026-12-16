@@ -2094,7 +2094,7 @@ function doPost(e) {
         const btn = $("#syncPush");
         btn.disabled = true;
         btn.textContent = "⏳ Envoi…";
-        const res = await Sync.push(["content", "questions", "submissions", "forum"]);
+        const res = await Sync.push(["content", "questions", "submissions", "forum", "auth"]); /* AJOUT CODES PARTAGES : Envoyer inclut aussi les codes enseignants */
         if (!res.ok) {
           alert("Envoi impossible : " + (res.error === "config"
             ? "enregistrez d'abord l'adresse et la clé de classe dans ⚙️ Paramètres."
