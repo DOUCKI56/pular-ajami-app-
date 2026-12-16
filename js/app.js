@@ -1690,6 +1690,11 @@
     if (s.lastPull) parts.push("reçu le " + esc(s.lastPull));
     if (s.lastPush) parts.push("envoyé le " + esc(s.lastPush));
     if (s.lastError) parts.push('dernière erreur : ' + esc(s.lastError));
+    /* AJOUT CODES PARTAGES : diagnostic du partage des codes enseignants */
+    try {
+      const nc = (Store.auth().codes || []).length;
+      parts.push('codes enseignants sur cet appareil : ' + nc);
+    } catch (e) {}
     return parts.length ? '<p class="muted">' + parts.join(" · ") + "</p>" : "";
   }
 
@@ -1697,7 +1702,7 @@
  * SALLE DE COURS CONNECTÉE + FORUM FULƁE — Google Apps Script
  * Basé sur le script d'origine (stockage via fichier Google Drive
  * « pular-ajami-classe.json ») : AUCUNE donnée n'est perdue.
- * Les 2 ajouts sont marqués « AJOUT FORUM ».
+ * Les ajouts sont marqués « AJOUT FORUM » et « AJOUT CODES PARTAGES ».
  *
  * MISE À JOUR (obligatoire pour que le changement s'applique) :
  *   Enregistrer 💾 → Déployer → Gérer les déploiements → ✏️ Modifier →
@@ -1742,6 +1747,7 @@ function doGet(e) {
       questions: d.questions || [],
       submissions: d.submissions || [],
       forum: d.forum || [], // AJOUT FORUM : renvoyer les sujets du Forum Fulɓe
+      auth: d.auth || null, // AJOUT CODES PARTAGES : codes enseignants uniquement (jamais le code admin)
       updatedAt: d.updatedAt || ""
     });
   }
@@ -1758,6 +1764,7 @@ function doPost(e) {
   if (b.questions) d.questions = b.questions;
   if (b.submissions) d.submissions = b.submissions;
   if (b.forum) d.forum = b.forum; // AJOUT FORUM : enregistrer les sujets du Forum Fulɓe
+  if (b.auth) d.auth = b.auth; // AJOUT CODES PARTAGES : enregistrer les codes enseignants
   d.updatedAt = new Date().toISOString();
   ecrire(d);
   return repondre({ ok: true, updatedAt: d.updatedAt });
@@ -1768,7 +1775,7 @@ function doPost(e) {
     if (typeof Sync === "undefined") return "";
     const c = Sync.cfg();
     return '<div class="card"><h3>🏫 Salle de cours connectée</h3>' +
-      '<p class="muted">Collez l\'adresse et la clé de classe données par l\'administrateur pour recevoir les contenus, questions et devoirs de la classe.</p>' +
+      '<p class="muted">Collez l\'adresse et la clé de classe données par l\'administrateur pour recevoir les contenus, questions, devoirs et codes enseignants de la classe.</p>' +
       '<label for="syncUrl">Adresse de la classe (URL)</label>' +
       '<input type="text" id="syncUrl" value="' + esc(c.url) + '" placeholder="https://script.google.com/…/exec">' +
       '<label for="syncKey">Clé de classe</label>' +
@@ -2447,4 +2454,8 @@ function doPost(e) {
   if (typeof I18N !== "undefined") I18N.applyChrome();
   route();
   bumpVisits();
+  /* AJOUT CODES PARTAGES : récupération silencieuse au démarrage — les codes
+     enseignants créés par l'administrateur arrivent automatiquement sur les
+     appareils connectés à la Salle, sans appuyer sur « Recevoir ». */
+  if (typeof Sync !== "undefined" && Sync.ready()) Sync.pull();
 })();

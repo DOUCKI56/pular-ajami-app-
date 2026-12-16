@@ -2,7 +2,7 @@
  * SALLE DE COURS CONNECTÉE + FORUM FULƁE — Google Apps Script
  * Basé sur le script d'origine (stockage via fichier Google Drive
  * « pular-ajami-classe.json ») : AUCUNE donnée n'est perdue.
- * Les 2 ajouts sont marqués « AJOUT FORUM ».
+ * Les ajouts sont marqués « AJOUT FORUM » et « AJOUT CODES PARTAGES ».
  *
  * MISE À JOUR (obligatoire pour que le changement s'applique) :
  *   Enregistrer 💾 → Déployer → Gérer les déploiements → ✏️ Modifier →
