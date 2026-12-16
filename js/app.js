@@ -53,6 +53,8 @@
     entry.by = Store.profile().name || "enseignant";
     Store.saveAuth(a);
     Store.setRole("teacher");
+    /* AJOUT CODES PARTAGES : propager l'utilisation du code vers la Salle de cours */
+    if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["auth"]);
     return "teacher";
   }
 
@@ -1796,10 +1798,14 @@ function doPost(e) {
     });
     const useTeacher = $("#useTeacherCode");
     if (useTeacher) {
-      const submitCode = () => {
-        const res = applyAccessCode($("#roleCode").value);
+      const submitCode = async () => {
+        let res = applyAccessCode($("#roleCode").value);
+        if (res === "bad" && typeof Sync !== "undefined" && Sync.ready()) {
+          await Sync.pull(); /* AJOUT CODES PARTAGES : récupérer les codes de la classe puis réessayer */
+          res = applyAccessCode($("#roleCode").value);
+        }
         if (res === "empty") { alert("Entrez un code."); return; }
-        if (res === "bad") { alert("Code inconnu ou déjà utilisé. Demandez le code à l\'administrateur."); return; }
+        if (res === "bad") { alert("Code inconnu sur cet appareil ou déjà utilisé. Si l\'administrateur vient de créer ce code, connectez l\'App à la Salle de cours (⚙️ Paramètres) puis appuyez sur « Recevoir », et réessayez."); return; }
         nav();
       };
       useTeacher.addEventListener("click", submitCode);
@@ -1939,7 +1945,7 @@ function doPost(e) {
           '<input type="text" id="newAdminCode" placeholder="8 caractères minimum conseillés">' +
           '<p style="margin-top:10px"><button class="btn" id="saveAdminCode">Enregistrer le code</button></p></div>' +
           '<div class="card"><h3>Codes enseignants</h3>' +
-          '<p class="muted">Générez un code et donnez-le à un enseignant : il l\'entre dans Paramètres (ou ici) pour être accepté comme formateur. Chaque code ne sert qu\'une fois.</p>' +
+          '<p class="muted">Générez un code et donnez-le à un enseignant : il l\'entre dans Paramètres (ou ici) pour être accepté comme formateur. Chaque code ne sert qu\'une fois. Les codes sont partagés automatiquement avec tous les appareils connectés à la Salle de cours.</p>' +
           '<p><button class="btn gold" id="genTeacherCode">➕ Générer un code enseignant</button></p>' +
           (a.codes.length
             ? a.codes.slice().reverse().map((e) =>
@@ -2037,10 +2043,14 @@ function doPost(e) {
   binders.admin = function () {
     const gate = $("#gateCode");
     if (gate) {
-      const submit = () => {
-        const res = applyAccessCode(gate.value);
+      const submit = async () => {
+        let res = applyAccessCode(gate.value);
+        if (res === "bad" && typeof Sync !== "undefined" && Sync.ready()) {
+          await Sync.pull(); /* AJOUT CODES PARTAGES : récupérer les codes de la classe puis réessayer */
+          res = applyAccessCode(gate.value);
+        }
         if (res === "empty") { alert("Entrez votre code."); return; }
-        if (res === "bad") { alert("Code inconnu ou déjà utilisé. Demandez le code à l\'administrateur."); return; }
+        if (res === "bad") { alert("Code inconnu sur cet appareil ou déjà utilisé. Si l\'administrateur vient de créer ce code, connectez l\'App à la Salle de cours (⚙️ Paramètres) puis appuyez sur « Recevoir », et réessayez."); return; }
         nav();
       };
       $("#gateTeacher").addEventListener("click", submit);
@@ -2063,6 +2073,8 @@ function doPost(e) {
         const code = genCode();
         a.codes.push({ code, created: today() });
         Store.saveAuth(a);
+        /* AJOUT CODES PARTAGES : envoyer le nouveau code vers la Salle de cours */
+        if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["auth"]);
         prompt("Nouveau code enseignant — copiez-le et donnez-le à l'enseignant :", code);
         nav();
       });
@@ -2071,7 +2083,10 @@ function doPost(e) {
           if (!confirm("Révoquer ce code enseignant ?")) return;
           const a = Store.auth();
           a.codes = a.codes.filter((x) => x.code !== b.dataset.delCode);
+          a.deletedCodes = (a.deletedCodes || []).concat([b.dataset.delCode]);
           Store.saveAuth(a);
+          /* AJOUT CODES PARTAGES : propager la suppression vers la Salle de cours */
+          if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["auth"]);
           nav();
         }));
     }

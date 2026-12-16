@@ -47,6 +47,7 @@ function doGet(e) {
       questions: d.questions || [],
       submissions: d.submissions || [],
       forum: d.forum || [], // AJOUT FORUM : renvoyer les sujets du Forum Fulɓe
+      auth: d.auth || null, // AJOUT CODES PARTAGES : codes enseignants uniquement (jamais le code admin)
       updatedAt: d.updatedAt || ""
     });
   }
@@ -63,6 +64,7 @@ function doPost(e) {
   if (b.questions) d.questions = b.questions;
   if (b.submissions) d.submissions = b.submissions;
   if (b.forum) d.forum = b.forum; // AJOUT FORUM : enregistrer les sujets du Forum Fulɓe
+  if (b.auth) d.auth = b.auth; // AJOUT CODES PARTAGES : enregistrer les codes enseignants
   d.updatedAt = new Date().toISOString();
   ecrire(d);
   return repondre({ ok: true, updatedAt: d.updatedAt });

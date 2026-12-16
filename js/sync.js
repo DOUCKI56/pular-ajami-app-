@@ -113,8 +113,27 @@ const Sync = (function () {
     return { list: Object.keys(map).map((k) => map[k]), added: added };
   }
 
+  /* AJOUT CODES PARTAGES : fusion des codes enseignants (JAMAIS le code admin).
+     Union par code ; le statut « utilisé » se propage pour garder l'usage unique ;
+     les suppressions circulent via la liste deletedCodes. */
+  function mergeAuth(local, remote) {
+    const out = { adminCode: local.adminCode, codes: (local.codes || []).slice(), deletedCodes: (local.deletedCodes || []).slice() };
+    let added = 0, updated = 0;
+    (remote.deletedCodes || []).forEach((c) => {
+      if (c && out.deletedCodes.indexOf(c) === -1) out.deletedCodes.push(c);
+    });
+    (remote.codes || []).forEach((e) => {
+      if (!e || !e.code || out.deletedCodes.indexOf(e.code) !== -1) return;
+      const cur = out.codes.find((x) => x.code === e.code);
+      if (!cur) { out.codes.push(e); added++; return; }
+      if (e.used && !cur.used) { cur.used = e.used; cur.by = e.by || cur.by; updated++; }
+    });
+    out.codes = out.codes.filter((x) => out.deletedCodes.indexOf(x.code) === -1);
+    return { auth: out, added: added, updated: updated };
+  }
+
   function applyRemote(d) {
-    const summary = { content: 0, questions: 0, submissions: 0, forum: 0 };
+    const summary = { content: 0, questions: 0, submissions: 0, forum: 0, auth: 0 };
     if (d.content) {
       if (typeof Files !== "undefined" && Files.detach) {
         return Files.detach(d.content).then((light) => {
@@ -145,6 +164,11 @@ const Sync = (function () {
       const m = mergeForum(Store.forum(), d.forum);
       Store.saveForum(m.list);
       summary.forum = m.added;
+    }
+    if (d.auth && typeof d.auth === "object") {
+      const m = mergeAuth(Store.auth(), d.auth); /* AJOUT CODES PARTAGES */
+      Store.saveAuth(m.auth);
+      summary.auth = m.added + m.updated;
     }
     return summary;
   }
@@ -182,6 +206,10 @@ const Sync = (function () {
     if (w.indexOf("questions") !== -1) body.questions = Store.questions();
     if (w.indexOf("submissions") !== -1) body.submissions = Store.homeworks();
     if (w.indexOf("forum") !== -1) body.forum = Store.forum();
+    if (w.indexOf("auth") !== -1) { /* AJOUT CODES PARTAGES : codes enseignants uniquement, jamais le code admin */
+      const a = Store.auth();
+      body.auth = { codes: a.codes || [], deletedCodes: a.deletedCodes || [] };
+    }
     try {
       const r = await fetch(c.url, {
         method: "POST",
@@ -205,5 +233,5 @@ const Sync = (function () {
   return { cfg: cfg, state: state, save: save, disconnect: disconnect, ready: ready,
            pull: pull, push: push, applyRemote: applyRemote,
            mergeContent: mergeContent, mergeQuestions: mergeQuestions, mergeSubmissions: mergeSubmissions,
-           mergeForum: mergeForum };
+           mergeForum: mergeForum, mergeAuth: mergeAuth };
 })();
