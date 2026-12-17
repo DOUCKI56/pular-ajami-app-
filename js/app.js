@@ -529,16 +529,13 @@
       b.addEventListener("click", async () => {
         const f = SYL[+b.dataset.syl];
         if (!f) return;
-        let ok = await playAudioKey("S:" + f.lat);
-        if (!ok) {
-          const cons = f.lat[0] || "";
-          const rest = f.lat.slice(1);
-          const vow = rest && "auioe".indexOf(rest[0]) !== -1 ? rest[0] : "";
-          const p1 = cons ? await playAudioKey("L:" + cons) : false;
-          const p2 = vow ? await playAudioKey("W:" + vow) : true;
-          if (!p1 && !p2) speak(f.lat);
-          ok = true;
-        }
+        /* CORRECTION VOIX VOYELLES : la voix enregistrée des 5 voyelles (W:) ne sert
+           QUE pour écouter les voyelles elles-mêmes. Dans la grille des syllabes,
+           on joue uniquement l'enregistrement complet de la syllabe (S:) s'il
+           existe, sinon la synthèse vocale lit la syllabe — jamais la voix des
+           voyelles, et donc jamais la voix du formateur sur les consonnes. */
+        const ok = await playAudioKey("S:" + f.lat);
+        if (!ok) speak(f.lat);
       }));
   };
 
