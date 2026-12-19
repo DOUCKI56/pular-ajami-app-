@@ -188,7 +188,9 @@ DATA.vocabulary = [
   { aj: "لِنْنگِلْ", latin: "linngil", fr: "le poisson", cat: "Nature", img: "img/linngil.jpg" },
   { aj: "نگࣹلٝوبَ", latin: "ngelooba", fr: "le chameau", cat: "Nature", img: "img/ngelooba.jpg" },
   { aj: "كࣹكُوَلْ", latin: "kekuwal", fr: "la tortue", cat: "Nature", img: "img/kekuwal.jpg" },
-  { aj: "نبٝدِّ", latin: "mboddi", fr: "le serpent", cat: "Nature", img: "img/mboddi.jpg" }
+  { aj: "نبٝدِّ", latin: "mboddi", fr: "le serpent", cat: "Nature", img: "img/mboddi.jpg" },
+  { aj: "سٝودُ جَنْنبَتَ", latin: "suudu jambata", fr: "le coquillage (la « belle maison »)", cat: "Nature", img: "img/suudu-jambata.jpg" },
+  { aj: "سٝنْندُ", latin: "sonndu", fr: "la colombe", cat: "Nature", img: "img/sonndu.jpg" }
 ];
 
 /* ============ 6. NOMBRES ============ */
