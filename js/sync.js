@@ -51,6 +51,10 @@ const Sync = (function () {
     });
     const aud = remote.audio || {};
     Object.keys(aud).forEach((k) => { if (!out.audio[k]) out.audio[k] = aud[k]; });
+    /* Corrections du dictionnaire (bouton ✏️ réservé admin/enseignants) : union, priorité au local */
+    const dfx = remote.dictFixes || {};
+    if (!out.dictFixes) out.dictFixes = {};
+    Object.keys(dfx).forEach((k) => { if (!out.dictFixes[k]) out.dictFixes[k] = dfx[k]; });
     return out;
   }
 

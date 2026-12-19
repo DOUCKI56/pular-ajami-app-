@@ -629,11 +629,15 @@
   /* ---------- Dictionnaire pular → ajami (BROUILLON à valider) ---------- */
   routes.dictionnaire = function () {
     const n = (typeof DATA !== "undefined" && DATA.dictionnaire) ? DATA.dictionnaire.length : 0;
+    const canEdit = Store.role() !== "learner"; /* réservé administrateurs et enseignants */
+    const nf = Object.keys(Store.content().dictFixes || {}).length;
     return (
       '<h1>📖 Dictionnaire pular → ajami</h1>' +
       '<p class="lead">' + n + ' mots-entrées transcrits en caractères harmonisés (norme de Bamako 1987). ' +
       '<span class="muted">⚠️ Brouillon automatique — transcription en cours de validation par la direction. ' +
-      'Le document imprimable complet est dans 📥 Documents.</span></p>' +
+      'Le document imprimable complet est dans 📥 Documents.</span>' +
+      (canEdit ? '<span class="muted"> Vous pouvez ✏️ corriger chaque mot ci-dessous : vos corrections sont enregistrées et envoyées à la Salle de cours (visibles sur tous les appareils). Corrections validées : ' + nf + '.</span>' : '') +
+      '</p>' +
       '<div class="card"><input type="search" id="dictSearch" placeholder="Rechercher un mot (latin ou ajami)…" style="width:100%" autocomplete="off">' +
       '<p class="muted" id="dictCount" style="margin-bottom:0"></p></div>' +
       '<div id="dictResults"></div>'
@@ -645,6 +649,8 @@
     function render() {
       const q = (inp.value || "").trim().toLowerCase();
       const dict = (typeof DATA !== "undefined" && DATA.dictionnaire) || [];
+      const canEdit = Store.role() !== "learner"; /* réservé administrateurs et enseignants */
+      const fixes = Store.content().dictFixes || {};
       if (!q) {
         res.innerHTML = '<p class="muted">Tapez au moins une lettre pour afficher les mots — en latin (exemple : ndiyam, nagge) ou en ajami ( exemple : نگَارِ).</p>';
         cnt.textContent = "";
@@ -653,17 +659,42 @@
       const isAr = /[\u0600-\u08FF]/.test(q);
       const hits = [];
       for (const p of dict) {
-        const ok = isAr ? String(p[1] || "").indexOf(q) !== -1 : String(p[0] || "").toLowerCase().indexOf(q) !== -1;
+        const fixed = fixes[p[0]] || "";
+        const ok = isAr
+          ? (String(p[1] || "").indexOf(q) !== -1 || (fixed && String(fixed).indexOf(q) !== -1))
+          : String(p[0] || "").toLowerCase().indexOf(q) !== -1;
         if (ok) { hits.push(p); if (hits.length >= 200) break; }
       }
       cnt.textContent = hits.length >= 200
         ? "200 premiers résultats affichés — précisez la recherche."
         : hits.length + " résultat(s) trouvé(s).";
-      res.innerHTML = hits.map((p) =>
-        '<div class="card list-item"><h3 class="ajami" lang="ar" dir="rtl">' + aj(p[1]) + '</h3>' +
-        '<p><strong>' + esc(p[0]) + '</strong></p>' +
-        '<button class="btn small gold" data-dspeak="' + esc(p[0]) + '">🔊 Écouter</button></div>').join("");
+      res.innerHTML = hits.map((p) => {
+        const fixed = fixes[p[0]] || "";
+        const shown = fixed || p[1] || "";
+        return '<div class="card list-item"><h3 class="ajami" lang="ar" dir="rtl">' + aj(shown) +
+          (fixed ? ' <span class="muted" style="font-size:.55em">✓</span>' : '') + '</h3>' +
+          '<p><strong>' + esc(p[0]) + '</strong>' + (fixed ? ' <span class="muted">(corrigé par la direction)</span>' : '') + '</p>' +
+          '<button class="btn small gold" data-dspeak="' + esc(p[0]) + '">🔊 Écouter</button>' +
+          (canEdit ? ' <button class="btn small" data-dictfix="' + esc(p[0]) + '">✏️ Modifier</button>' : '') +
+          '</div>';
+      }).join("");
       $$("[data-dspeak]").forEach((b) => b.addEventListener("click", () => speak(b.dataset.dspeak)));
+      if (canEdit) $$("[data-dictfix]").forEach((b) => b.addEventListener("click", () => {
+        const latin = b.dataset.dictfix;
+        const dictAll = (typeof DATA !== "undefined" && DATA.dictionnaire) || [];
+        const orig = (dictAll.find((p) => p[0] === latin) || [])[1] || "";
+        const cur = (Store.content().dictFixes || {})[latin] || orig;
+        const v = prompt("Corrigez l'ajami de « " + latin + " ».\nLaissez vide pour rétablir la forme automatique :", cur);
+        if (v === null) return;
+        const nv = v.trim();
+        const c = Store.content();
+        c.dictFixes = c.dictFixes || {};
+        if (!nv || nv === orig) delete c.dictFixes[latin];
+        else c.dictFixes[latin] = nv;
+        Store.saveContent(c);
+        if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["content"]);
+        render();
+      }));
     }
     inp.addEventListener("input", render);
     render();
