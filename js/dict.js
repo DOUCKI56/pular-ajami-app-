@@ -1,4 +1,4 @@
-/* Dictionnaire pular → ajami (4 237 mots-entrées) — transcription automatique (BROUILLON).
+/* Dictionnaire pular → ajami (4 238 mots-entrées) — transcription automatique (BROUILLON).
    Source : dictionnaire pulaar (Raja SHAHED) — latin → caractères harmonisés (Bamako 1987).
    Format : [latin, ajami]. À valider par la direction avant considérer définitif. */
 DATA.dictionnaire = [
@@ -3012,6 +3012,7 @@ DATA.dictionnaire = [
 ["sagariwal","سَگَرِوَلْ"],
 ["sagataa","سَگَتَا"],
 ["sagatalaaku","سَگَتَلَاكُ"],
+["saggitorde","سَگِّتٝرْدࣹ"],
 ["saggitugol","سَگِّتُگٝلْ"],
 ["saggugol","سَگُّگٝلْ"],
 ["saggunde","سَگُّنْدࣹ"],
