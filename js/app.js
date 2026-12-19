@@ -1766,6 +1766,10 @@
     const role = Store.role();
     return (
       '<h1>⚙️ Paramètres</h1>' +
+      /* VERSION 1.0 : première version officielle de la plateforme, construite brique par brique */
+      '<div class="card"><h3>ℹ️ À propos</h3>' +
+      '<p><strong>Version 1.0</strong> <span class="badge ok">première version officielle</span></p>' +
+      '<p class="muted">كُنْپِتࣹ فُلْࢠࣹ — Apprendre le pular en écriture ajami harmonisée (norme de Bamako 1987). Le plus grand plateau d\'échange de tous les Fulɓe du monde.</p></div>' +
       '<div class="card">' +
       '<label for="setName">Votre nom d\'apprenant</label>' +
       '<input type="text" id="setName" value="' + esc(p.name) + '" placeholder="Ex : Mamadou B.">' +
