@@ -177,6 +177,7 @@ DATA.vocabulary = [
 { aj: "هٝورࣹ", latin: "hoore", fr: "la tête", cat: "Corps" },
 { aj: "جَمْ", latin: "jam", fr: "la paix", cat: "Salutations" },
 { aj: "سَلاَمُ", latin: "salamu", fr: "la paix (salut)", cat: "Salutations" },
+  { aj: "بُوتٝورِ", latin: "buutoori", fr: "le guépard", cat: "Nature", img: "img/buutoori.jpg" }
 ];
 
 /* ============ 6. NOMBRES ============ */

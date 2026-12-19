@@ -101,6 +101,12 @@ const Files = (() => {
         if (a && a.data) { await put("audio:" + k, a.data); delete a.data; }
       }
     }
+    if (content.images) { /* AJOUT IMAGES VOCABULAIRE */
+      for (const k of Object.keys(content.images)) {
+        const a = content.images[k];
+        if (a && a.data) { await put("img:" + k, a.data); delete a.data; }
+      }
+    }
     for (const key of ["library", "media"]) {
       for (const f of content[key] || []) {
         if (f && f.data) { await put(f.id, f.data); delete f.data; }
@@ -129,7 +135,18 @@ const Files = (() => {
       }
       audio = out;
     }
-    return Object.assign({}, content, { courses: courses, audio: audio });
+    let images = content.images; /* AJOUT IMAGES VOCABULAIRE */
+    if (images) {
+      const out = {};
+      for (const k of Object.keys(images)) {
+        const a = images[k];
+        if (a && a.data) { out[k] = a; continue; }
+        const d = await get("img:" + k);
+        out[k] = d ? Object.assign({}, a, { data: d }) : a;
+      }
+      images = out;
+    }
+    return Object.assign({}, content, { courses: courses, audio: audio, images: images });
   }
 
   return { put: put, get: get, del: del, clear: clear, attach: attach, detach: detach };

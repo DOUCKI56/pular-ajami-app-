@@ -605,7 +605,7 @@
 
   routes.parler = function () {
     const phrases = D.vocabulary.filter((w) => w.cat === "Salutations").concat(D.vocabulary.slice(4)).map((w, i) =>
-      '<div class="card list-item"><h3>' + aj(w.aj) + '</h3>' +
+      '<div class="card list-item"><h3>' + aj(w.aj) + '</h3>' + vocabImgHtml(w) + /* AJOUT IMAGES VOCABULAIRE */
       '<p><strong>' + esc(w.latin) + '</strong> — ' + esc(w.fr) + '</p>' +
       '<button class="btn small gold" data-speak="' + esc(w.latin) + '" data-vkey="V:' + esc(w.id || w.latin) + '">🔊 Écouter</button></div>').join("");
     return (
@@ -621,6 +621,7 @@
 
   binders.parler = function () {
     $("#recordBtn").addEventListener("click", toggleRecord);
+    fillVocabImages(); /* AJOUT IMAGES VOCABULAIRE */
     $$("[data-speak]").forEach((b) =>
       b.addEventListener("click", async () => { const ok = await playAudioKey(b.dataset.vkey); if (!ok) speak(b.dataset.speak); }));
   };
@@ -653,6 +654,44 @@
     const d = meta.data || (await Files.get("audio:" + key));
     if (!d) return false;
     try { await new Audio(d).play(); return true; } catch { return false; }
+  }
+
+  /* AJOUT IMAGES VOCABULAIRE : chaque mot peut porter une image.
+     w.img est soit une adresse (fichier de l'App), soit une clé "IMG:..." dont
+     les données (data URL) sont dans content.images / IndexedDB. */
+  function vocabImgHtml(w) {
+    if (!w || !w.img) return "";
+    const alt = esc(w.latin || "");
+    if (/^(data:|https?:|\/|img\/)/.test(w.img))
+      return '<img class="vocab-img" src="' + esc(w.img) + '" alt="' + alt + '" loading="lazy">';
+    return '<img class="vocab-img" data-imgkey="' + esc(w.img) + '" alt="' + alt + '" loading="lazy">';
+  }
+
+  function fillVocabImages() {
+    $$("[data-imgkey]").forEach(async (el) => {
+      const meta = (Store.content().images || {})[el.dataset.imgkey];
+      const d = (meta && meta.data) || (typeof Files !== "undefined" && Files.get ? await Files.get("img:" + el.dataset.imgkey) : "");
+      if (d) el.src = d;
+    });
+  }
+
+  /* Réduit une image choisie (data URL) pour ne pas alourdir le stockage. */
+  function shrinkImage(dataURL, maxSide) {
+    return new Promise((resolve) => {
+      const im = new Image();
+      im.onload = () => {
+        try {
+          const sc = Math.min(1, maxSide / Math.max(im.width, im.height));
+          const cv = document.createElement("canvas");
+          cv.width = Math.max(1, Math.round(im.width * sc));
+          cv.height = Math.max(1, Math.round(im.height * sc));
+          cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+          resolve(cv.toDataURL("image/jpeg", 0.85));
+        } catch (e) { resolve(dataURL); }
+      };
+      im.onerror = () => resolve(dataURL);
+      im.src = dataURL;
+    });
   }
 
   function audioLabel(key) {
@@ -1966,6 +2005,9 @@ function doPost(e) {
       '<label for="vLatin">Transcription latine</label><input type="text" id="vLatin" placeholder="jam">' +
       '<label for="vFr">Traduction française</label><input type="text" id="vFr" placeholder="la paix / ça va">' +
       '<label for="vCat">Catégorie</label><select id="vCat">' + cats + '</select>' +
+      '<label for="vImg">Image du mot (facultatif — photo ou dessin)</label>' + /* AJOUT IMAGES VOCABULAIRE */
+      '<input type="file" id="vImg" accept="image/*">' +
+      '<img id="vImgPrev" class="vocab-img" hidden alt="aperçu de l\'image">' +
       '<p style="margin-top:10px"><button class="btn" id="addVocab">' + (editVocabId ? '💾 Enregistrer les modifications' : 'Ajouter au vocabulaire') + '</button>' +
       ' <button class="btn small ghost" id="cancelEditVocab"' + (editVocabId ? '' : ' hidden') + '>✖️ Annuler</button></p></div>' +
       vocabList +
@@ -2132,11 +2174,12 @@ function doPost(e) {
           catch (e2) { alert("Copie impossible : touchez longtemps le texte, puis \u00ab Tout s\u00e9lectionner \u00bb et \u00ab Copier \u00bb."); }
         }
       });
-    $("#addVocab").addEventListener("click", () => {
+    $("#addVocab").addEventListener("click", async () => {
       const w = { aj: $("#vAj").value.trim(), latin: $("#vLatin").value.trim(),
                   fr: $("#vFr").value.trim(), cat: $("#vCat").value };
       if (!w.aj || !w.latin || !w.fr) { alert("Renseignez au moins l\'ajami, la transcription et la traduction."); return; }
       const c = Store.content();
+      const wid = editVocabId || uid(); /* AJOUT IMAGES VOCABULAIRE */
       if (editVocabId) {
         const idx = c.vocabulary.findIndex((x) => (x.id || x.latin) === editVocabId);
         if (idx !== -1) c.vocabulary[idx] = Object.assign({}, c.vocabulary[idx], w);
@@ -2144,6 +2187,19 @@ function doPost(e) {
         editVocabId = null;
       } else {
         c.vocabulary.push(Object.assign({ id: uid() }, w));
+      }
+      /* AJOUT IMAGES VOCABULAIRE : si une image est choisie, la réduire puis la ranger */
+      const fImg = $("#vImg");
+      if (fImg && fImg.files && fImg.files[0]) {
+        try {
+          const raw = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(fImg.files[0]); });
+          const small = await shrinkImage(raw, 640);
+          const key = "IMG:" + wid;
+          c.images = c.images || {};
+          c.images[key] = { date: today(), data: small };
+          const entry = c.vocabulary.find((x) => (x.id || x.latin) === wid);
+          if (entry) entry.img = key;
+        } catch (e) { alert("Image non enregistrée (format non reconnu ?). Le mot est ajouté sans image."); }
       }
       persistContent(c);
     });
@@ -2160,6 +2216,17 @@ function doPost(e) {
         editVocabId = w.id || w.latin;
         $("#vAj").value = w.aj; $("#vLatin").value = w.latin;
         $("#vFr").value = w.fr; $("#vCat").value = w.cat || "Autre";
+        /* AJOUT IMAGES VOCABULAIRE : aperçu de l'image existante */
+        const prev = $("#vImgPrev");
+        if (prev) {
+          const meta = (Store.content().images || {})[w.img];
+          if (w.img && /^(data:|https?:|\/|img\/)/.test(w.img)) { prev.src = w.img; prev.hidden = false; }
+          else if (w.img && meta && meta.data) { prev.src = meta.data; prev.hidden = false; }
+          else if (w.img && typeof Files !== "undefined" && Files.get) {
+            prev.hidden = true;
+            Files.get("img:" + w.img).then((d) => { if (d) { prev.src = d; prev.hidden = false; } });
+          } else { prev.hidden = true; }
+        }
         const btn = $("#addVocab");
         if (btn) btn.textContent = "💾 Enregistrer les modifications";
         const cancel = $("#cancelEditVocab");
