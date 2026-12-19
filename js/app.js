@@ -2186,7 +2186,7 @@ function doPost(e) {
         else c.vocabulary.push(Object.assign({ id: uid(), replaces: editVocabId }, w));
         editVocabId = null;
       } else {
-        c.vocabulary.push(Object.assign({ id: uid() }, w));
+        c.vocabulary.push(Object.assign({ id: wid }, w)); /* AJOUT IMAGES VOCABULAIRE : même identifiant que l'image */
       }
       /* AJOUT IMAGES VOCABULAIRE : si une image est choisie, la réduire puis la ranger */
       const fImg = $("#vImg");
