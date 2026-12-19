@@ -2056,11 +2056,28 @@ function doPost(e) {
       '<option value="' + lv + '">' + lv + '</option>').join("");
     const cats = ["Salutations", "Famille", "Nature", "Actions", "Base", "Vie quotidienne", "Autre"].map((cat) =>
       '<option value="' + cat + '">' + cat + '</option>').join("");
+    /* LISTE DES ENSEIGNANTS : chaque code utilisé porte le nom (by) et la date (used)
+       renseignés lors de l'activation — ces informations circulent via la Salle de cours,
+       donc la liste est complète sur tous les appareils connectés, sans ouvrir le script. */
+    const teachers = (a.codes || []).filter((e) => e.used)
+      .slice().sort((x, y) => String(x.used).localeCompare(String(y.used)));
+    const teachersText = teachers.length
+      ? teachers.map((e, i) => (i + 1) + ". " + (e.by || "nom non renseigné") + " — code " + e.code + " — activé le " + e.used).join("\n")
+      : "Aucun enseignant pour le moment.";
+    const teachersHtml = teachers.length
+      ? teachers.map((e) =>
+          '<div class="card list-item"><strong>' + esc(e.by || "nom non renseigné") + '</strong>' +
+          '<span class="muted"> · code ' + esc(e.code) + ' · activé le ' + esc(e.used) + '</span></div>').join("")
+      : '<p class="muted">Aucun enseignant activé pour le moment. Générez un code ci-dessous et donnez-le à un enseignant : dès qu\'il l\'utilise, son nom apparaîtra ici.</p>';
     return (
       '<h1>🔐 Administration</h1>' +
       '<p class="lead">Ajoutez et gérez les contenus de l\'application : vocabulaire, séances de la salle de cours, devoirs et corrections. <span class="muted">Les contenus sont enregistrés sur cet appareil ; exportez-les pour les sauvegarder ou les partager.</span></p>' +
       (isAdmin
         ? '<h2>👥 Gestion des enseignants et administrateurs</h2>' +
+          '<div class="card"><h3>👨\u200d🏫 Liste des enseignants (' + teachers.length + ')</h3>' +
+          '<p class="muted">Enseignants activés sur la plateforme (nom donné lors de l\'utilisation du code). Cette liste est synchronisée avec la Salle de cours.</p>' +
+          teachersHtml +
+          '<p style="margin-top:10px"><button class="btn small" id="copyTeachers">📋 Copier la liste</button></p></div>' +
           (a.adminCode === Store.DEFAULT_ADMIN_CODE
             ? '<div class="notice">⚠️ Le code administrateur est encore celui par défaut. Changez-le ci-dessous, puis ne le partagez qu\'avec les personnes de confiance.</div>'
             : '') +
@@ -2074,7 +2091,7 @@ function doPost(e) {
           (a.codes.length
             ? a.codes.slice().reverse().map((e) =>
                 '<div class="card list-item"><strong>' + esc(e.code) + '</strong>' +
-                (e.used ? ' <span class="badge ok">utilisé le ' + esc(e.used) + '</span>' : ' <span class="badge gold">disponible</span>') +
+                (e.used ? ' <span class="badge ok">utilisé le ' + esc(e.used) + (e.by ? ' — ' + esc(e.by) : '') + '</span>' : ' <span class="badge gold">disponible</span>') +
                 '<button class="btn small danger" data-del-code="' + esc(e.code) + '" style="float:right">🗑️</button></div>').join("")
             : '<p class="muted">Aucun code enseignant généré.</p>') +
           '</div>'
@@ -2204,6 +2221,18 @@ function doPost(e) {
         if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["auth"]);
         prompt("Nouveau code enseignant — copiez-le et donnez-le à l'enseignant :", code);
         nav();
+      });
+      /* LISTE DES ENSEIGNANTS : copier la liste (noms, codes, dates) dans le presse-papiers */
+      if ($("#copyTeachers")) $("#copyTeachers").addEventListener("click", () => {
+        const teachers = (Store.auth().codes || []).filter((e) => e.used)
+          .slice().sort((x, y) => String(x.used).localeCompare(String(y.used)));
+        const txt = "Enseignants de la plateforme (" + teachers.length + ") :\n\n" +
+          (teachers.length
+            ? teachers.map((e, i) => (i + 1) + ". " + (e.by || "nom non renseigné") + " — code " + e.code + " — activé le " + e.used).join("\n")
+            : "Aucun enseignant pour le moment.");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => alert("Liste copiée ! Vous pouvez la coller dans un message."), () => prompt("Copiez la liste :", txt));
+        } else prompt("Copiez la liste :", txt);
       });
       $$('[data-del-code]').forEach((b) =>
         b.addEventListener("click", () => {
