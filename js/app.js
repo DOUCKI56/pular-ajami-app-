@@ -639,7 +639,7 @@
     const canEdit = Store.role() !== "learner"; /* réservé administrateurs et enseignants */
     const nf = Object.keys(Store.content().dictFixes || {}).length;
     return (
-      '<h1>📖 Dictionnaire pular → ajami</h1>' +
+      '<h1>📖 <span class="ajami" lang="ar">سَگِّتٝرْدࣹ</span> <span class="muted">Dictionnaire pular → ajami</span></h1>' +
       '<p class="lead">' + n + ' mots-entrées transcrits en caractères harmonisés (norme de Bamako 1987). ' +
       '<span class="muted">⚠️ Brouillon automatique — transcription en cours de validation par la direction. ' +
       'Le document imprimable complet est dans 📥 Documents.</span>' +
