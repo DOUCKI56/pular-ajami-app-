@@ -183,7 +183,8 @@ DATA.vocabulary = [
   { aj: "ݧَارِيرُ", latin: "ñaariiru", fr: "le chat", cat: "Nature", img: "img/naariiru.jpg" },
   { aj: "نبࣹيوَ", latin: "mbeewa", fr: "la chèvre", cat: "Nature", img: "img/mbeewa.jpg" },
   { aj: "سَرِيرࣹ", latin: "sariire", fr: "le lapin", cat: "Nature", img: "img/sariire.jpg" },
-  { aj: "مَوْبَ", latin: "mawba", fr: "l'éléphant", cat: "Nature", img: "img/mawba.jpg" }
+  { aj: "مَوْبَ", latin: "mawba", fr: "l'éléphant", cat: "Nature", img: "img/mawba.jpg" },
+  { aj: "گࣹرْتٝگَلْ", latin: "gertogal", fr: "le coq", cat: "Nature", img: "img/gertogal.jpg" }
 ];
 
 /* ============ 6. NOMBRES ============ */

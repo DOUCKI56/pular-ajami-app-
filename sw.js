@@ -1,5 +1,5 @@
 /* Service worker — cache hors ligne simple (cache-first, mise à jour en arrière-plan). */
-const CACHE = "pular-ajami-v144";
+const CACHE = "pular-ajami-v145";
 const ASSETS = [
   "./",
   "index.html",
@@ -20,6 +20,7 @@ const ASSETS = [
   "img/mbeewa.jpg",
   "img/sariire.jpg",
   "img/mawba.jpg",
+  "img/gertogal.jpg",
   "docs/Regles_Ajami_Pulaar.html",
   "docs/guide-utilisation.html",
   "docs/livret-ajami.html",
