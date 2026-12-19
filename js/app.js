@@ -136,6 +136,13 @@
     speechSynthesis.speak(u);
   }
 
+  /* RÈGLE DIRECTION : en pular, le « e » se prononce « é » partout et pour tout.
+     La voix robot (française) lit donc le pular via cette transcription : e → é, E → É.
+     Appliquée UNIQUEMENT aux mots pular, jamais aux textes français d'accompagnement. */
+  function pularTTS(t) {
+    return String(t || "").replace(/e/g, "é").replace(/E/g, "É");
+  }
+
   /* ---------- Écriture (canvas) ---------- */
   let drawing = false;
   function initBoard(canvas) {
@@ -488,7 +495,7 @@
           '<p style="text-align:center;margin:6px 0" class="muted">\ud83e\udd16 Voix robot (votre voix n\u2019est pas encore enregistr\u00e9e sur cet appareil \u2014 voir \ud83d\udd11 Administration).</p>') +
         '<div style="text-align:center;margin-top:10px">' +
         '<button class="btn small" id="hearLetter">\ud83d\udd0a \u00c9couter \u00ab ' + esc(isFf() ? L.ex.aj : L.ex.latin) + ' \u00bb</button></div></div>';
-      $("#hearLetter").addEventListener("click", async () => { const ok = await playAudioKey("L:" + L.latin); if (!ok) speak("Lettre " + L.latin + ", exemple : " + L.ex.latin); });
+      $("#hearLetter").addEventListener("click", async () => { const ok = await playAudioKey("L:" + L.latin); if (!ok) speak("Lettre " + L.latin + ", exemple : " + pularTTS(L.ex.latin)); });
       $("#letterDetail").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     function showVowel(v) {
@@ -506,7 +513,7 @@
           '<p style="text-align:center;margin:6px 0" class="muted">\ud83e\udd16 Voix robot (votre voix n\u2019est pas encore enregistr\u00e9e sur cet appareil \u2014 voir \ud83d\udd11 Administration).</p>') +
         '<div style="text-align:center;margin-top:10px">' +
         '<button class="btn small" id="hearVowel">\ud83d\udd0a \u00c9couter \u00ab ' + esc(isFf() ? v.init : v.sound) + ' \u00bb</button></div></div>';
-      $("#hearVowel").addEventListener("click", async () => { const ok = await playAudioKey("W:" + v.sound[0]); if (!ok) speak("Voyelle " + v.sound + ", " + v.name); });
+      $("#hearVowel").addEventListener("click", async () => { const ok = await playAudioKey("W:" + v.sound[0]); if (!ok) speak("Voyelle " + pularTTS(v.sound) + ", " + pularTTS(v.name)); });
       $("#letterDetail").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     $$(".letter-card[data-i]").forEach((card) =>
@@ -535,7 +542,7 @@
            existe, sinon la synthèse vocale lit la syllabe — jamais la voix des
            voyelles, et donc jamais la voix du formateur sur les consonnes. */
         const ok = await playAudioKey("S:" + f.lat);
-        if (!ok) speak(f.lat);
+        if (!ok) speak(pularTTS(f.lat));
       }));
   };
 
@@ -623,7 +630,7 @@
     $("#recordBtn").addEventListener("click", toggleRecord);
     fillVocabImages(); /* AJOUT IMAGES VOCABULAIRE */
     $$("[data-speak]").forEach((b) =>
-      b.addEventListener("click", async () => { const ok = await playAudioKey(b.dataset.vkey); if (!ok) speak(b.dataset.speak); }));
+      b.addEventListener("click", async () => { const ok = await playAudioKey(b.dataset.vkey); if (!ok) speak(pularTTS(b.dataset.speak)); }));
   };
 
   /* ---------- Dictionnaire pular → ajami (BROUILLON à valider) ---------- */
@@ -678,7 +685,7 @@
           (canEdit ? ' <button class="btn small" data-dictfix="' + esc(p[0]) + '">✏️ Modifier</button>' : '') +
           '</div>';
       }).join("");
-      $$("[data-dspeak]").forEach((b) => b.addEventListener("click", () => speak(b.dataset.dspeak)));
+      $$("[data-dspeak]").forEach((b) => b.addEventListener("click", () => speak(pularTTS(b.dataset.dspeak))));
       if (canEdit) $$("[data-dictfix]").forEach((b) => b.addEventListener("click", () => {
         const latin = b.dataset.dictfix;
         const dictAll = (typeof DATA !== "undefined" && DATA.dictionnaire) || [];
