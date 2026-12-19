@@ -178,7 +178,8 @@ DATA.vocabulary = [
 { aj: "جَمْ", latin: "jam", fr: "la paix", cat: "Salutations" },
 { aj: "سَلاَمُ", latin: "salamu", fr: "la paix (salut)", cat: "Salutations" },
   { aj: "بُوتٝورِ", latin: "buutoori", fr: "le guépard", cat: "Nature", img: "img/buutoori.jpg" },
-  { aj: "نَگّࣹ", latin: "nagge", fr: "la vache", cat: "Nature", img: "img/nagge.jpg" }
+  { aj: "نَگّࣹ", latin: "nagge", fr: "la vache", cat: "Nature", img: "img/nagge.jpg" },
+  { aj: "نبَبَّ", latin: "mbabba", fr: "l'âne", cat: "Nature", img: "img/mbabba.jpg" }
 ];
 
 /* ============ 6. NOMBRES ============ */
