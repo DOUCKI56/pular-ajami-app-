@@ -570,7 +570,8 @@ DATA.docs = [
   { file: "docs/guide-voyelles.pdf", label: "Guide des voyelles et règles (PDF)", note: "Voyelles brèves et longues, siège du Hamza, règles 6 à 10." },
   { file: "docs/cahier-phrases.pdf", label: "Cahier de phrases et vocabulaire (PDF)", note: "Vocabulaire validé avec prononciation." },
   { file: "docs/alphabet-ajami.txt", label: "Alphabet ajami en texte Unicode (TXT)", note: "Pour copier-coller les caractères ajami." },
-  { file: "docs/vocabulaire-ajami.txt", label: "Vocabulaire ajami en texte Unicode (TXT)", note: "Mots et phrases en écriture ajami." }
+  { file: "docs/vocabulaire-ajami.txt", label: "Vocabulaire ajami en texte Unicode (TXT)", note: "Mots et phrases en écriture ajami." },
+  { file: "docs/Dictionnaire_Pular_Ajami.html", label: "📖 Dictionnaire pular → ajami — 4 237 mots (HTML imprimable, BROUILLON)", note: "Transcription automatique de toutes les entrées du dictionnaire pular (Raja SHAHED) en caractères harmonisés. ⚠️ Brouillon à valider par la direction." }
 ];
 
 // Annonce officielle de la direction (verbatim) — visible par tous les visiteurs

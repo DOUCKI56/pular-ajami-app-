@@ -626,6 +626,49 @@
       b.addEventListener("click", async () => { const ok = await playAudioKey(b.dataset.vkey); if (!ok) speak(b.dataset.speak); }));
   };
 
+  /* ---------- Dictionnaire pular → ajami (BROUILLON à valider) ---------- */
+  routes.dictionnaire = function () {
+    const n = (typeof DATA !== "undefined" && DATA.dictionnaire) ? DATA.dictionnaire.length : 0;
+    return (
+      '<h1>📖 Dictionnaire pular → ajami</h1>' +
+      '<p class="lead">' + n + ' mots-entrées transcrits en caractères harmonisés (norme de Bamako 1987). ' +
+      '<span class="muted">⚠️ Brouillon automatique — transcription en cours de validation par la direction. ' +
+      'Le document imprimable complet est dans 📥 Documents.</span></p>' +
+      '<div class="card"><input type="search" id="dictSearch" placeholder="Rechercher un mot (latin ou ajami)…" style="width:100%" autocomplete="off">' +
+      '<p class="muted" id="dictCount" style="margin-bottom:0"></p></div>' +
+      '<div id="dictResults"></div>'
+    );
+  };
+
+  binders.dictionnaire = function () {
+    const inp = $("#dictSearch"), res = $("#dictResults"), cnt = $("#dictCount");
+    function render() {
+      const q = (inp.value || "").trim().toLowerCase();
+      const dict = (typeof DATA !== "undefined" && DATA.dictionnaire) || [];
+      if (!q) {
+        res.innerHTML = '<p class="muted">Tapez au moins une lettre pour afficher les mots — en latin (exemple : ndiyam, nagge) ou en ajami ( exemple : نگَارِ).</p>';
+        cnt.textContent = "";
+        return;
+      }
+      const isAr = /[\u0600-\u08FF]/.test(q);
+      const hits = [];
+      for (const p of dict) {
+        const ok = isAr ? String(p[1] || "").indexOf(q) !== -1 : String(p[0] || "").toLowerCase().indexOf(q) !== -1;
+        if (ok) { hits.push(p); if (hits.length >= 200) break; }
+      }
+      cnt.textContent = hits.length >= 200
+        ? "200 premiers résultats affichés — précisez la recherche."
+        : hits.length + " résultat(s) trouvé(s).";
+      res.innerHTML = hits.map((p) =>
+        '<div class="card list-item"><h3 class="ajami" lang="ar" dir="rtl">' + aj(p[1]) + '</h3>' +
+        '<p><strong>' + esc(p[0]) + '</strong></p>' +
+        '<button class="btn small gold" data-dspeak="' + esc(p[0]) + '">🔊 Écouter</button></div>').join("");
+      $$("[data-dspeak]").forEach((b) => b.addEventListener("click", () => speak(b.dataset.dspeak)));
+    }
+    inp.addEventListener("input", render);
+    render();
+  };
+
   routes.reviser = function () {
     const stats = Store.quizStats();
     const banks = Object.keys(QUIZ_BANKS).map((id) => {
