@@ -953,7 +953,10 @@
           ? '<p class="ajami" lang="ar" dir="rtl" style="margin:8px 0">' + esc(p) + "</p>"
           : "<p>" + esc(p) + "</p>").join("") + "</div>" +
       '<div class="card"><h3>Entraînement</h3>' +
-      '<a class="btn small" href="#/reviser">🎯 Quiz « ' + esc(QUIZ_BANKS[s.quiz].title) + ' »</a> ' +
+      /* CORRECTION : certaines séances (ex. 40 Nawawi) n'ont pas de quiz — ne pas planter */
+      (s.quiz && QUIZ_BANKS[s.quiz]
+        ? '<a class="btn small" href="#/reviser">🎯 Quiz « ' + esc(QUIZ_BANKS[s.quiz].title) + ' »</a> '
+        : "") + +
       '<a class="btn small ghost" href="#/ecrire">✍️ Atelier d\'écriture</a></div>' +
       (hw ? '<div class="card"><h3>📤 Devoir associé : ' + esc(hw.title) + "</h3><p class='muted'>" + esc(hw.due) + "</p><a class=\"btn small gold\" href=\"#/devoirs\">Voir le devoir</a></div>" : "") +
       '<div style="margin-top:14px">' +
