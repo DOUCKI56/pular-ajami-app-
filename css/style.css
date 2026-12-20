@@ -30,6 +30,13 @@
 
 html, body { height: 100%; }
 
+/* ANTI-DÉBORDEMENT : plus jamais de défilement horizontal gauche-droite.
+   « clip » n'interrompt pas le défilement vertical ni les menus collants ;
+   « hidden » sert de secours pour les navigateurs plus anciens. */
+html, body { overflow-x: hidden; overflow-x: clip; }
+img { max-width: 100%; height: auto; }
+.content { overflow-wrap: break-word; }
+
 body {
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
   background: var(--bg);
@@ -107,7 +114,8 @@ body {
 
 @media (min-width: 900px) {
   .sidebar { transform: translateX(0); }
-  .content { margin-left: var(--sidebar-w); max-width: none; padding-bottom: 40px; }
+  /* Colonne de lecture bornée : le texte ne s'étale plus sur toute la largeur de l'écran */
+  .content { margin-left: var(--sidebar-w); margin-right: auto; max-width: calc(var(--sidebar-w) + 1100px); padding-bottom: 40px; }
   .tabbar { display: none; }
   .menu-btn { display: none; }
   .brand-name { font-size: 1.1rem; }
@@ -245,6 +253,8 @@ table.simple th { background: var(--green-light); }
 .text-size-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: .85rem; flex-wrap: wrap; }
 .text-size-bar .btn { min-width: 36px; padding: 4px 10px; }
 .lesson-text p { font-weight: 700; font-size: calc(1.12em * var(--lesson-scale, 1)); line-height: 1.9; }
+/* Les longues lignes (versets du Coran, ajami) se replient au lieu de déborder */
+.lesson-text p { overflow-wrap: anywhere; }
 
 .notice { background: #fdf3d7; border: 1px solid #eedc9a; border-radius: 10px; padding: 10px 14px; font-size: .88rem; margin: 10px 0; }
 
