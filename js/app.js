@@ -1472,7 +1472,11 @@
     const syncOk = typeof Sync !== "undefined" && Sync.ready();
     const list = items.map((n) => {
       const paras = String(n.body || "").split(/\n+/).map((p) => p.trim()).filter(Boolean)
-        .map((p) => '<p class="ajami" lang="ar" style="margin:8px 0">' + esc(p) + "</p>").join("");
+        /* MULTILINGUE : un paragraphe sans caractères arabes/ajami (français, anglais…)
+           s'affiche en lecture normale gauche→droite ; un paragraphe ajami reste en RTL. */
+        .map((p) => /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(p)
+          ? '<p class="ajami" lang="ar" style="margin:8px 0">' + esc(p) + "</p>"
+          : '<p lang="fr" dir="ltr" style="margin:8px 0">' + esc(p) + "</p>").join("");
       return '<div class="card list-item"><strong class="ajami" lang="ar" dir="rtl">📰 ' + esc(n.title) + "</strong>" +
         '<span class="meta"> \u2014 ' + esc(n.author || "") + " \u00b7 " + esc(n.date || "") + "</span>" +
         (canPublish ? ' <button class="btn small danger" data-del-news="' + esc(n.id) + '" style="float:right">🗑️</button>' : "") +
