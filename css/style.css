@@ -257,6 +257,13 @@ table.simple th { background: var(--green-light); }
 .lesson-text p { font-weight: 700; font-size: calc(1.12em * var(--lesson-scale, 1)); line-height: 1.9; }
 /* Les longues lignes (versets du Coran, ajami) se replient au lieu de déborder */
 .lesson-text p { overflow-wrap: anywhere; }
+/* Numéro de verset : pastille dorée bien visible au début (à droite) du verset */
+.verse-num {
+  display: inline-block; unicode-bidi: isolate; direction: ltr;
+  background: #fdf3d7; color: #8a6d1a; border: 1px solid #e6c96a;
+  border-radius: 999px; padding: 0 10px; margin-inline-end: 8px;
+  font-family: "Segoe UI", system-ui, sans-serif; font-size: .8em; font-weight: 700;
+}
 
 .notice { background: #fdf3d7; border: 1px solid #eedc9a; border-radius: 10px; padding: 10px 14px; font-size: .88rem; margin: 10px 0; }
 

@@ -947,16 +947,19 @@
       '<button type="button" class="btn small ghost" id="tsMinus" title="Réduire le texte">A−</button> ' +
       '<button type="button" class="btn small ghost" id="tsReset" title="Taille normale">A</button> ' +
       '<button type="button" class="btn small ghost" id="tsPlus" title="Agrandir le texte">A+</button></div>' +
-      '<h3>Leçon</h3>' + s.content.split("\n").map((p) =>
-        /* MULTILINGUE : les lignes en caractères arabes/ajami s'affichent en RTL avec la police harmonisée */
-        /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(p)
-          ? '<p class="ajami" lang="ar" dir="rtl" style="margin:8px 0">' + esc(p) + "</p>"
-          : "<p>" + esc(p) + "</p>").join("") + "</div>" +
+      '<h3>Leçon</h3>' + s.content.split("\n").map((p) => {
+        /* MULTILINGUE : les lignes en caractères arabes/ajami s'affichent en RTL avec la police harmonisée.
+           VERSETS : le numéro de début est isolé dans une pastille dorée (toujours visible). */
+        if (!/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(p)) return "<p>" + esc(p) + "</p>";
+        const m = p.match(/^\s*([0-9]+|[\u0660-\u0669]+)\s+(.*)$/);
+        if (m) return '<p class="ajami" lang="ar" dir="rtl" style="margin:8px 0"><span class="verse-num">' + m[1] + "</span> " + esc(m[2]) + "</p>";
+        return '<p class="ajami" lang="ar" dir="rtl" style="margin:8px 0">' + esc(p) + "</p>";
+      }).join("") + "</div>" +
       '<div class="card"><h3>Entraînement</h3>' +
       /* CORRECTION : certaines séances (ex. 40 Nawawi) n'ont pas de quiz — ne pas planter */
       (s.quiz && QUIZ_BANKS[s.quiz]
         ? '<a class="btn small" href="#/reviser">🎯 Quiz « ' + esc(QUIZ_BANKS[s.quiz].title) + ' »</a> '
-        : "") + +
+        : "") +
       '<a class="btn small ghost" href="#/ecrire">✍️ Atelier d\'écriture</a></div>' +
       (hw ? '<div class="card"><h3>📤 Devoir associé : ' + esc(hw.title) + "</h3><p class='muted'>" + esc(hw.due) + "</p><a class=\"btn small gold\" href=\"#/devoirs\">Voir le devoir</a></div>" : "") +
       '<div style="margin-top:14px">' +
