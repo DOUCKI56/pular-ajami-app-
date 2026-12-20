@@ -1,9 +1,10 @@
 /* Service worker — cache hors ligne simple (cache-first, mise à jour en arrière-plan). */
-const CACHE = "pular-ajami-v157";
+const CACHE = "pular-ajami-v158";
 const ASSETS = [
   "./",
   "index.html",
   "css/style.css",
+  "fonts/ScheherazadeNew-Regular.ttf", /* police ajami harmonisé (SIL) — affichage correct sur iPhone */
   "js/data.js",
   "js/dict.js",
   "js/storage.js",
