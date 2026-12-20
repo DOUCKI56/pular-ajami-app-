@@ -947,7 +947,11 @@
       '<button type="button" class="btn small ghost" id="tsMinus" title="Réduire le texte">A−</button> ' +
       '<button type="button" class="btn small ghost" id="tsReset" title="Taille normale">A</button> ' +
       '<button type="button" class="btn small ghost" id="tsPlus" title="Agrandir le texte">A+</button></div>' +
-      '<h3>Leçon</h3>' + s.content.split("\n").map((p) => "<p>" + esc(p) + "</p>").join("") + "</div>" +
+      '<h3>Leçon</h3>' + s.content.split("\n").map((p) =>
+        /* MULTILINGUE : les lignes en caractères arabes/ajami s'affichent en RTL avec la police harmonisée */
+        /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(p)
+          ? '<p class="ajami" lang="ar" dir="rtl" style="margin:8px 0">' + esc(p) + "</p>"
+          : "<p>" + esc(p) + "</p>").join("") + "</div>" +
       '<div class="card"><h3>Entraînement</h3>' +
       '<a class="btn small" href="#/reviser">🎯 Quiz « ' + esc(QUIZ_BANKS[s.quiz].title) + ' »</a> ' +
       '<a class="btn small ghost" href="#/ecrire">✍️ Atelier d\'écriture</a></div>' +
