@@ -114,8 +114,10 @@ body {
 
 @media (min-width: 900px) {
   .sidebar { transform: translateX(0); }
-  /* Colonne de lecture bornée : le texte ne s'étale plus sur toute la largeur de l'écran */
-  .content { margin-left: var(--sidebar-w); margin-right: auto; max-width: calc(var(--sidebar-w) + 1100px); padding-bottom: 40px; }
+  /* CAUSE RÉELLE du défilement horizontal : width:100% + marge gauche du menu
+     débordaient de 240px à droite. width:auto + largeur max bornée = colonne
+     qui tient dans l'écran, centrée dans l'espace à droite du menu. */
+  .content { width: auto; margin-left: var(--sidebar-w); margin-right: auto; max-width: 1100px; padding-bottom: 40px; }
   .tabbar { display: none; }
   .menu-btn { display: none; }
   .brand-name { font-size: 1.1rem; }
