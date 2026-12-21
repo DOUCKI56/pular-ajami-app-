@@ -927,6 +927,33 @@
       b.addEventListener("click", () => openStoredCourse(b.dataset.dlCourse, true)));
   };
 
+  /* ---------- PAGE DÉDIÉE CORAN (pular ajami harmonisé) ----------
+     Rassemble toutes les séances du Coran ; elles restent également
+     publiées dans la Salle de cours (publications antérieures conservées). */
+  routes.coran = function () {
+    const prog = Store.progress();
+    const list = D.sessions.filter((s) => /Sourate|Coran/.test(s.title));
+    const done = list.filter((s) => prog[s.id] && prog[s.id].done).length;
+    return (
+      '<h1>📕 <span class="ajami" lang="ar">اَلْقُرْآنُ الْكَرِيمُ</span></h1>' +
+      '<p class="lead">Le Coran en pular ajami harmonisé (norme de Bamako 1987) — <strong>' + list.length + ' séances</strong>, dont ' + done + ' terminée(s). ' +
+      '⚠️ Copie de travail en cours de correction : merci de signaler toute erreur 🙏</p>' +
+      '<div class="card" style="background:#fffdf5">' +
+      '<p class="ajami" lang="ar" dir="rtl" style="margin:4px 0;font-size:1.6em;text-align:center">﷽</p>' +
+      '<p class="muted" style="text-align:center;margin-bottom:0">Le Coran complet compte 6 236 آيَة — les sourates s\'enrichissent leçon après leçon.</p></div>' +
+      '<p class="muted">📖 Ces séances restent également disponibles dans 🏫 Salle de cours (niveau Avancé) — publications antérieures conservées.</p>' +
+      list.map((s) => {
+        const st = prog[s.id];
+        return '<div class="card list-item"><div class="session-head">' +
+          "<h3>" + esc(s.title) + "</h3>" +
+          (st && st.done ? '<span class="badge ok">✓ terminée le ' + esc(st.date) + "</span>" : '<span class="badge gold">à lire</span>') +
+          "</div>" +
+          '<p class="meta">⏱ ' + esc(s.duration) + " — " + esc(s.level) + "</p>" +
+          '<a class="btn small" href="#/seance-' + s.id + '">Ouvrir la séance</a></div>';
+      }).join("")
+    );
+  };
+
   routes["seance"] = function (id) {
     const s = D.sessions.find((x) => x.id === id);
     if (!s) return routes.cours();
