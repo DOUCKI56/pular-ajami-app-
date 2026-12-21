@@ -196,9 +196,9 @@ DATA.vocabulary = [
 
 /* ============ 6. NOMBRES ============ */
 DATA.numbers = [
-  { n: 1, latin: "go'o" }, { n: 2, latin: "ñaari" }, { n: 3, latin: "tati" },
-  { n: 4, latin: "nawi" }, { n: 5, latin: "joyi" }, { n: 6, latin: "jeego" },
-  { n: 7, latin: "jeewi" }, { n: 8, latin: "jeetati" }, { n: 9, latin: "teeɗi" },
+  { n: 1, latin: "go'o" }, { n: 2, latin: "ɗiɗi" }, { n: 3, latin: "tati" },
+  { n: 4, latin: "nayi" }, { n: 5, latin: "jowi" }, { n: 6, latin: "jeegoo" },
+  { n: 7, latin: "jeeɗiɗi" }, { n: 8, latin: "jeetati" }, { n: 9, latin: "jeenay" },
   { n: 10, latin: "sappo" }
 ];
 
