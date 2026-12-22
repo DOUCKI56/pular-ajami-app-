@@ -148,7 +148,7 @@ DATA.vocabulary = [
   { aj: "نَامُ", latin: "naamu", fr: "le riz", cat: "Vie quotidienne" },
   { aj: "دُودُ", latin: "duudu", fr: "doucement", cat: "Base" },
   { aj: "كَوتَلْ", latin: "kawtal", fr: "le groupe, l'association", cat: "Base" },
-  { aj: "ݧَارِ", latin: "ñaari", fr: "le chat", cat: "Nature" },
+  { aj: "ݧَارِ", latin: "ñaari", fr: "le chat 🐈", cat: "Nature" },
   { aj: "مَوْنُگٝلْ", latin: "mawnugol", fr: "grandir", cat: "Actions" },
   { aj: "وُورِ", latin: "wuuri", fr: "vivre", cat: "Actions" },
   { aj: "أٝوطٝو", latin: "ooɗoo", fr: "boire", cat: "Actions" },
