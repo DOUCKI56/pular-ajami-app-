@@ -149,7 +149,7 @@ const I18N = (function () {
       "Fiches pédagogiques": "ɗereeli janngirɗi",
       "Écrire — atelier": "Winndugol — Gollirdu",
       "Parler — prononciation": "Haalugol — Haaldude",
-      "Réviser — quiz": "Rewtorgol kande",
+      "Réviser — quiz": "Rewtorgol lande",
       "Salle de cours": "Suudu janngirdu",
       "Poser une question": "Lando jannoowo on",
       "Déposer un devoir": "Ndartirɗe",
