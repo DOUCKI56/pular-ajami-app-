@@ -275,13 +275,27 @@ const I18N = (function () {
   }
 
   function applyChrome() {
-    if (typeof document === "undefined") return;
-    const side = document.querySelector(".sidebar");
-    const tab = document.querySelector(".tabbar");
-    const top = document.querySelector(".topbar");
-    if (side) apply(side);
-    if (tab) apply(tab);
-    if (top) apply(top);
+    if (typeof document === "undefined" || !document.querySelectorAll) return;
+    const l = lang();
+    const d = DICT[l] || {};
+    [document.querySelector(".sidebar"), document.querySelector(".tabbar"), document.querySelector(".topbar")].forEach((root) => {
+      if (!root || !root.querySelectorAll) return;
+      /* Réversible : chaque libellé mémorise son texte d'origine (français) dans
+       * data-i18n-base ; on restaure l'original puis on applique la langue choisie. */
+      root.querySelectorAll("*").forEach((el) => {
+        if (!el.dataset || el.children.length > 0) return;
+        const t = el.textContent;
+        if (!t || !t.trim()) return;
+        if (!el.dataset.i18nBase) el.dataset.i18nBase = t.trim();
+        const base = el.dataset.i18nBase;
+        const tr = d[base];
+        el.textContent = (tr !== undefined) ? tr : base;
+        const aj = (tr !== undefined && l === "ff");
+        if (el.classList && el.classList.toggle) el.classList.toggle("ajami", aj);
+        if (aj) { if (el.setAttribute) el.setAttribute("lang", "ar"); }
+        else if (el.removeAttribute) el.removeAttribute("lang");
+      });
+    });
   }
 
   function viewTitle(view) {
