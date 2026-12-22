@@ -623,7 +623,9 @@ DATA.docs = [
   { file: "docs/alphabet-ajami.txt", label: "Alphabet ajami en texte Unicode (TXT)", note: "Pour copier-coller les caractères ajami." },
   { file: "docs/vocabulaire-ajami.txt", label: "Vocabulaire ajami en texte Unicode (TXT)", note: "Mots et phrases en écriture ajami." },
   { file: "docs/Dictionnaire_Pular_Ajami.html", label: "📖 Dictionnaire pular → ajami — 4 194 mots (HTML imprimable, BROUILLON)", note: "Transcription automatique de toutes les entrées du dictionnaire pular (Raja SHAHED) en caractères harmonisés. ⚠️ Brouillon à valider par la direction." },
-  { file: "docs/Les_40_Nawawi_Pular_Ajami.html", label: "🕌 Les 40 Nawawi — Arabe + pular ajami (HTML imprimable)", note: "Les 40 hadiths de l'Imam An-Nawawi et les additions de Hafiz Ibn Rajab : texte arabe et traduction pular en écriture ajami harmonisée (50 sections). Contenu fourni verbatim par la direction." }
+  { file: "docs/Les_40_Nawawi_Pular_Ajami.html", label: "🕌 Les 40 Nawawi — Arabe + pular ajami (HTML imprimable)", note: "Les 40 hadiths de l'Imam An-Nawawi et les additions de Hafiz Ibn Rajab : texte arabe et traduction pular en écriture ajami harmonisée (50 sections). Contenu fourni verbatim par la direction." },
+  { file: "docs/Coran_pular_ajami_Thierno_A_Diallo.html", label: "🕌 Coran en pular ajami — Thierno A. Diallo (HTML imprimable)", note: "Traduction du Coran en pular ajami de Thierno A. Diallo : texte arabe + traduction pular, 743 paragraphes. Publié en police normale (Traditional Arabic), contenu verbatim." },
+  { file: "docs/Coran_pular_ajami_Thierno_A_Diallo.docx", label: "📄 Coran en pular ajami — Thierno A. Diallo (Word, polices corrigées)", note: "Le même document au format Word : toutes les polices (Fulani Zain Naskh, etc.) remplacées par Traditional Arabic pour un affichage normal." }
 ];
 
 // Annonce officielle de la direction (verbatim) — visible par tous les visiteurs
