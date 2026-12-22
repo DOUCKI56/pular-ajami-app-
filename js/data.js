@@ -622,7 +622,7 @@ DATA.docs = [
   { file: "docs/cahier-phrases.pdf", label: "Cahier de phrases et vocabulaire (PDF)", note: "Vocabulaire validé avec prononciation." },
   { file: "docs/alphabet-ajami.txt", label: "Alphabet ajami en texte Unicode (TXT)", note: "Pour copier-coller les caractères ajami." },
   { file: "docs/vocabulaire-ajami.txt", label: "Vocabulaire ajami en texte Unicode (TXT)", note: "Mots et phrases en écriture ajami." },
-  { file: "docs/Dictionnaire_Pular_Ajami.html", label: "📖 Dictionnaire pular → ajami — 4 238 mots (HTML imprimable, BROUILLON)", note: "Transcription automatique de toutes les entrées du dictionnaire pular (Raja SHAHED) en caractères harmonisés. ⚠️ Brouillon à valider par la direction." },
+  { file: "docs/Dictionnaire_Pular_Ajami.html", label: "📖 Dictionnaire pular → ajami — 4 194 mots (HTML imprimable, BROUILLON)", note: "Transcription automatique de toutes les entrées du dictionnaire pular (Raja SHAHED) en caractères harmonisés. ⚠️ Brouillon à valider par la direction." },
   { file: "docs/Les_40_Nawawi_Pular_Ajami.html", label: "🕌 Les 40 Nawawi — Arabe + pular ajami (HTML imprimable)", note: "Les 40 hadiths de l'Imam An-Nawawi et les additions de Hafiz Ibn Rajab : texte arabe et traduction pular en écriture ajami harmonisée (50 sections). Contenu fourni verbatim par la direction." }
 ];
 
