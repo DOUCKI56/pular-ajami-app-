@@ -21,6 +21,8 @@ const I18N = (function () {
       "Clavier ajami": "لوحة المفاتيح الأجَم",
       "Administration": "الإدارة",
       "Paramètres": "الإعدادات",
+      "Dictionnaire": "القاموس",
+      "Coran": "القرآن الكريم",
       "Lire": "قراءة",
       "Écrire": "كتابة",
       "Quiz": "اختبار",
@@ -66,6 +68,9 @@ const I18N = (function () {
       "⌨️ Activer le clavier ajami": "⌨️ تفعيل لوحة المفاتيح الأجَم"
     },
     ff: {
+      "Dictionnaire": "سَگِّتٝرْدࣹ",
+      "Coran": "اَلْقُرْءَانُ",
+      "Kumpite Fulɓe": "كُنْپِتࣹ فُلْࢠࣹ",
       "Accueil": "جَࢠّٝرْگٝ",
       "Guide d'utilisation": "جَنْدࣹ كُوتٝرٝوْوٝ",
       "Lire — l'alphabet": "تَرُگٝلْ — أَلْكُلࣹ",
@@ -105,6 +110,7 @@ const I18N = (function () {
       "Enseignant": "جَنْنگِنٝووٝ"
     },
     fl: {
+      "Dictionnaire": "Saggitorde",
       "Accueil": "Jaɓɓorgo",
       "Guide d'utilisation": "Jaŋde kuutoroowo",
       "Lire — l'alphabet": "Tarugol — Alkule",
@@ -199,7 +205,9 @@ const I18N = (function () {
       "🖨️ Imprimer l'affiche": "🖨️ Print the poster",
       "📤 Partager le lien": "📤 Share the link",
       "⌨️ Activer le clavier ajami": "⌨️ Activate the Ajami keyboard",
-      "Guide d'utilisation": "User guide"
+      "Guide d'utilisation": "User guide",
+      "Dictionnaire": "Dictionary",
+      "Coran": "Quran"
     },
   };
 
