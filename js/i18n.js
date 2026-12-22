@@ -133,6 +133,7 @@ const I18N = (function () {
       "Enseignant": "جَنْنگِنٝووٝ"
     },
     fl: {
+      "Coran": "Alquran",
       "Dictionnaire": "Saggitorde",
       "Infos peuls": "Kumpite Fulɓe",
       "Forum Fulɓe": "Diissondiral Fulɓe",
@@ -256,19 +257,19 @@ const I18N = (function () {
   };
 
   const VIEWS = {
-    ar: { accueil: "الرئيسية", lire: "قراءة", fiches: "البطاقات", ecrire: "الكتابة", parler: "التحدّث",
+    ar: { accueil: "الرئيسية", coran: "القرآن", lire: "قراءة", fiches: "البطاقات", ecrire: "الكتابة", parler: "التحدّث",
           reviser: "المراجعة", cours: "قاعة الدرس", formateurs: "مُدَرِّسُونْ", devoirs: "الواجبات",
           documents: "الوثائق", qrcode: "مشاركة", apropos: "حول", clavier: "لوحة المفاتيح",
           admin: "الإدارة", parametres: "الإعدادات", seance: "درس" },
-    ff: { accueil: "جَࢠّٝرْگٝ", lire: "تَرُگٝلْ", fiches: "كَارْتَاجِ جَنِّنْگٝلْ", ecrire: "وِنَّدُگٝلْ", parler: "هَالُگٝلْ",
+    ff: { accueil: "جَࢠّٝرْگٝ", coran: "اَلْقُرْءَانُ", lire: "تَرُگٝلْ", fiches: "كَارْتَاجِ جَنِّنْگٝلْ", ecrire: "وِنَّدُگٝلْ", parler: "هَالُگٝلْ",
           reviser: "طࣹمِّنْدِنْگٝلْ", cours: "سُودُ جَنِّرْدُ", formateurs: "نَامْنُ طُمْ", devoirs: "نࣹلْدُ گٝلّࣹ گَلّࣹ",
           documents: "طࣹرِ", qrcode: "لٝلُّ", apropos: "فِي مُنْ", clavier: "وِنْندِرْگَلْ",
           admin: "نْجُࢠُّدِ", parametres: "تࣹيْلْتࣹ", seance: "جَنْدࣹ" },
-    fl: { accueil: "Jaɓɓorgo", lire: "Tarugol", fiches: "ɗereeli janngirɗi", ecrire: "Winndugol", parler: "Haalugol",
+    fl: { accueil: "Jaɓɓorgo", coran: "Alquran", lire: "Tarugol", fiches: "ɗereeli janngirɗi", ecrire: "Winndugol", parler: "Haalugol",
           reviser: "Rewtagol", cours: "Suudu janngirdu", formateurs: "Lando jannoowo on", devoirs: "Ndartirɗe",
           documents: "ƌeri", qrcode: "Lollu", apropos: "Fii mun", clavier: "Winndirgal",
           admin: "Njuɓɓudi", parametres: "Teelte", seance: "Jaŋde" },
-    en: { accueil: "Home", lire: "Read", fiches: "Cards", ecrire: "Write", parler: "Speak",
+    en: { accueil: "Home", coran: "Quran", lire: "Read", fiches: "Cards", ecrire: "Write", parler: "Speak",
           reviser: "Revise", cours: "Classroom", formateurs: "Trainers", devoirs: "Homework",
           documents: "Documents", qrcode: "Share", apropos: "About", clavier: "Keyboard",
           admin: "Administration", parametres: "Settings", seance: "Lesson" }
