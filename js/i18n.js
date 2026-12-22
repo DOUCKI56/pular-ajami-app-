@@ -31,7 +31,7 @@ const I18N = (function () {
       "Médiathèque": "الوسائط",
       "Forum Fulɓe": "منتدى الفلانيين",
       "Clavier ajami (CaramBolfubhe)": "لوحة المفاتيح الأجَم (CaramBolfubhe)",
-      "Formateurs": "المدربون",
+      "Formateurs": "مُدَرِّسُونْ",
       "Devoirs": "الواجبات",
       "Documents": "الوثائق",
       "Participer": "شارك",
@@ -256,7 +256,7 @@ const I18N = (function () {
 
   const VIEWS = {
     ar: { accueil: "الرئيسية", lire: "قراءة", fiches: "البطاقات", ecrire: "الكتابة", parler: "التحدّث",
-          reviser: "المراجعة", cours: "قاعة الدرس", formateurs: "المدرّبون", devoirs: "الواجبات",
+          reviser: "المراجعة", cours: "قاعة الدرس", formateurs: "مُدَرِّسُونْ", devoirs: "الواجبات",
           documents: "الوثائق", qrcode: "مشاركة", apropos: "حول", clavier: "لوحة المفاتيح",
           admin: "الإدارة", parametres: "الإعدادات", seance: "درس" },
     ff: { accueil: "جَࢠّٝرْگٝ", lire: "تَرُگٝلْ", fiches: "كَارْتَاجِ جَنِّنْگٝلْ", ecrire: "وِنَّدُگٝلْ", parler: "هَالُگٝلْ",
