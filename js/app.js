@@ -411,7 +411,7 @@
       '<div class="card"><h3>💬 Formateurs</h3><p class="muted">' + (nbQ ? nbQ + " question(s) posée(s)." : "Posez vos questions aux formateurs.") + '</p><a class="btn small" href="#/formateurs">Poser une question</a></div>' +
       '<div class="card"><h3>📤 Devoirs</h3><p class="muted">Déposez vos devoirs et consultez les corrections.</p><a class="btn small" href="#/devoirs">Ouvrir</a></div>' +
       '<div class="card"><h3>📥 Documents</h3><p class="muted">PDF et fichiers légers à télécharger.</p><a class="btn small" href="#/documents">Télécharger</a></div>' +
-      '<div class="card"><h3>📰 <span class="ajami" lang="ar">كُنْپِتࣹ فُلْࢠࣹ</span></h3><p class="muted">Les actualités des Fulɓe, en pular ajami.</p><a class="btn small" href="#/kumpite">Lire les actualités</a></div>' +
+      '<div class="card"><h3>📰 <span>Infos peuls</span></h3><p class="muted">Les actualités des Fulɓe, en pular ajami.</p><a class="btn small" href="#/kumpite">Lire les actualités</a></div>' +
       '<div class="card"><h3>📲 Partager</h3><p class="muted">Faites connaître l\'ajami pulaar : envoyez l\'application à vos contacts.</p><button class="btn gold" id="shareApp">📤 Partager</button></div>' +
       '<div class="card"><h3>ℹ️ À propos</h3><p class="muted">Histoire de l\'écriture ajami pulaar et mission de cette application.</p><a class="btn small" href="#/apropos">Découvrir</a></div>' +
       "</div>" +

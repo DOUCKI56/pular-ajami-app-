@@ -23,6 +23,7 @@ const I18N = (function () {
       "Paramètres": "الإعدادات",
       "Dictionnaire": "القاموس",
       "Coran": "القرآن الكريم",
+      "Infos peuls": "أخبار الفلانيين",
       "Lire": "قراءة",
       "Écrire": "كتابة",
       "Quiz": "اختبار",
@@ -70,7 +71,7 @@ const I18N = (function () {
     ff: {
       "Dictionnaire": "سَگِّتٝرْدࣹ",
       "Coran": "اَلْقُرْءَانُ",
-      "Kumpite Fulɓe": "كُنْپِتࣹ فُلْࢠࣹ",
+      "Infos peuls": "كُنْپِتࣹ فُلْࢠࣹ",
       "Accueil": "جَࢠّٝرْگٝ",
       "Guide d'utilisation": "جَنْدࣹ كُوتٝرٝوْوٝ",
       "Lire — l'alphabet": "تَرُگٝلْ — أَلْكُلࣹ",
@@ -111,6 +112,7 @@ const I18N = (function () {
     },
     fl: {
       "Dictionnaire": "Saggitorde",
+      "Infos peuls": "Kumpite Fulɓe",
       "Accueil": "Jaɓɓorgo",
       "Guide d'utilisation": "Jaŋde kuutoroowo",
       "Lire — l'alphabet": "Tarugol — Alkule",
@@ -207,7 +209,8 @@ const I18N = (function () {
       "⌨️ Activer le clavier ajami": "⌨️ Activate the Ajami keyboard",
       "Guide d'utilisation": "User guide",
       "Dictionnaire": "Dictionary",
-      "Coran": "Quran"
+      "Coran": "Quran",
+      "Infos peuls": "Fulɓe news"
     },
   };
 
