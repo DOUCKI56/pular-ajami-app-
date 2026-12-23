@@ -692,7 +692,7 @@ DATA.fiches = {
       { latin: "aa long — آ", aj: "بَا · فَا · سَا…" }
     ] },
     { n: 8, title: "Lecture syllabique · i bref (Pical) et ii long", items: [
-      { latin: "i bref — Pical", aj: "بَتَلْ" },
+      { latin: "i bref — Pical", aj: "پِݖَّلْ" },
       { latin: "ii long — إِ", aj: "لِي · سِي…" }
     ] },
     { n: 9, title: "Lecture syllabique · o bref (Toral) et oo long", items: [
@@ -700,11 +700,11 @@ DATA.fiches = {
       { latin: "oo long — أُو", aj: "تُو · كُو…" }
     ] },
     { n: 10, title: "Lecture syllabique · u bref (Tural) et uu long", items: [
-      { latin: "u bref — Tural", aj: "تَرُلْ" },
+      { latin: "u bref — Tural", aj: "تُرَلْ" },
       { latin: "uu long — أُو", aj: "ءو…" }
     ] },
     { n: 11, title: "Lecture syllabique · e bref (Teral) et ee long", items: [
-      { latin: "e bref — Teral", aj: "تِرَلْ" },
+      { latin: "e bref — Teral", aj: "تࣹرَلْ" },
       { latin: "ee long — إࣹي", aj: "پࣹي · سࣹي…" }
     ] },
     { n: 12, title: "Sukun et shadda · Kowal · Ciddal", items: [
