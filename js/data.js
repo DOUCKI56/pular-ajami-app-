@@ -646,7 +646,7 @@ DATA.fiches = {
       { aj: "ـَ", latin: "a — fatha" },
       { aj: "ـِ", latin: "i — kasra" },
       { aj: "ـُ", latin: "u — damma" },
-      { aj: "ٝ", latin: "o — waw pulaar" },
+      { aj: "ٝ", latin: "o — toral (damma droite)" },
       { aj: "ࣹ", latin: "e — signe e pulaar" }
     ] },
     { n: 2, title: "Consonnes spécifiques · Karattoaaji kerfiniidi · implosives", lead: "Les lettres propres au pulaar :", items: [
