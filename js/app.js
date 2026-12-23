@@ -949,6 +949,12 @@
       '<div class="card" style="background:#fffdf5">' +
       '<p class="ajami" lang="ar" dir="rtl" style="margin:4px 0;font-size:1.6em;text-align:center">﷽</p>' +
       '<p class="muted" style="text-align:center;margin-bottom:0">Le Coran complet compte 6 236 آيَة — les sourates s\'enrichissent leçon après leçon.</p></div>' +
+      '<div class="card">' +
+      '<h3>📥 Télécharger le Coran en Excel (Classeurs complets)</h3>' +
+      '<p class="muted" style="margin:4px 0">Les deux classeurs Excel avec la traduction ajami verset par verset :</p>' +
+      '<p style="margin:8px 0"><a class="btn small" href="docs/Coran_pular_ajami_complet_6236_versets.xlsx" download>📗 Coran pular ajami complet — 114 sourates, 6 236 آيَة</a></p>' +
+      '<p style="margin:8px 0"><a class="btn small" href="docs/Coran_Juz_Amma_Malal_Barry.xlsx" download>📕 Juz Amma — Cheikh Malal Barry (sourates 78-114)</a></p>' +
+      '<p class="muted" style="margin:4px 0;font-size:0.9em">💡 Sur téléphone : le fichier se télécharge dans le dossier Téléchargements — ouvrez-le avec Excel, WPS Office ou Google Sheets.</p></div>' +
       '<p class="muted">📖 Ces séances restent également disponibles dans 🏫 Salle de cours (niveau Avancé) — publications antérieures conservées.</p>' +
       list.map((s) => {
         const st = prog[s.id];
