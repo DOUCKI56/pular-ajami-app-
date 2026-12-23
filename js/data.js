@@ -708,8 +708,8 @@ DATA.fiches = {
       { latin: "ee long — إࣹي", aj: "پࣹي · سࣹي…" }
     ] },
     { n: 12, title: "Sukun et shadda · Kowal · Ciddal", items: [
-      { aj: "ْ", latin: "Sukun (كُولْ)", note: "ferme la syllabe — consonne sans voyelle" },
-      { aj: "ّ", latin: "Shadda (نَدَّلْ)", note: "double la consonne — ex. cca, yya, ppa" }
+      { aj: "ْ", latin: "Sukun (كٝوَل)", note: "ferme la syllabe — consonne sans voyelle" },
+      { aj: "ّ", latin: "Shadda (ݖِدَّلْ)", note: "double la consonne — ex. cca, yya, ppa" }
     ] },
     { n: 13, title: "Le tanwiin · تَنوِين", lead: "Le tanwiin double la voyelle finale d'un mot arabe. Il se pose sur les lettres propres à l'arabe (ث، ح، خ، ذ، ز، ش، ص، ض، ظ، ع، غ) :", items: [
       { aj: "ً", latin: "Fathatan", note: "an" },
