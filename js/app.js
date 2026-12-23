@@ -940,12 +940,12 @@
      publiées dans la Salle de cours (publications antérieures conservées). */
   routes.coran = function () {
     const prog = Store.progress();
-    const list = D.sessions.filter((s) => /Sourate|Coran/.test(s.title));
+    const list = D.sessions.filter((s) => /Sourate|Coran/.test(s.title) || /^quran-/.test(s.id));
     const done = list.filter((s) => prog[s.id] && prog[s.id].done).length;
     return (
       '<h1>📕 <span class="ajami" lang="ar">اَلْقُرْآنُ الْكَرِيمُ</span></h1>' +
       '<p class="lead">Le Coran en pular ajami harmonisé (norme de Bamako 1987) — <strong>' + list.length + ' séances</strong>, dont ' + done + ' terminée(s). ' +
-      '⚠️ Copie de travail en cours de correction : merci de signaler toute erreur 🙏</p>' +
+      '⚠️ Copie de travail en cours de correction : merci de signaler toute erreur 🙏<br>📖 Les 114 sourates sont lisibles directement ici, sans Excel ni téléchargement (en bas de page).</p>' +
       '<div class="card" style="background:#fffdf5">' +
       '<p class="ajami" lang="ar" dir="rtl" style="margin:4px 0;font-size:1.6em;text-align:center">﷽</p>' +
       '<p class="muted" style="text-align:center;margin-bottom:0">Le Coran complet compte 6 236 آيَة — les sourates s\'enrichissent leçon après leçon.</p></div>' +
