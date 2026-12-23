@@ -384,9 +384,16 @@
     const quizzes = Object.keys(stats).length;
     const nbQ = Store.questions().length;
     const nbH = Store.homeworks().length;
+    /* Rappel de sauvegarde sur l'Accueil (administrateur, tous les 30 jours) */
+    const lastExpA = (Store.role() === "admin") ? Store.get("lastExportAt", "") : "";
+    const daysA = lastExpA ? Math.floor((Date.now() - new Date(lastExpA.replace(" ", "T")).getTime()) / 86400000) : null;
+    const saveAlert = (Store.role() === "admin" && (!lastExpA || (daysA !== null && daysA >= 30)))
+      ? '<div class="card" style="border-left:4px solid #e0a800"><h3>🛡️ Rappel de sauvegarde</h3><p class="muted">' + (!lastExpA ? "Vous n'avez encore jamais exporté vos contenus." : "Votre dernière sauvegarde date du " + esc(lastExpA) + " (il y a " + daysA + " jours).") + ' Exportez-les en un fichier et envoyez-le sur WhatsApp ou par e-mail pour ne rien perdre, même si vous changez de téléphone.</p><a class="btn small" href="#/admin">⬇️ Exporter maintenant dans 🔐 Administration</a></div>'
+      : "";
     return (
       '<h1>Élève, ' + esc(p.name || "apprenant") + ' !</h1>' +
       '<p class="lead">Bienvenue dans votre application d\'apprentissage du <strong>pular</strong> écrit en <strong>ajami harmonisé</strong> (norme JCMWA 1998).</p>' +
+      saveAlert +
       '<div class="stats">' +
       '<div class="stat"><div class="num">' + done + " / " + D.sessions.length + '</div><div class="lbl">séances terminées</div></div>' +
       '<div class="stat"><div class="num">' + DATA.alphabet.length + '</div><div class="lbl">lettres harmonisées</div></div>' +
@@ -2097,6 +2104,14 @@ function doPost(e) {
   routes.admin = function () {
     const c = Store.content();
     const a = Store.auth();
+    /* Rappel automatique de sauvegarde (tous les 30 jours) */
+    const lastExp = Store.get("lastExportAt", "");
+    const days = lastExp ? Math.floor((Date.now() - new Date(lastExp.replace(" ", "T")).getTime()) / 86400000) : null;
+    const saveBanner = !lastExp
+      ? '<div class="notice">⏰ Rappel de sauvegarde : vous n\'avez encore jamais exporté vos contenus. Appuyez sur « Exporter les contenus (JSON) » ci-dessous, puis envoyez le fichier sur WhatsApp ou par e-mail pour le garder en sécurité.</div>'
+      : (days !== null && days >= 30
+        ? '<div class="notice">⏰ Rappel de sauvegarde : votre dernière sauvegarde date du ' + esc(lastExp) + ' (il y a ' + days + ' jours). Pensez à exporter à nouveau et à envoyer le fichier sur WhatsApp ou par e-mail.</div>'
+        : '<div class="notice" style="background:#eefaf0">✅ Dernière sauvegarde : ' + esc(lastExp) + ' (il y a ' + (days === null ? "0" : days) + ' jour(s)). Tout est en ordre.</div>');
     if (Store.role() === "learner") {
       return '<h1>🔐 Administration</h1>' +
         '<div class="notice">🛡️ Accès réservé aux enseignants et administrateurs. Entrez votre code d\'accès.</div>' +
@@ -2277,7 +2292,8 @@ function doPost(e) {
       '<textarea id="gasCode" rows="8" readonly style="font-family:monospace;direction:ltr;text-align:left">' + esc(GAS_SERVEUR_CODE) + '</textarea>' +
       '<p style="margin-top:8px"><button class="btn gold" id="copyGas">\ud83d\udccb Copier le script</button></p></div>' +
       '<h2>💾 Sauvegarde des contenus</h2>' +
-      '<div class="card"><p class="muted">Exportez vos contenus personnalisés en JSON (sauvegarde ou transfert vers un autre appareil), ou importez un fichier exporté.</p>' +
+      '<div class="card">' + saveBanner +
+      '<p class="muted">Exportez vos contenus personnalisés en JSON (sauvegarde ou transfert vers un autre appareil), ou importez un fichier exporté.</p>' +
       '<p style="margin-top:8px"><button class="btn small" id="exportContent">⬇️ Exporter les contenus (JSON)</button> ' +
       '<button class="btn small ghost" id="clearContentBtn">🧹 Effacer les contenus ajoutés</button></p>' +
       '<label for="importArea">Import : collez ici le contenu JSON exporté</label>' +
@@ -2658,6 +2674,8 @@ function doPost(e) {
       a.href = URL.createObjectURL(blob);
       a.download = "contenu-pular-ajami.json";
       a.click();
+      /* Rappel automatique : on note la date de cette sauvegarde */
+      Store.set("lastExportAt", new Date().toISOString().slice(0, 16).replace("T", " "));
     });
     $("#importContent").addEventListener("click", () => {
       try {
