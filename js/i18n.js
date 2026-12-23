@@ -161,7 +161,7 @@ const I18N = (function () {
       "Paramètres": "Eltirde",
       "Lire": "Tarugol",
       "Écrire": "Winndugol",
-      "Quiz": "Naamnal",
+      "Quiz": "Lande",
       "Cours": "Jaŋde",
       "Installer": "Aafde",
       "séances terminées": "janngirɗe timmuɗe",
