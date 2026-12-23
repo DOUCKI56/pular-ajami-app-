@@ -688,7 +688,7 @@ DATA.fiches = {
       { aj: "ند", latin: "nd" }, { aj: "نب", latin: "mb" }, { aj: "نگ", latin: "ng" }, { aj: "نج", latin: "nj" }
     ] },
     { n: 7, title: "Lecture syllabique · a bref (Pocal) et aa long", lead: "Lis chaque syllabe à voix haute : la prononciation est écrite sous chaque lettre.", items: [
-      { latin: "a bref — Pocal", aj: "بِتَّلْ" },
+      { latin: "a bref — Pocal", aj: "پٝݖَّلْ" },
       { latin: "aa long — آ", aj: "بَا · فَا · سَا…" }
     ] },
     { n: 8, title: "Lecture syllabique · i bref (Pical) et ii long", items: [
