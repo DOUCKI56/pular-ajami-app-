@@ -2067,6 +2067,33 @@ function doPost(e) {
     persistContent(c);
   }
 
+  /* Liste des pages personnalisables (Administration → ✏️ Noms des pages) :
+     id = data-nav du menu, label = nom par défaut affiché. */
+  const PAGES_LIST = [
+    { id: "accueil", label: "🏠 Accueil" },
+    { id: "guide", label: "📖 Guide d'utilisation" },
+    { id: "lire", label: "📖 Lire — l'alphabet" },
+    { id: "fiches", label: "📘 Fiches pédagogiques" },
+    { id: "ecrire", label: "✍️ Écrire — atelier" },
+    { id: "parler", label: "🗣️ Parler — prononciation" },
+    { id: "reviser", label: "🎯 Réviser — quiz" },
+    { id: "cours", label: "🏫 Salle de cours" },
+    { id: "formateurs", label: "💬 Poser une question" },
+    { id: "devoirs", label: "📤 Déposer un devoir" },
+    { id: "documents", label: "📥 Documents (PDF)" },
+    { id: "bibliotheque", label: "📚 Bibliothèque" },
+    { id: "dictionnaire", label: "📖 Dictionnaire" },
+    { id: "coran", label: "📕 Coran" },
+    { id: "mediatheque", label: "🎬 Médiathèque" },
+    { id: "forum", label: "🌍 Forum Fulɓe" },
+    { id: "kumpite", label: "📰 Infos peuls (Kumpite)" },
+    { id: "qrcode", label: "📱 Partager (QR)" },
+    { id: "apropos", label: "ℹ️ À propos" },
+    { id: "clavier", label: "⌨️ Clavier ajami" },
+    { id: "admin", label: "🔐 Administration" },
+    { id: "parametres", label: "⚙️ Paramètres" }
+  ];
+
   routes.admin = function () {
     const c = Store.content();
     const a = Store.auth();
@@ -2154,6 +2181,22 @@ function doPost(e) {
                 '<button class="btn small danger" data-del-code="' + esc(e.code) + '" style="float:right">🗑️</button></div>').join("")
             : '<p class="muted">Aucun code enseignant généré.</p>') +
           '</div>'
+        : '') +
+
+      (isAdmin
+        ? '<h2>✏️ Noms des pages</h2>' +
+          '<div class="card"><h3>✏️ Modifier les noms des pages (menu)</h3>' +
+          '<p class="muted">Changez le nom affiché de chaque page du menu et de la barre du bas. Laissez vide pour garder le nom actuel. « Nom latin » s\'affiche en français, pular latin et anglais · « Nom ajami » s\'affiche en pular ajami et arabe. Les noms sont enregistrés sur cet appareil et partagés avec la Salle de cours connectée.</p>' +
+          PAGES_LIST.map((pg) => {
+            const cu = (c.pageNames || {})[pg.id] || {};
+            return '<div style="margin:10px 0;padding-bottom:8px;border-bottom:1px solid #eee"><strong>' + esc(pg.label) + '</strong>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">' +
+              '<input type="text" id="pn-latin-' + pg.id + '" placeholder="Nom latin" value="' + esc(cu.latin || "") + '" style="flex:1;min-width:140px">' +
+              '<input type="text" id="pn-ajami-' + pg.id + '" lang="ar" dir="rtl" placeholder="الاسم بالأجَم" value="' + esc(cu.ajami || "") + '" style="flex:1;min-width:140px;text-align:right">' +
+              '</div></div>';
+          }).join("") +
+          '<p style="margin-top:10px"><button class="btn gold" id="savePageNames">💾 Enregistrer les noms</button> ' +
+          '<button class="btn small ghost" id="resetPageNames">↺ Restaurer les noms d\'origine</button></p></div>'
         : '') +
 
       '<h2>➕ Vocabulaire (' + D.vocabulary.length + ')</h2>' +
@@ -2293,6 +2336,35 @@ function doPost(e) {
           navigator.clipboard.writeText(txt).then(() => alert("Liste copiée ! Vous pouvez la coller dans un message."), () => prompt("Copiez la liste :", txt));
         } else prompt("Copiez la liste :", txt);
       });
+      /* ✏️ NOMS DES PAGES : enregistrer / restaurer les noms personnalisés du menu */
+      if ($("#savePageNames")) {
+        $("#savePageNames").addEventListener("click", () => {
+          const c2 = Store.content();
+          c2.pageNames = c2.pageNames || {};
+          $$("input[id^='pn-latin-']").forEach((inp) => {
+            const id = inp.id.replace("pn-latin-", "");
+            const ajInp = $("#pn-ajami-" + id);
+            const lat = (inp.value || "").trim();
+            const ajv = ajInp ? (ajInp.value || "").trim() : "";
+            if (!lat && !ajv) delete c2.pageNames[id];
+            else c2.pageNames[id] = { latin: lat, ajami: ajv };
+          });
+          Store.saveContent(c2);
+          if (typeof I18N !== "undefined" && I18N.applyChrome) I18N.applyChrome();
+          if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["content"]);
+          alert("Noms des pages enregistrés ! Le menu est mis à jour immédiatement. Connectez l'App à la Salle de cours pour les partager sur les autres appareils.");
+          nav();
+        });
+        $("#resetPageNames").addEventListener("click", () => {
+          if (!confirm("Restaurer les noms d'origine de toutes les pages ?")) return;
+          const c2 = Store.content();
+          c2.pageNames = {};
+          Store.saveContent(c2);
+          if (typeof I18N !== "undefined" && I18N.applyChrome) I18N.applyChrome();
+          if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["content"]);
+          nav();
+        });
+      }
       $$('[data-del-code]').forEach((b) =>
         b.addEventListener("click", () => {
           if (!confirm("Révoquer ce code enseignant ?")) return;

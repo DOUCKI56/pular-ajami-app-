@@ -89,7 +89,7 @@ const Store = (() => {
     const defaults = {
       vocabulary: [], sessions: [], homeworks: [], courses: [], corrections: {},
       deletedVocab: [], deletedSessions: [], deletedHomeworks: [], deletedNews: [],
-      news: [], audio: {}, dictFixes: {}
+      news: [], audio: {}, dictFixes: {}, pageNames: {}
     };
     const c = get("content", defaults);
     for (const k of Object.keys(defaults)) if (!(k in c)) c[k] = defaults[k];

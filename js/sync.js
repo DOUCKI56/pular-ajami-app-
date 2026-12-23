@@ -55,6 +55,10 @@ const Sync = (function () {
     const dfx = remote.dictFixes || {};
     if (!out.dictFixes) out.dictFixes = {};
     Object.keys(dfx).forEach((k) => { if (!out.dictFixes[k]) out.dictFixes[k] = dfx[k]; });
+    /* Noms des pages personnalisés (Administration) : union, priorité au local */
+    const pn = remote.pageNames || {};
+    if (!out.pageNames) out.pageNames = {};
+    Object.keys(pn).forEach((k) => { if (!out.pageNames[k]) out.pageNames[k] = pn[k]; });
     return out;
   }
 

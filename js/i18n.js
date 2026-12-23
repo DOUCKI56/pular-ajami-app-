@@ -324,15 +324,28 @@ const I18N = (function () {
       if (!root || !root.querySelectorAll) return;
       /* Réversible : chaque libellé mémorise son texte d'origine (français) dans
        * data-i18n-base ; on restaure l'original puis on applique la langue choisie. */
+      const pn = (typeof Store !== "undefined" && Store.content) ? (Store.content().pageNames || {}) : {};
       root.querySelectorAll("*").forEach((el) => {
         if (!el.dataset || el.children.length > 0) return;
         const t = el.textContent;
         if (!t || !t.trim()) return;
         if (!el.dataset.i18nBase) el.dataset.i18nBase = t.trim();
         const base = el.dataset.i18nBase;
-        const tr = d[base];
+        let tr = d[base];
+        let aj = (tr !== undefined && l === "ff");
+        /* Noms des pages personnalisés (Administration → ✏️ Noms des pages) :
+           identifiés par l'attribut data-nav du lien parent. Nom latin = fr/fl/en,
+           nom ajami = pular ajami (ff) et arabe (ar). Vide = nom par défaut. */
+        const navEl = el.closest ? el.closest("[data-nav]") : null;
+        const nid = navEl && navEl.dataset ? navEl.dataset.nav : null;
+        if (nid && pn[nid]) {
+          const cu = pn[nid];
+          if (l === "ar" || l === "ff") {
+            if (cu.ajami) { tr = cu.ajami; aj = true; }
+            else if (cu.latin) { tr = cu.latin; aj = false; }
+          } else if (cu.latin) { tr = cu.latin; aj = false; }
+        }
         el.textContent = (tr !== undefined) ? tr : base;
-        const aj = (tr !== undefined && l === "ff");
         if (el.classList && el.classList.toggle) el.classList.toggle("ajami", aj);
         if (aj) { if (el.setAttribute) el.setAttribute("lang", "ar"); }
         else if (el.removeAttribute) el.removeAttribute("lang");
@@ -341,6 +354,17 @@ const I18N = (function () {
   }
 
   function viewTitle(view) {
+    /* Nom personnalisé (Administration) prioritaire sur la traduction intégrée */
+    if (typeof Store !== "undefined" && Store.content) {
+      const cu = (Store.content().pageNames || {})[view];
+      if (cu) {
+        const l2 = lang();
+        if (l2 === "ar" || l2 === "ff") {
+          if (cu.ajami) return cu.ajami;
+          if (cu.latin) return cu.latin;
+        } else if (cu.latin) return cu.latin;
+      }
+    }
     const d = VIEWS[lang()];
     return (d && d[view]) || view;
   }
