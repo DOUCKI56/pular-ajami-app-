@@ -696,7 +696,7 @@ DATA.fiches = {
       { latin: "ii long — إِ", aj: "لِي · سِي…" }
     ] },
     { n: 9, title: "Lecture syllabique · o bref (Toral) et oo long", items: [
-      { latin: "o bref — Toral", aj: "تَرُلْ" },
+      { latin: "o bref — Toral", aj: "تٝرَلْ" },
       { latin: "oo long — أُو", aj: "تُو · كُو…" }
     ] },
     { n: 10, title: "Lecture syllabique · u bref (Tural) et uu long", items: [
