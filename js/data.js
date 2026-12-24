@@ -650,7 +650,7 @@ DATA.fiches = {
       { aj: "ࣹ", latin: "e — signe e pulaar" }
     ] },
     { n: 2, title: "Consonnes spécifiques · Karattoaaji kerfiniidi · implosives", lead: "Les lettres propres au pulaar :", items: [
-      { aj: "ط", latin: "d implosif" },
+      { aj: "ط", latin: "ɗ" },
       { aj: "پ", latin: "p" },
       { aj: "ࢠ", latin: "ɓ" },
       { aj: "ݖ", latin: "c implosif" },
