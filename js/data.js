@@ -205,6 +205,11 @@ DATA.vocabulary = [
   { aj: "سٝودُ", latin: "suudu", fr: "la maison 🏡", cat: "Base" },
   { aj: "لࣹيمُنّࣹ", latin: "leemunne", fr: "l'orange 🍊", cat: "Nature" },
   { aj: "كَݖُّ", latin: "kaccu", fr: "le citron 🍋", cat: "Nature" },
+  { aj: "أَوْرَ", latin: "awra", fr: "le sexe (awra)", cat: "Corps" },
+  { aj: "گٝرْگٝ", latin: "gorko", fr: "l'homme 👤", cat: "Famille" },
+  { aj: "دࣹࢠّٝ", latin: "debbo", fr: "la femme 👩", cat: "Famille" },
+  { aj: "مَوْطٝ", latin: "mawḍo", fr: "le vieux", cat: "Famille" },
+  { aj: "سُكَ", latin: "suka", fr: "le jeune", cat: "Famille" },,
   { aj: "كٝسࣹ", latin: "kose", fr: "le porc 🐷", cat: "Nature" },
 ];
 
