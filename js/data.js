@@ -642,12 +642,12 @@ DATA.fiches = {
   motto: "وِنْندࣹنْ جَنْنگࣹنْ بِنْندِ پُلَرْ فِنَاتَوَا",
   notice: "Support complémentaire conçu par Baba Ibrahim Barry (Ayouba Barry), concepteur du clavier CaramBolfubhe. Conventions alignées sur le manuel de référence validé (alphabet harmonisé de Bamako, 1987) ; en cas de doute, le manuel validé fait foi.",
   list: [
-    { n: 1, title: "Les voyelles · Masiŋe · Harakat", lead: "Cinq voyelles, chacune se pose sur une lettre-support (ici ب) :", items: [
-      { aj: "ـَ", latin: "a — fatha" },
-      { aj: "ـِ", latin: "i — kasra" },
-      { aj: "ـُ", latin: "u — damma" },
-      { aj: "ٝ", latin: "o — toral (damma droite)" },
-      { aj: "ࣹ", latin: "e — signe e pulaar" }
+    { n: 1, title: "Les voyelles · Masiŋe · Harakat", lead: "Cinq voyelles, chacune se pose sur une lettre-support (ici ب). Le nom pular de chaque voyelle est écrit en ajami harmonisé dessous :", items: [
+      { aj: "ـَ", latin: "a — fatha", note: "پٝݖَّلْ · Pocal" },
+      { aj: "ـِ", latin: "i — kasra", note: "پِݖَّلْ · Pical" },
+      { aj: "ـُ", latin: "u — damma", note: "تُرَلْ · Tural" },
+      { aj: "ٝ", latin: "o — toral (damma droite)", note: "تٝرَلْ · Toral" },
+      { aj: "ࣹ", latin: "e — signe e pulaar", note: "تࣹرَلْ · Teral" }
     ] },
     { n: 2, title: "Consonnes spécifiques · Karattoaaji kerfiniidi · implosives", lead: "Les lettres propres au pulaar :", items: [
       { aj: "ط", latin: "ɗ" },
