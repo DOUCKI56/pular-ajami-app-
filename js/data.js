@@ -667,7 +667,7 @@ DATA.fiches = {
       { aj: "ر", latin: "r" }, { aj: "و", latin: "w" }, { aj: "ق", latin: "q" }, { aj: "ك", latin: "k" },
       { aj: "ل", latin: "l" }, { aj: "ه", latin: "h" }, { aj: "گ", latin: "g" }, { aj: "ف", latin: "f" },
       { aj: "س", latin: "s" }, { aj: "م", latin: "m" }, { aj: "ن", latin: "n" }, { aj: "ي", latin: "y" },
-      { aj: "ع", latin: "ŋ" }
+      { aj: "ݝ", latin: "ŋ" }
     ] },
     { n: 5, title: "Mots repères · Mots exemples d'illustration", lead: "Un mot pour retenir chaque son :", items: [
       { latin: "🧒 Enfant" },
@@ -678,12 +678,12 @@ DATA.fiches = {
       { latin: "🗣️ Pulaar" }
     ] },
     { n: 6, title: "L'alphabet · Abajada Pulaar · أَبْجَدَ پُلَّر", lead: "25 lettres et 4 consonnes prénasalisées. Lis chaque lettre, son nom latin est écrit dessous.", items: [
-      { aj: "ا", latin: "a" }, { aj: "ج", latin: "y" }, { aj: "پ", latin: "p" }, { aj: "ي", latin: "y" },
+      { aj: "ا", latin: "a" }, { aj: "ڃ", latin: "Ƴ" }, { aj: "پ", latin: "p" }, { aj: "ي", latin: "y" },
       { aj: "ت", latin: "t" }, { aj: "ر", latin: "r" }, { aj: "و", latin: "w" }, { aj: "ق", latin: "q" },
-      { aj: "ل", latin: "l" }, { aj: "ك", latin: "k" }, { aj: "ج", latin: "y" }, { aj: "ه", latin: "h" },
+      { aj: "ل", latin: "l" }, { aj: "ك", latin: "k" }, { aj: "ج", latin: "j" }, { aj: "ه", latin: "h" },
       { aj: "گ", latin: "g" }, { aj: "ف", latin: "f" }, { aj: "د", latin: "d" }, { aj: "س", latin: "s" },
-      { aj: "ط", latin: "đ" }, { aj: "ن", latin: "ñ" }, { aj: "م", latin: "m" }, { aj: "ن", latin: "n" },
-      { aj: "ب", latin: "b" }, { aj: "ࢠ", latin: "ɓ" }, { aj: "ݖ", latin: "c" }, { aj: "ع", latin: "ŋ" },
+      { aj: "ط", latin: "đ" }, { aj: "ݧ", latin: "ñ" }, { aj: "م", latin: "m" }, { aj: "ن", latin: "n" },
+      { aj: "ب", latin: "b" }, { aj: "ࢠ", latin: "ɓ" }, { aj: "ݖ", latin: "c" }, { aj: "ݝ", latin: "ŋ" },
       { aj: "ء", latin: "’" },
       { aj: "ند", latin: "nd" }, { aj: "نب", latin: "mb" }, { aj: "نگ", latin: "ng" }, { aj: "نج", latin: "nj" }
     ] },
