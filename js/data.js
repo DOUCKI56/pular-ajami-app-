@@ -670,9 +670,9 @@ DATA.fiches = {
       { aj: "ݝ", latin: "ŋ" }
     ] },
     { n: 5, title: "Mots repères · Mots exemples d'illustration", lead: "Un mot pour retenir chaque son :", items: [
-      { latin: "🧒 Enfant" },
+{ latin: "🧒 Enfant", aj: "پَيْكُنْ", note: "ou ݖُكَلࣹلْ" },
       { latin: "👅 Langue", aj: "طࣹنْنگَلْ" },
-      { latin: "🍲 Repas" },
+{ latin: "🍲 Repas", aj: "ݧَامࣹيࣹي" },
       { latin: "🐐 Chèvre", aj: "نبࣹيوَ" },
       { latin: "💧 Eau", aj: "ندِيَمْ" },
       { latin: "🗣️ Pulaar" }
