@@ -962,6 +962,13 @@
       '<p style="margin:8px 0"><a class="btn small" href="docs/Coran_pular_ajami_complet_6236_versets.xlsx" download>📗 Coran pular ajami complet — 114 sourates, 6 236 آيَة</a></p>' +
       '<p style="margin:8px 0"><a class="btn small" href="docs/Coran_Juz_Amma_Malal_Barry.xlsx" download>📕 Juz Amma — Cheikh Malal Barry (sourates 78-114)</a></p>' +
       '<p class="muted" style="margin:4px 0;font-size:0.9em">💡 Sur téléphone : le fichier se télécharge dans le dossier Téléchargements — ouvrez-le avec Excel, WPS Office ou Google Sheets.</p></div>' +
+      '<div class="card">' +
+      '<h3>📕 Coran complet en un seul fichier (PDF · Word · HTML)</h3>' +
+      '<p class="muted" style="margin:4px 0">Les 114 sourates compilées (642 pages) : chaque verset arabe est suivi de sa traduction ajami, avec le même numéro pour le verset et sa traduction.</p>' +
+      '<p style="margin:8px 0"><a class="btn small" href="docs/Coran_pular_ajami_complet_6236_versets.pdf" download>📄 PDF — 642 pages, prêt à imprimer (12 Mo)</a></p>' +
+      '<p style="margin:8px 0"><a class="btn small" href="docs/Coran_pular_ajami_complet_6236_versets.docx" download>📝 Word — modifiable</a></p>' +
+      '<p style="margin:8px 0"><a class="btn small" href="docs/Coran_pular_ajami_complet_6236_versets.html" download>🌐 HTML — marche partout, même sans internet</a></p>' +
+      '<p class="muted" style="margin:4px 0;font-size:0.9em">💡 Le HTML est idéal à partager par WhatsApp : la police est déjà intégrée, rien à installer.</p></div>' +
       '<p class="muted">📖 Ces séances restent également disponibles dans 🏫 Salle de cours (niveau Avancé) — publications antérieures conservées.</p>' +
       list.map((s) => {
         const st = prog[s.id];
