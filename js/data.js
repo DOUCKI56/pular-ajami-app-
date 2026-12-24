@@ -227,7 +227,18 @@ DATA.practice = [
   { aj: "تَالِبَاجٝ", latin: "Taalibaaju", fr: "l'élève" },
   { aj: "جَاࢠٝندِرَلْ", latin: "Jaɓondiral", fr: "l'harmonisation" },
   { aj: "لَنْندَلْ", latin: "landandol", fr: "questionner (règle 9 bis : نْ + ند)" },
-  { aj: "گٝلَّلْ", latin: "Gollal", fr: "le travail" }
+  { aj: "گٝلَّلْ", latin: "Gollal", fr: "le travail" },
+  { aj: "پَيْكُنْ", latin: "Paykun", fr: "l’enfant (fiche 5)" },
+  { aj: "ݖُكَلࣹلْ", latin: "Cukalel", fr: "l’enfant — variante (fiche 5)" },
+  { aj: "ݧَامࣹيࣹي", latin: "Naameyey", fr: "le repas (fiche 5)" },
+  { aj: "پُلَاْ", latin: "Pulaar", fr: "la langue peul (fiche 5)" },
+  { aj: "پٝݖَّلْ", latin: "Poccal", fr: "mot exemple « a bref » (fiche 7)" },
+  { aj: "پِݖَّلْ", latin: "Pical", fr: "mot exemple « i bref » (fiche 8)" },
+  { aj: "تٝرَلْ", latin: "Toral", fr: "mot exemple « o bref » (fiche 9)" },
+  { aj: "تُرَلْ", latin: "Tural", fr: "mot exemple « u bref » (fiche 10)" },
+  { aj: "تࣹرَلْ", latin: "Teral", fr: "mot exemple « e bref » (fiche 11)" },
+  { aj: "كٝوَل", latin: "Kowal", fr: "syllabe ouverte (fiche 12)" },
+  { aj: "ݖِدَّلْ", latin: "Ciddal", fr: "consonne doublée (fiche 12)" }
 ];
 
 DATA.sessions = [
