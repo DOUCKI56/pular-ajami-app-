@@ -309,7 +309,8 @@ table.simple th { background: var(--green-light); }
 .test-warning { background: #fff3cd; color: #6b4b00; border: 1px solid #e6c96a; border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; font-size: 0.92rem; font-weight: 600; text-align: center; line-height: 1.5; }
 .test-warning strong { font-weight: 800; }
 .slogan-ticker span { display: inline-block; padding-left: 100%; animation: sloganScroll 26s linear infinite; }
-@keyframes sloganScroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+/* Défilement de GAUCHE vers DROITE : le début de la phrase ajami (bord droit) apparaît en premier */
+@keyframes sloganScroll { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .slogan-ticker span { animation: none; padding-left: 0; } .slogan-ticker { text-align: center; } }
 
 /* AJOUT IMAGES VOCABULAIRE */
