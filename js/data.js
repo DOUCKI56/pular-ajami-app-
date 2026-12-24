@@ -234,7 +234,7 @@ DATA.practice = [
   { aj: "گٝلَّلْ", latin: "Gollal", fr: "le travail" },
   { aj: "پَيْكُنْ", latin: "Paykun", fr: "l’enfant (fiche 5)" },
   { aj: "ݖُكَلࣹلْ", latin: "Cukalel", fr: "l’enfant — variante (fiche 5)" },
-  { aj: "ݧَامࣹيࣹي", latin: "Naameyey", fr: "le repas (fiche 5)" },
+  { aj: "ݧَامࣹتࣹي", latin: "Naameyey", fr: "le repas (fiche 5)" },
   { aj: "پُلَاْ", latin: "Pulaar", fr: "la langue peul (fiche 5)" },
   { aj: "پٝݖَّلْ", latin: "Poccal", fr: "mot exemple « a bref » (fiche 7)" },
   { aj: "پِݖَّلْ", latin: "Pical", fr: "mot exemple « i bref » (fiche 8)" },
@@ -687,7 +687,7 @@ DATA.fiches = {
     { n: 5, title: "Mots repères · Mots exemples d'illustration", lead: "Un mot pour retenir chaque son :", items: [
 { latin: "🧒 Enfant", aj: "پَيْكُنْ", note: "ou ݖُكَلࣹلْ" },
       { latin: "👅 Langue", aj: "طࣹنْنگَلْ" },
-{ latin: "🍲 Repas", aj: "ݧَامࣹيࣹي" },
+{ latin: "🍲 Repas", aj: "ݧَامࣹتࣹي" },
       { latin: "🐐 Chèvre", aj: "نبࣹيوَ" },
       { latin: "💧 Eau", aj: "ندِيَمْ" },
 { latin: "🗣️ Pulaar", aj: "پُلَاْ", note: "پُلَرْ · پُلَلْ · فُلَ — toutes ces formes signifient la langue peul" },
