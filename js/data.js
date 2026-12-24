@@ -711,10 +711,11 @@ DATA.fiches = {
       { aj: "ْ", latin: "Sukun (كٝوَل)", note: "ferme la syllabe — consonne sans voyelle" },
       { aj: "ّ", latin: "Shadda (ݖِدَّلْ)", note: "double la consonne — ex. cca, yya, ppa" }
     ] },
-    { n: 13, title: "Le tanwiin · تَنوِين", lead: "Le tanwiin double la voyelle finale d'un mot arabe. Il se pose sur les lettres propres à l'arabe (ث، ح، خ، ذ، ز، ش، ص، ض، ظ، ع، غ) :", items: [
-      { aj: "ً", latin: "Fathatan", note: "an" },
-      { aj: "ٍ", latin: "Kasratan", note: "in" },
-      { aj: "ٌ", latin: "Dammatan", note: "un" }
+    { n: 13, title: "Le tanwiin · تَنوِين", lead: "Le tanwiin double la voyelle finale d'un mot arabe. Il se pose sur les lettres exclusivement arabes — lis chaque lettre, son nom est écrit dessous :", items: [
+      { aj: "ث", latin: "th" }, { aj: "ح", latin: "h expiré" }, { aj: "خ", latin: "kh" }, { aj: "ذ", latin: "dh" },
+      { aj: "ز", latin: "z" }, { aj: "ش", latin: "ch" }, { aj: "ص", latin: "s emphatique" }, { aj: "ض", latin: "d emphatique" },
+      { aj: "ظ", latin: "z emphatique" }, { aj: "ع", latin: "ayn" }, { aj: "غ", latin: "gh" }, { aj: "ـً", latin: "Fathatan — an" },
+      { aj: "ـٍ", latin: "Kasratan — in" }, { aj: "ـٌ", latin: "Dammatan — un" }
     ] },
     { n: 14, title: "Formes des lettres", lead: "Isolée · début · milieu · fin : une lettre change de forme selon sa place dans le mot.", items: [
       { latin: "Les lettres ا · د · ر · و ne se lient pas à la suivante." }
