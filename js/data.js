@@ -675,7 +675,7 @@ DATA.fiches = {
 { latin: "🍲 Repas", aj: "ݧَامࣹيࣹي" },
       { latin: "🐐 Chèvre", aj: "نبࣹيوَ" },
       { latin: "💧 Eau", aj: "ندِيَمْ" },
-{ latin: "🗣️ Pulaar", aj: "پُلَاْ", note: "پُلَرْ · پُلَلْ · فُلَ — toutes ces formes signifient la langue peul" },
+{ latin: "🗣️ Pulaar", aj: "پُلَاْ" },
     ] },
     { n: 6, title: "L'alphabet · Abajada Pulaar · أَبْجَدَ پُلَّر", lead: "25 lettres et 4 consonnes prénasalisées. Lis chaque lettre, son nom latin est écrit dessous.", items: [
       { aj: "ا", latin: "a" }, { aj: "ڃ", latin: "Ƴ" }, { aj: "پ", latin: "p" }, { aj: "ي", latin: "y" },
