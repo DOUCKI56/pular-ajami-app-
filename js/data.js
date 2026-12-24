@@ -194,7 +194,18 @@ DATA.vocabulary = [
   { aj: "نبٝدِّ", latin: "mboddi", fr: "le serpent", cat: "Nature", img: "img/mboddi.jpg" },
   { aj: "سٝودُ جَنْنبَتَ", latin: "suudu jambata", fr: "le coquillage (la « belle maison »)", cat: "Nature", img: "img/suudu-jambata.jpg" },
   { aj: "سٝنْندُ", latin: "sonndu", fr: "la colombe", cat: "Nature", img: "img/sonndu.jpg" },
-  { aj: "نبِكَّ", latin: "mbikka", fr: "le dernier (celui qui n'a pas gagné)", cat: "Base" }
+  { aj: "نبِكَّ", latin: "mbikka", fr: "le dernier (celui qui n'a pas gagné)", cat: "Base" },
+  { aj: "لࣹگَّلْ", latin: "leggel", fr: "l'arbre 🌲", cat: "Nature" },
+  { aj: "مٝلّٝوطࣹ ندِيَمْ", latin: "mulluḍe ndiyam", fr: "les vagues 🌊", cat: "Nature" },
+  { aj: "نَانگࣹ", latin: "naange", fr: "le soleil ☀️", cat: "Nature" },
+  { aj: "لࣹوْرُ", latin: "leuru", fr: "la lune 🌙", cat: "Nature" },
+  { aj: "دُولࣹرࣹ", latin: "duuleere", fr: "le nuage ☁️", cat: "Nature" },
+  { aj: "لَࢠِ", latin: "laẓi", fr: "le couteau 🔪", cat: "Vie quotidienne" },
+  { aj: "سِنْنِبِنْرࣹ", latin: "sinnbinre", fr: "l'aigle 🦅", cat: "Nature" },
+  { aj: "سٝودُ", latin: "suudu", fr: "la maison 🏡", cat: "Base" },
+  { aj: "لࣹيمُنّࣹ", latin: "lemunne", fr: "l'orange 🍊", cat: "Nature" },
+  { aj: "كَݖُّ", latin: "keccu", fr: "le citron 🍋", cat: "Nature" },
+  { aj: "كٝسࣹ", latin: "kose", fr: "le porc 🐷", cat: "Nature" },
 ];
 
 /* ============ 6. NOMBRES ============ */
