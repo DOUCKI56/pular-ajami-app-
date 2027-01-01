@@ -141,8 +141,7 @@ DATA.vocabulary = [
   { aj: "جَمْ تَنْ", latin: "jam tan", fr: "ça va, paix seulement", cat: "Salutations" },
   { aj: "بَابَ", latin: "baaba", fr: "le père", cat: "Famille" },
   { aj: "ندِيَمْ", latin: "ndiyam", fr: "l'eau", cat: "Nature" },
-  { aj: "نبࣹيوَ", latin: "mbeewa", fr: "la chèvre", cat: "Nature" },
-  { aj: "نگَارِ", latin: "ngaari", fr: "la vache", cat: "Nature" },
+    { aj: "نگَارِ", latin: "ngaari", fr: "la vache", cat: "Nature" },
   { aj: "ݖُلِّ", latin: "colli", fr: "les oiseaux", cat: "Nature" },
   { aj: "فِلّ", latin: "fello", fr: "la montagne", cat: "Nature" },
   { aj: "نَامُ", latin: "naamu", fr: "le riz", cat: "Vie quotidienne" },
@@ -209,7 +208,7 @@ DATA.vocabulary = [
   { aj: "گٝرْگٝ", latin: "gorko", fr: "l'homme 👤", cat: "Famille" },
   { aj: "دࣹࢠّٝ", latin: "debbo", fr: "la femme 👩", cat: "Famille" },
   { aj: "مَوْطٝ", latin: "mawḍo", fr: "le vieux", cat: "Famille" },
-  { aj: "سُكَ", latin: "suka", fr: "le jeune", cat: "Famille" },,
+  { aj: "سُكَ", latin: "suka", fr: "le jeune", cat: "Famille" },
   { aj: "كٝسࣹ", latin: "kose", fr: "le porc 🐷", cat: "Nature" },
 ];
 
@@ -683,7 +682,7 @@ DATA.fiches = {
       { aj: "ط", latin: "ɗ" },
       { aj: "پ", latin: "p" },
       { aj: "ࢠ", latin: "ɓ" },
-      { aj: "ݖ", latin: "c implosif" },
+      { aj: "ݖ", latin: "c" },
       { aj: "ݝ", latin: "ŋ" }
     ] },
     { n: 3, title: "Consonnes prénasalisées · Pentude", lead: "Deux lettres, un seul son : on les écrit ensemble.", items: [
@@ -712,7 +711,7 @@ DATA.fiches = {
       { aj: "ت", latin: "t" }, { aj: "ر", latin: "r" }, { aj: "و", latin: "w" }, { aj: "ق", latin: "q" },
       { aj: "ل", latin: "l" }, { aj: "ك", latin: "k" }, { aj: "ج", latin: "j" }, { aj: "ه", latin: "h" },
       { aj: "گ", latin: "g" }, { aj: "ف", latin: "f" }, { aj: "د", latin: "d" }, { aj: "س", latin: "s" },
-      { aj: "ط", latin: "đ" }, { aj: "ݧ", latin: "ñ" }, { aj: "م", latin: "m" }, { aj: "ن", latin: "n" },
+      { aj: "ط", latin: "ɗ" }, { aj: "ݧ", latin: "ñ" }, { aj: "م", latin: "m" }, { aj: "ن", latin: "n" },
       { aj: "ب", latin: "b" }, { aj: "ࢠ", latin: "ɓ" }, { aj: "ݖ", latin: "c" }, { aj: "ݝ", latin: "ŋ" },
       { aj: "ء", latin: "’" },
       { aj: "ند", latin: "nd" }, { aj: "نب", latin: "mb" }, { aj: "نگ", latin: "ng" }, { aj: "نج", latin: "nj" }
