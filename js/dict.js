@@ -1,4 +1,4 @@
-/* Dictionnaire pular → ajami (4 194 mots-entrées) — transcription automatique (BROUILLON).
+/* Dictionnaire pular → ajami (4 193 mots-entrées) — transcription automatique (BROUILLON).
    Source : dictionnaire pulaar (Raja SHAHED) — latin → caractères harmonisés (Bamako 1987).
    Format : [latin, ajami] ou [latin, ajami, définition de l'auteur]. À valider par la direction. */
 DATA.dictionnaire = [
@@ -2022,7 +2022,6 @@ DATA.dictionnaire = [
 ["innitugol", "إِنِّتُگٝلْ", "vt. dire le nom de qqn. Mi yiɗaa innitugol innde makko. Je n’ai pas envie de dire son nom."],
 ["Innu-Aadama", "إِنُّ أَادَمَ", "Source : Ar. Syn : neɗɗanke. Être humain."],
 ["innugol", "إِنُّگٝلْ", "Syn : wi’ugol, maakugol. 1 • dire qque chose à qqn.Ko honɗun innu-ɗaa? Que dis-tu ? 2 • nommer, désigner, appeler, attribuer le nom au nouveau-né, on dirait. Ko ɓuri heewude kon, boobo ko innetee Fuuta ko bimmbi subaka telen saa’i jeenayaɓo. Généralement, le nom est attribué au nouveau-né vers 9h du matin au Fouta. a innay."],
-["interj", "إِنْتࣹرْجْ"],
 ["iskin", "إِسْكِنْ", "FT eskey. interj. bravo ! (encouragement, admiration). iskin mooɗon sukaaɓe siinuɓe, holluɓe ngorgu! Bravo à vous jeunes audacieux qui avez fait preuve de tant de prouesse !"],
 ["ittanndema", "إِتَّنَّدࣹمَ", "n. Voir : iwde; gila."],
 ["ittere monee", "إِتّࣹرࣹ مٝنࣹي", "n. vengeance, revanche."],
