@@ -696,6 +696,7 @@
         return '<div class="card list-item"><h3 class="ajami" lang="ar" dir="rtl">' + aj(shown) +
           (fixed ? ' <span class="muted" style="font-size:.55em">✓</span>' : '') + '</h3>' +
           '<p><strong>' + esc(p[0]) + '</strong>' + (fixed ? ' <span class="muted">(corrigé par la direction)</span>' : '') + '</p>' +
+          (p[2] ? '<p class="muted" style="margin:.25em 0 0;font-size:.92em;line-height:1.45">' + esc(p[2]) + '</p>' : '') +
           '<button class="btn small gold" data-dspeak="' + esc(p[0]) + '">🔊 Écouter</button>' +
           (canEdit ? ' <button class="btn small" data-dictfix="' + esc(p[0]) + '">✏️ Modifier</button>' : '') +
           '</div>';
