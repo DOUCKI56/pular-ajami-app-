@@ -650,17 +650,21 @@
 
   /* ---------- Dictionnaire pular → ajami (BROUILLON à valider) ---------- */
   routes.dictionnaire = function () {
-    const n = (typeof DATA !== "undefined" && DATA.dictionnaire) ? DATA.dictionnaire.length : 0;
+    const dict = (typeof DATA !== "undefined" && DATA.dictionnaire) || [];
     const canEdit = Store.role() !== "learner"; /* réservé administrateurs et enseignants */
-    const nf = Object.keys(Store.content().dictFixes || {}).length;
+    const E = Store.content().dictEdits || {};
+    let n = dict.length;
+    Object.keys(E).forEach((k) => { if (E[k].del) n--; else if (k.indexOf("new:") === 0) n++; });
+    const nf = Object.keys(Store.content().dictFixes || {}).length + Object.keys(E).length;
     return (
-      '<h1>📖 <span class="ajami" lang="ar">سَگِّتٝرْدࣹ</span> <span class="muted">Dictionnaire pular → ajami</span></h1>' +
+      '<h1>📖 <span class="ajami" lang="ar">سَگِّتْرْدࣹ</span> <span class="muted">Dictionnaire pular → ajami</span></h1>' +
       '<p class="lead">' + n + ' mots-entrées transcrits en caractères harmonisés (norme de Bamako 1987). ' +
-      '<span class="muted">⚠️ Brouillon automatique — transcription en cours de validation par la direction. ' +
+      '<span class="muted">⚠️ Brouillon — transcription et définitions de l\'auteur (Raja SHAHED) en cours de validation par la direction. ' +
       'Le document imprimable complet est dans 📥 Documents.</span>' +
-      (canEdit ? '<span class="muted"> Vous pouvez ✏️ corriger chaque mot ci-dessous : vos corrections sont enregistrées et envoyées à la Salle de cours (visibles sur tous les appareils). Corrections validées : ' + nf + '.</span>' : '') +
+      (canEdit ? '<span class="muted"> Vous pouvez ✏️ modifier chaque mot ci-dessous (mot latin, écriture ajami et définition), ➕ ajouter de nouveaux mots et 🗑 supprimer des entrées : tout est enregistré et envoyé à la Salle de cours (visible sur tous les appareils). Modifications : ' + nf + '.</span>' : '') +
       '</p>' +
-      '<div class="card"><input type="search" id="dictSearch" placeholder="Rechercher un mot (latin ou ajami)…" style="width:100%" autocomplete="off">' +
+      '<div class="card"><input type="search" id="dictSearch" placeholder="Rechercher un mot (latin, ajami ou définition)…" style="width:100%" autocomplete="off">' +
+      (canEdit ? '<button id="dictAdd" class="btn small" style="margin-top:8px">➕ Ajouter un mot</button>' : '') +
       '<p class="muted" id="dictCount" style="margin-bottom:0"></p></div>' +
       '<div id="dictResults"></div>'
     );
@@ -668,56 +672,103 @@
 
   binders.dictionnaire = function () {
     const inp = $("#dictSearch"), res = $("#dictResults"), cnt = $("#dictCount");
+    let editing = null; /* clé d'origine de l'entrée en cours de modification, ou "NEW" */
+    function eff(dict) {
+      /* Fusionne : dictionnaire de base + anciennes corrections (dictFixes, ajami seul)
+         + éditions complètes (dictEdits : latin, ajami, définition, suppression, ajouts). */
+      const E = Store.content().dictEdits || {}, fixes = Store.content().dictFixes || {}, out = [];
+      for (const p0 of dict) {
+        const e = E[p0[0]];
+        if (e && e.del) continue;
+        if (e) out.push([e.latin || p0[0], (e.aj != null && e.aj !== "") ? e.aj : (fixes[p0[0]] || p0[1] || ""), (e.def != null) ? e.def : (p0[2] || ""), p0[0]]);
+        else out.push([p0[0], fixes[p0[0]] || p0[1] || "", p0[2] || "", p0[0]]);
+      }
+      Object.keys(E).forEach((k) => {
+        if (k.indexOf("new:") === 0 && !E[k].del) out.push([E[k].latin || "(sans nom)", E[k].aj || "", E[k].def || "", k]);
+      });
+      return out;
+    }
     function render() {
       const q = (inp.value || "").trim().toLowerCase();
       const dict = (typeof DATA !== "undefined" && DATA.dictionnaire) || [];
       const canEdit = Store.role() !== "learner"; /* réservé administrateurs et enseignants */
-      const fixes = Store.content().dictFixes || {};
+      const all = eff(dict);
+      let form = "";
+      if (editing) {
+        const isNew = editing === "NEW";
+        let cur = ["", "", ""];
+        if (!isNew) { const hit = all.find((p) => p[3] === editing); if (hit) cur = [hit[0], hit[1], hit[2]]; }
+        form = '<div class="card" style="border:2px solid #1b5e20">' +
+          '<h3>' + (isNew ? '➕ Nouveau mot' : '✏️ Modifier « ' + esc(editing) + ' »') + '</h3>' +
+          '<p><label class="muted">Mot (latin)<br><input id="dEdLatin" style="width:100%" value="' + esc(cur[0]) + '"></label></p>' +
+          '<p><label class="muted">Écriture ajami<br><input id="dEdAj" dir="rtl" lang="ar" style="width:100%" value="' + esc(cur[1]) + '"></label></p>' +
+          '<p><label class="muted">Définition (français, synonymes, exemples…)<br><textarea id="dEdDef" rows="4" style="width:100%">' + esc(cur[2]) + '</textarea></label></p>' +
+          '<button class="btn small gold" data-dsave="1">💾 Enregistrer</button> ' +
+          '<button class="btn small" data-dcancel="1">Annuler</button>' +
+          (!isNew ? ' <button class="btn small" data-ddel="1" style="color:#b71c1c">🗑 Supprimer cette entrée</button>' : '') +
+          '</div>';
+      }
       if (!q) {
-        res.innerHTML = '<p class="muted">Tapez au moins une lettre pour afficher les mots — en latin (exemple : ndiyam, nagge) ou en ajami ( exemple : نگَارِ).</p>';
-        cnt.textContent = "";
+        res.innerHTML = form + '<p class="muted">Tapez au moins une lettre pour afficher les mots — en latin (exemple : ndiyam, nagge), en ajami (exemple : نگَارِ) ou dans la définition.</p>';
+        cnt.textContent = all.length + " entrées au total.";
+        bindButtons();
         return;
       }
       const isAr = /[\u0600-\u08FF]/.test(q);
       const hits = [];
-      for (const p of dict) {
-        const fixed = fixes[p[0]] || "";
+      for (const p of all) {
         const ok = isAr
-          ? (String(p[1] || "").indexOf(q) !== -1 || (fixed && String(fixed).indexOf(q) !== -1))
-          : String(p[0] || "").toLowerCase().indexOf(q) !== -1;
+          ? (String(p[1] || "").indexOf(q) !== -1)
+          : (String(p[0] || "").toLowerCase().indexOf(q) !== -1 || String(p[2] || "").toLowerCase().indexOf(q) !== -1);
         if (ok) { hits.push(p); if (hits.length >= 200) break; }
       }
       cnt.textContent = hits.length >= 200
         ? "200 premiers résultats affichés — précisez la recherche."
         : hits.length + " résultat(s) trouvé(s).";
-      res.innerHTML = hits.map((p) => {
-        const fixed = fixes[p[0]] || "";
-        const shown = fixed || p[1] || "";
-        return '<div class="card list-item"><h3 class="ajami" lang="ar" dir="rtl">' + aj(shown) +
-          (fixed ? ' <span class="muted" style="font-size:.55em">✓</span>' : '') + '</h3>' +
-          '<p><strong>' + esc(p[0]) + '</strong>' + (fixed ? ' <span class="muted">(corrigé par la direction)</span>' : '') + '</p>' +
+      res.innerHTML = form + hits.map((p) => {
+        const isNewEntry = String(p[3]).indexOf("new:") === 0;
+        return '<div class="card list-item"><h3 class="ajami" lang="ar" dir="rtl">' + aj(p[1] || "") + '</h3>' +
+          '<p><strong>' + esc(p[0]) + '</strong>' + (isNewEntry ? ' <span class="muted">(ajouté)</span>' : '') + '</p>' +
           (p[2] ? '<p class="muted" style="margin:.25em 0 0;font-size:.92em;line-height:1.45">' + esc(p[2]) + '</p>' : '') +
           '<button class="btn small gold" data-dspeak="' + esc(p[0]) + '">🔊 Écouter</button>' +
-          (canEdit ? ' <button class="btn small" data-dictfix="' + esc(p[0]) + '">✏️ Modifier</button>' : '') +
+          (canEdit ? ' <button class="btn small" data-dedit="' + esc(p[3]) + '">✏️ Modifier</button>' : '') +
           '</div>';
       }).join("");
+      bindButtons();
+    }
+    function bindButtons() {
+      const canEdit = Store.role() !== "learner";
       $$("[data-dspeak]").forEach((b) => b.addEventListener("click", () => speak(pularTTS(b.dataset.dspeak))));
-      if (canEdit) $$("[data-dictfix]").forEach((b) => b.addEventListener("click", () => {
-        const latin = b.dataset.dictfix;
-        const dictAll = (typeof DATA !== "undefined" && DATA.dictionnaire) || [];
-        const orig = (dictAll.find((p) => p[0] === latin) || [])[1] || "";
-        const cur = (Store.content().dictFixes || {})[latin] || orig;
-        const v = prompt("Corrigez l'ajami de « " + latin + " ».\nLaissez vide pour rétablir la forme automatique :", cur);
-        if (v === null) return;
-        const nv = v.trim();
+      if (!canEdit) return;
+      const add = $("#dictAdd");
+      if (add) add.addEventListener("click", () => { editing = "NEW"; render(); window.scrollTo(0, 0); });
+      $$("[data-dedit]").forEach((b) => b.addEventListener("click", () => { editing = b.dataset.dedit; render(); window.scrollTo(0, 0); }));
+      const sv = $("[data-dsave]");
+      if (sv) sv.addEventListener("click", () => {
+        const vLatin = ($("#dEdLatin").value || "").trim();
+        const vAj = ($("#dEdAj").value || "").trim();
+        const vDef = ($("#dEdDef").value || "").trim();
+        if (!vLatin && !vAj) { alert("Écrivez au moins le mot (latin) ou l'écriture ajami."); return; }
         const c = Store.content();
-        c.dictFixes = c.dictFixes || {};
-        if (!nv || nv === orig) delete c.dictFixes[latin];
-        else c.dictFixes[latin] = nv;
+        c.dictEdits = c.dictEdits || {};
+        if (editing === "NEW") c.dictEdits["new:" + Date.now()] = { latin: vLatin, aj: vAj, def: vDef };
+        else c.dictEdits[editing] = { latin: vLatin, aj: vAj, def: vDef };
         Store.saveContent(c);
         if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["content"]);
-        render();
-      }));
+        editing = null; render();
+      });
+      const cc = $("[data-dcancel]");
+      if (cc) cc.addEventListener("click", () => { editing = null; render(); });
+      const dd = $("[data-ddel]");
+      if (dd) dd.addEventListener("click", () => {
+        if (!confirm("Supprimer définitivement l'entrée « " + editing + " » du dictionnaire ?")) return;
+        const c = Store.content();
+        c.dictEdits = c.dictEdits || {};
+        c.dictEdits[editing] = { del: true };
+        Store.saveContent(c);
+        if (typeof Sync !== "undefined" && Sync.ready()) Sync.push(["content"]);
+        editing = null; render();
+      });
     }
     inp.addEventListener("input", render);
     render();

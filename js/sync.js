@@ -55,6 +55,10 @@ const Sync = (function () {
     const dfx = remote.dictFixes || {};
     if (!out.dictFixes) out.dictFixes = {};
     Object.keys(dfx).forEach((k) => { if (!out.dictFixes[k]) out.dictFixes[k] = dfx[k]; });
+    /* Éditions complètes du dictionnaire (latin, ajami, définition, ajouts, suppressions) : union, priorité au local */
+    const ded = remote.dictEdits || {};
+    if (!out.dictEdits) out.dictEdits = {};
+    Object.keys(ded).forEach((k) => { if (!out.dictEdits[k]) out.dictEdits[k] = ded[k]; });
     /* Noms des pages personnalisés (Administration) : union, priorité au local */
     const pn = remote.pageNames || {};
     if (!out.pageNames) out.pageNames = {};
