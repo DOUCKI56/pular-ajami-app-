@@ -199,7 +199,7 @@ DATA.vocabulary = [
   { aj: "نَانگࣹ", latin: "naange", fr: "le soleil ☀️", cat: "Nature" },
   { aj: "لࣹوْرُ", latin: "lewru", fr: "la lune 🌙", cat: "Nature" },
   { aj: "دُولࣹرࣹ", latin: "duulere", fr: "le nuage ☁️", cat: "Nature" },
-  { aj: "لَࢠِ", latin: "laẓi", fr: "le couteau 🔪", cat: "Vie quotidienne" },
+  { aj: "لَࢠِ", latin: "laɓi", fr: "le couteau 🔪", cat: "Vie quotidienne" },
   { aj: "سِنْنِبِنْرࣹ", latin: "sinmbinre", fr: "l'aigle 🦅", cat: "Nature" },
   { aj: "سٝودُ", latin: "suudu", fr: "la maison 🏡", cat: "Base" },
   { aj: "لࣹيمُنّࣹ", latin: "leemunne", fr: "l'orange 🍊", cat: "Nature" },
@@ -207,7 +207,7 @@ DATA.vocabulary = [
   { aj: "أَوْرَ", latin: "awra", fr: "le sexe (awra)", cat: "Corps" },
   { aj: "گٝرْگٝ", latin: "gorko", fr: "l'homme 👤", cat: "Famille" },
   { aj: "دࣹࢠّٝ", latin: "debbo", fr: "la femme 👩", cat: "Famille" },
-  { aj: "مَوْطٝ", latin: "mawḍo", fr: "le vieux", cat: "Famille" },
+  { aj: "مَوْطٝ", latin: "mawɗo", fr: "le vieux", cat: "Famille" },
   { aj: "سُكَ", latin: "suka", fr: "le jeune", cat: "Famille" },
   { aj: "كٝسࣹ", latin: "kose", fr: "le porc 🐷", cat: "Nature" },
 ];
