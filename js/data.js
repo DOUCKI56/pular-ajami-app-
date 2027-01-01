@@ -748,6 +748,19 @@ DATA.fiches = {
     ] },
     { n: 14, title: "Formes des lettres", lead: "Isolée · début · milieu · fin : une lettre change de forme selon sa place dans le mot.", items: [
       { latin: "Les lettres ا · د · ر · و ne se lient pas à la suivante." }
+    ] },
+    { n: 15, title: "أَبَجَدَ پُلَرْ", lead: "Tableau complet des 25 lettres et des 4 digraphes (ند نب نگ نج) avec les 10 séries de voyelles, fourni par la direction. Après chaque ligne : la légende des signes (مَسࣹطࣹنْ).", items: [
+      { aj: "ا ڃ پ ي ت ر و ق ل ك ج ه گ ف د س ط ݧ م ن ب ࢠ ݖ ݝ ء ند نب نگ نج   مَسࣹطࣹنْ : ّ ٝ ُ ِ َ ْ ࣹ", latin: "Les 25 lettres et les 4 digraphes — formes simples", note: "مَسࣹطࣹنْ = les marques (diacritiques) : chadda · toral · damma · kasra · fatha · soukoun · teral" },
+      { aj: "پٝݖَّلْ َ : اَ ڃَ پَ يَ تَ رَ وَ قَ لَ كَ جَ هَ گَ فَ دَ سَ طَ ݧَ مَ نَ بَ ࢠَ ݖَ ݝَ ءَ ندَ نبَ نگَ نجَ   مَسࣹطࣹنْ : ّ ٝ ُ ِ َ ْ ࣹ", latin: "Série 1 — son « a » bref (fatha)", note: "مَسࣹطࣹنْ = les marques (diacritiques) : chadda · toral · damma · kasra · fatha · soukoun · teral" },
+      { aj: "پٝوطُگٝلْ َ كٝ ا : أَىٰ ڃَا پَا يَا تَا رَا وَا قَا لَا كَا جَا هَا گَا فَا دَا سَا طَا ݧَا مَا نَا بَا ࢠَا ݖَا ݝَا ءَا ندَا نبَا نگَا نجَا   مَسࣹطࣹنْ : ّ ٝ ُ ِ َ ْ ࣹ", latin: "Série 2 — « aa » long (alif de prolongement)", note: "مَسࣹطࣹنْ = les marques (diacritiques) : chadda · toral · damma · kasra · fatha · soukoun · teral" },
+      { aj: "پِݖَّلْ ِ : إِ ڃِ پِ يِ تِ رِ وِ قِ لِ كِ جِ هِ گِ فِ دِ سِ طِ ݧِ مِ نِ بِ ࢠِ ݖِ ݝِ ءِ ندِ نبِ نگِ نجِ   مَسࣹطࣹنْ : ّ ٝ ُ ِ َ ْ ࣹ", latin: "Série 3 — son « i » bref (kasra)", note: "مَسࣹطࣹنْ = les marques (diacritiques) : chadda · toral · damma · kasra · fatha · soukoun · teral" },
+      { aj: "پٝوطُگٝلْ ِ كٝ ي ى : إِي ڃِي پِي يِي تِي رِي وِي قِي لِي كِي جِي هِي گِي فِي دِي سِي طِي ݧِي مِي نِي بِي ࢠِي ݖِي ݝِي ندِي نبِي نگِي نجِي إِي ءِي   مَسࣹطࣹنْ : ّ ٝ ُ ِ َ ْ ࣹ", latin: "Série 4 — « ii » long (ya de prolongement)", note: "مَسࣹطࣹنْ = les marques (diacritiques) : chadda · toral · damma · kasra · fatha · soukoun · teral" },
+      { aj: "تٝرَلْ ٝ : أٝ ڃٝ پٝ يٝ تٝ رٝ وٝ قٝ لٝ كٝ جٝ هٝ گٝ فٝ دٝ سٝ طٝ ݧٝ مٝ نٝ بٝ ࢠٝ ݖٝ ݝٝ ءٝ ندٝ نبٝ نگٝ نجٝ   مَسࣹطࣹنْ : ّ ٝ ُ ِ َ ْ ࣹ", latin: "Série 5 — son « o » bref (toral)", note: "مَسࣹطࣹنْ = les marques (diacritiques) : chadda · toral · damma · kasra · fatha · soukoun · teral" },
+      { aj: "پٝوطُگٝلْ ٝ كٝ و : أٝو ڃٝو پٝو يٝو تٝو رٝو وٝو قٝو لٝو كٝو جٝو هٝو گٝو فٝو دٝو سٝو طٝو ݧٝو مٝو نٝو بٝو ࢠٝو ݖٝو ݝٝو ءٝو ندٝو نبٝو نگٝو نجٝو   مَسࣹطࣹنْ : ّ ٝ ُ ِ َ ْ ࣹ", latin: "Série 6 — « oo » long (waw de prolongement)", note: "مَسࣹطࣹنْ = les marques (diacritiques) : chadda · toral · damma · kasra · fatha · soukoun · teral" },
+      { aj: "تُرَلْ ُ : أُ ڃُ پُ يُ تُ رُ وُ قُ لُ كُ جُ هُ گُ فُ دُ سُ طُ ݧُ مُ نُ بُ ࢠُ ݖُ ݝُ ءُ ندُ نبُ نگُ نجُ   مَسࣹطࣹنْ : ّ ٝ ُ ِ َ ْ ࣹ", latin: "Série 7 — son « u » bref (damma)", note: "مَسࣹطࣹنْ = les marques (diacritiques) : chadda · toral · damma · kasra · fatha · soukoun · teral" },
+      { aj: "پٝوطُگٝلْ ُ كٝ و : أُو ڃُو پُو يُو تُو رُو وُو قُو لُو كُو جُو هُو گُو فُو دُو سُو طُو ݧُو مُو نُو بُو ࢠُو ݖُو ݝُو ندُو نبُو نگُو نجُو ءُو   مَسࣹطࣹنْ : ّ ٝ ُ ِ َ ْ ࣹ", latin: "Série 8 — « uu » long (waw de prolongement)", note: "مَسࣹطࣹنْ = les marques (diacritiques) : chadda · toral · damma · kasra · fatha · soukoun · teral" },
+      { aj: "تࣹرَلْ ࣹ : إࣹ ڃࣹ پࣹ يࣹ تࣹ رࣹ وࣹ قࣹ لࣹ كࣹ جࣹ هࣹ گࣹ فࣹ دࣹ سࣹ طࣹ ݧࣹ مࣹ نࣹ بࣹ ࢠࣹ ݖࣹ ݝࣹ ءࣹ ندࣹ نبࣹ نگࣹ نجࣹ   مَسࣹطࣹنْ : ّ ٝ ُ ِ َ ْ ࣹ", latin: "Série 9 — son « e » bref (teral)", note: "مَسࣹطࣹنْ = les marques (diacritiques) : chadda · toral · damma · kasra · fatha · soukoun · teral" },
+      { aj: "پٝوطُگٝلْ ࣹ : إࣹي ڃࣹي پࣹي يࣹي تࣹي رࣹي وࣹي قࣹي لࣹي كࣹي جࣹي هࣹي گࣹي فࣹي دࣹي سࣹي طࣹي ݧࣹي مࣹي نࣹي بࣹي ࢠࣹي ݖࣹي ݝࣹي ءࣹي ندࣹي نبࣹي نگࣹي نجࣹي   مَسࣹطࣹنْ : ّ ٝ ُ ِ َ ْ ࣹ", latin: "Série 10 — « é » long (teral + ya)", note: "مَسࣹطࣹنْ = les marques (diacritiques) : chadda · toral · damma · kasra · fatha · soukoun · teral" },
     ] }
   ]
 };
@@ -774,6 +787,8 @@ DATA.docs = [
   { file: "docs/Coran_pular_ajami_complet_6236_versets.pdf", label: "📕 Coran pular ajami complet — 114 sourates, 6 236 versets (PDF, 642 pages)", note: "Le Coran complet en un seul fichier PDF prêt à imprimer : le verset arabe d'abord, suivi de sa traduction en ajami harmonisé — même numéro pour le verset et sa traduction. Fichier volumineux (12 Mo) : le téléchargement peut prendre un instant." },
   { file: "docs/Coran_pular_ajami_complet_6236_versets.docx", label: "📝 Coran pular ajami complet — 114 sourates (Word)", note: "Le même document au format Word modifiable (verset arabe puis traduction ajami, même numéro). Pour un affichage parfait, installez la police Scheherazade New — voir le Guide d'utilisation." },
   { file: "docs/Coran_pular_ajami_complet_6236_versets.html", label: "🌐 Coran pular ajami complet — 114 sourates (HTML)", note: "S'ouvre dans n'importe quel navigateur, même SANS internet : la police Scheherazade New est intégrée au fichier. Avec table des matières cliquable des 114 sourates. Idéal à partager par WhatsApp." }
+,
+  { file: "docs/Abjad_Pular_Ajami.html", label: "🔤 أَبَجَدَ پُلَرْ — Tableau complet de l'alphabet pular ajami (HTML imprimable)", note: "Les 25 lettres, les 4 digraphes (ند نب نگ نج) et les 10 séries de voyelles, avec la légende des signes après chaque ligne. Contenu fourni verbatim par la direction. À imprimer et afficher en classe." }
 ];
 
 // Annonce officielle de la direction (verbatim) — visible par tous les visiteurs
